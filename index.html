@@ -2514,7 +2514,7 @@
         <button type="button" class="layer-dropdown-header" data-target="ddFacilities">
           <span class="dropdown-left-title">
             <span>Fasilitas & Objek Vital</span>
-            <span class="dropdown-badge" id="badgeFacilities">0/3</span>
+            <span class="dropdown-badge" id="badgeFacilities">0/4</span>
           </span>
           <svg class="dropdown-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
@@ -2538,6 +2538,13 @@
               <input type="checkbox" id="chkAirport" class="fac-chk" />
               <span class="dot-indicator" style="background:#7c3aed;"></span>
               <span>Bandara & Helipad</span>
+            </label>
+          </div>
+          <div class="layer-row">
+            <label class="layer-label">
+              <input type="checkbox" id="chkSeaport" class="fac-chk" />
+              <span class="dot-indicator" style="background:#0d9488;"></span>
+              <span>Pelabuhan & Dermaga</span>
             </label>
           </div>
         </div>
@@ -2701,6 +2708,10 @@
           <div class="kpi-num" id="kpiAirport">0 Unit</div>
         </div>
         <div class="kpi-tile">
+          <div class="kpi-name">Pelabuhan / Dermaga</div>
+          <div class="kpi-num" id="kpiSeaport">0 Unit</div>
+        </div>
+        <div class="kpi-tile" style="grid-column: span 2;">
           <div class="kpi-name">Titik Api Aktif (VIIRS)</div>
           <div class="kpi-num red" id="kpiHotspotMini">0 Titik</div>
         </div>
@@ -2821,7 +2832,7 @@
       </ul>
 
       <div class="action-btns">
-        <button class="btn-action btn-export" id="exportCsvBtn">
+        <button class="btn-action btn-export" id="exportCsvBtn" title="Unduh rekap CSV seluruh wilayah (Provinsi &amp; 14 Kab/Kota Kalbar)">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>Unduh CSV</span>
         </button>
@@ -2846,7 +2857,7 @@
           <p id="statsModalSubtitle">Memuat ringkasan wilayah dan periode simulasi...</p>
         </div>
         <div class="modal-header-actions">
-          <button type="button" class="btn-action btn-export" id="modalExportCsvBtn" title="Unduh seluruh tabel statistik dalam format CSV">
+          <button type="button" class="btn-action btn-export" id="modalExportCsvBtn" title="Unduh rekap tabel statistik seluruh wilayah (Provinsi &amp; 14 Kab/Kota) dalam format CSV">
             <span>Unduh CSV</span>
           </button>
           <button type="button" class="btn-action btn-print" id="modalPrintReportBtn" title="Cetak atau simpan laporan dalam orientasi A4 portrait">
@@ -3058,14 +3069,14 @@
             <li><strong>Sebaran PM2.5 (HYSPLIT):</strong> Area sebaran konsentrasi partikel asap halus PM2.5 hasil pemodelan atmosfer HYSPLIT yang dikelompokkan berdasarkan warna standar kualitas udara (ISPU).</li>
             <li><strong>Area Terbakar (MODIS Agt–Sep) &amp; Lahan Gambut (KHG):</strong> Menampilkan bekas lahan yang terbakar pada periode Agustus–September 2026 serta sebaran kawasan gambut yang rentan membara lama.</li>
             <li><strong>Aliran Angin &amp; Lintasan Partikel (20–1.000 m):</strong> Garis animasi medan angin ERA5 (darat &amp; laut) serta trajektori partikel HYSPLIT mingguan dari 3 titik hotspot FRP tertinggi (dengan estimasi vektor angin pada mode manual/forecast).</li>
-            <li><strong>Fasilitas &amp; Objek Vital:</strong> Lokasi fasilitas kesehatan (RS/Puskesmas), sekolah/kampus, serta bandara dan helipad yang dipantau tingkat paparannya.</li>
+            <li><strong>Fasilitas &amp; Objek Vital:</strong> Lokasi fasilitas kesehatan (RS/Puskesmas), sekolah/kampus, bandara/helipad, serta pelabuhan dan dermaga yang dipantau tingkat paparannya.</li>
           </ul>
         </div>
 
         <div class="guide-section">
           <h3>3. Statistik, Kalkulator Paparan &amp; Skenario Simulasi (What-If)</h3>
           <ul>
-            <li><strong>Kalkulator Paparan &amp; Panel Statistik:</strong> Menghitung luas area dan perkiraan jumlah warga yang terpapar asap di atas batas aman, serta jumlah sekolah, faskes, dan bandara yang berada di zona terdampak. Klik tombol <strong>Statistik</strong> di header atau panel kanan untuk melihat tabel dan grafik lengkap.</li>
+            <li><strong>Kalkulator Paparan &amp; Panel Statistik:</strong> Menghitung luas area dan perkiraan jumlah warga yang terpapar asap di atas batas aman, serta jumlah sekolah, faskes, bandara, dan pelabuhan yang berada di zona terdampak. Klik tombol <strong>Statistik</strong> di header atau panel kanan untuk melihat tabel dan grafik lengkap.</li>
             <li><strong>Ambang Batas Bahaya PM2.5:</strong> Geser nilai ambang (baku 55 µg/m³) untuk menguji luas wilayah dan fasilitas yang masuk kategori berisiko pada tingkat konsentrasi tertentu.</li>
             <li><strong>Skenario Mitigasi &amp; Angin Manual:</strong> Simulasikan dampak penurunan emisi (misalnya pemadaman dini sebesar 20%–80%) atau ubah arah serta kecepatan angin secara manual untuk melihat perubahan arah sebaran asap.</li>
             <li><strong>Indeks Risiko Bencana (BNPB / IPCC):</strong> Menghitung tingkat risiko secara objektif berdasarkan perkalian komponen <em>Bahaya</em> (konsentrasi PM2.5 &amp; akumulasi hari terpapar &gt; 55,4 µg/m³ sejak 1 Agustus) dengan <em>Kerentanan &amp; Keterpaparan</em> (keberadaan lahan gambut KHG, jumlah faskes/sekolah, serta kepadatan penduduk Kab/Kota).</li>
@@ -3082,7 +3093,7 @@
         <div class="guide-section">
           <h3>5. Cara Mengunduh CSV &amp; Mencetak Laporan (A4 Portrait)</h3>
           <ul>
-            <li><strong>Unduh CSV:</strong> Klik tombol <strong>Unduh CSV</strong> (di panel kanan bawah atau di dalam jendela Statistik) untuk mengunduh tabel data numerik lengkap beserta satuan ke dalam berkas yang dapat dibuka di Microsoft Excel atau Google Sheets.</li>
+            <li><strong>Unduh CSV:</strong> Klik tombol <strong>Unduh CSV</strong> (di panel kanan bawah atau di dalam jendela Statistik) untuk mengunduh rekap data numerik lengkap mencakup keseluruhan wilayah administrasi (Provinsi Kalimantan Barat dan seluruh 14 Kabupaten/Kota) beserta satuan ke dalam berkas yang dapat dibuka di Microsoft Excel atau Google Sheets.</li>
             <li><strong>Cetak Laporan (Orientasi Portrait):</strong> Klik tombol <strong>Cetak Laporan</strong> untuk menyusun dokumen laporan terstruktur berorientasi tegak (<em>A4 portrait</em>) berisi ringkasan kondisi, jumlah populasi terdampak, tabel data, grafik statistik, dan sumber data. Pada dialog cetak browser, pilih <em>Save as PDF</em> / <em>Simpan sebagai PDF</em> untuk menyimpannya.</li>
           </ul>
         </div>
@@ -3359,7 +3370,8 @@
       hotspots: L.layerGroup().addTo(map),
       health: L.layerGroup(),
       education: L.layerGroup(),
-      airport: L.layerGroup()
+      airport: L.layerGroup(),
+      seaport: L.layerGroup()
     };
 
     map.createPane('outsideMaskPane');
@@ -3385,6 +3397,7 @@
       health: [],
       education: [],
       airport: [],
+      seaport: [],
       cams: [],
       merra: [],
       modis: [],
@@ -3440,10 +3453,13 @@
         });
       }
 
-      const targetAdmin = dataStore.selectedAdminFeature || dataStore.adminFeatures.find(f => {
-        const ap = f.properties || {};
-        return (ap.WADMKK || ap.NAMOBJ) === districtFilter;
-      });
+      const selProps = dataStore.selectedAdminFeature && dataStore.selectedAdminFeature.properties;
+      const targetAdmin = (selProps && (selProps.WADMKK || selProps.NAMOBJ) === districtFilter)
+        ? dataStore.selectedAdminFeature
+        : dataStore.adminFeatures.find(f => {
+            const ap = f.properties || {};
+            return (ap.WADMKK || ap.NAMOBJ) === districtFilter;
+          });
       if (targetAdmin && feature && feature.geometry) {
         return fastIntersectsCheck(feature, targetAdmin);
       }
@@ -3862,7 +3878,7 @@
       const bEnv = document.getElementById('badgeEnvironment');
       const bCmp = document.getElementById('badgeComparison');
 
-      if (bFac) bFac.textContent = `${facCount}/3`;
+      if (bFac) bFac.textContent = `${facCount}/4`;
       if (bEnv) bEnv.textContent = `${envCount}/5`;
       if (bCmp) bCmp.textContent = `${cmpCount}/3`;
     }
@@ -3996,11 +4012,13 @@
       const healthActive = isChecked('chkHealth');
       const eduActive = isChecked('chkEducation');
       const airActive = isChecked('chkAirport');
+      const seaActive = isChecked('chkSeaport');
       if (healthActive) activeLayerCount++;
       if (eduActive) activeLayerCount++;
       if (airActive) activeLayerCount++;
+      if (seaActive) activeLayerCount++;
 
-      if (healthActive || eduActive || airActive) {
+      if (healthActive || eduActive || airActive || seaActive) {
         let items = '';
         if (healthActive) {
           items += `
@@ -4023,6 +4041,14 @@
             <div class="legend-item">
               <div class="legend-name"><span class="legend-circle" style="background:#7c3aed;"></span><span>Bandara, Helipad &amp; Runway</span></div>
               <span class="legend-val">Udara</span>
+            </div>
+          `;
+        }
+        if (seaActive) {
+          items += `
+            <div class="legend-item">
+              <div class="legend-name"><span class="legend-circle" style="background:#0d9488;"></span><span>Pelabuhan &amp; Dermaga</span></div>
+              <span class="legend-val">Laut / Sungai</span>
             </div>
           `;
         }
@@ -4312,7 +4338,8 @@
       peat: false,
       health: false,
       education: false,
-      airport: false
+      airport: false,
+      seaport: false
     };
 
     // C. Render Area Terbakar MODIS MCD64A1 (Lazy jika layer tidak aktif)
@@ -4385,17 +4412,18 @@
       }).addTo(layerGroups.peat);
     }
 
-    // E. Render 3 Kategori Fasilitas Vital (Tersaring Kab/Kota)
+    // E. Render 4 Kategori Fasilitas Vital (Tersaring Kab/Kota)
     function renderFilteredFacilities() {
       layerGroups.health.clearLayers();
       layerGroups.education.clearLayers();
       layerGroups.airport.clearLayers();
+      layerGroups.seaport.clearLayers();
 
       const districtFilter = document.getElementById('districtFilter').value;
 
       const formatImpactPopup = (p, defaultTitle, kategoriLabel) => {
         const nama = p.name || p.name_id || p.name_en || p.NAMOBJ || defaultTitle;
-        const jenis = p.aeroway || p.amenity || p.healthcare || kategoriLabel;
+        const jenis = p.aeroway || p.port || p.industrial || p.amenity || p.healthcare || p.landuse || kategoriLabel;
         const desa = p.adm4_name ? `${p.adm4_name}, ` : '';
         const kec  = p.adm3_name ? `Kec. ${p.adm3_name}, ` : '';
         const kab  = p.adm2_name || p.WADMKK || 'Kalimantan Barat';
@@ -4465,7 +4493,7 @@
               }
               return { color: '#6d28d9', weight: 1.8, fillColor: '#a78bfa', fillOpacity: 0.45 };
             },
-            onEachFeature: (f, l) => {
+              onEachFeature: (f, l) => {
               l.bindPopup(() => {
                 const p = f.properties || {};
                 const defaultLabel = (p.aeroway || '').toLowerCase() === 'helipad' ? 'Helipad' : 'Bandar Udara / Landasan';
@@ -4473,6 +4501,33 @@
               });
             }
           }).addTo(layerGroups.airport);
+        }
+      }
+
+      const seaActive = map.hasLayer(layerGroups.seaport);
+      if (!seaActive) {
+        _dirtyVectorLayers.seaport = true;
+      } else {
+        _dirtyVectorLayers.seaport = false;
+        const seaportFiltered = dataStore.seaport.filter(f => featureMatchesDistrict(f, districtFilter));
+        if (seaportFiltered.length) {
+          L.geoJSON({ type: 'FeatureCollection', features: seaportFiltered }, {
+            renderer: sharedVectorRenderer,
+            pointToLayer: (f, latlng) => L.circleMarker(latlng, {
+              renderer: sharedVectorRenderer,
+              radius: 6, fillColor: '#0d9488', color: '#ffffff', weight: 1.6, fillOpacity: 0.95
+            }),
+            style: { color: '#0f766e', weight: 1.8, fillColor: '#2dd4bf', fillOpacity: 0.45 },
+            onEachFeature: (f, l) => {
+              l.bindPopup(() => {
+                const p = f.properties || {};
+                const defaultLabel = ((p.amenity || '').toLowerCase() === 'ferry_terminal' && !p.industrial)
+                  ? 'Dermaga / Terminal Penyeberangan'
+                  : 'Pelabuhan / Dermaga';
+                return formatImpactPopup(p, defaultLabel, 'Transportasi Air / Pelabuhan');
+              });
+            }
+          }).addTo(layerGroups.seaport);
         }
       }
     }
@@ -4707,7 +4762,8 @@
       peat: null,
       health: null,
       education: null,
-      airport: null
+      airport: null,
+      seaport: null
     };
 
     let _simplifiedAdminCache = null;
@@ -4759,7 +4815,7 @@
       for (let i = 0; i < features.length; i++) {
         const f = features[i];
         if (!f || !f.geometry) continue;
-        if (f._kabTagged && !forceRetag) continue;
+        if (f._preTaggedKab || (f._kabTagged && !forceRetag)) continue;
 
         const isPoint = f.geometry.type === 'Point';
         const fBox = getFeatureBbox(f);
@@ -4800,6 +4856,7 @@
       tagIfNoAdmProp(dataStore.health);
       tagIfNoAdmProp(dataStore.education);
       tagIfNoAdmProp(dataStore.airport);
+      tagIfNoAdmProp(dataStore.seaport);
     }
 
     // Bangun grid 0.05° durasi paparan kumulatif (> 55.4 µg/m³) 1 kali setelah data HYSPLIT termuat
@@ -5400,6 +5457,22 @@
 
     let currentSimulationResults = [];
 
+    function countExposedFacilitiesInDangerPolygons(dangerPolygons, features, gridIndex, regionFilter) {
+      if (!dangerPolygons.length || typeof turf === 'undefined') return 0;
+      const hitSet = new Set();
+      for (let pIdx = 0; pIdx < dangerPolygons.length; pIdx++) {
+        const poly = dangerPolygons[pIdx];
+        const cands = gridIndex ? querySpatialGrid(gridIndex, poly) : features;
+        for (let i = 0; i < cands.length; i++) {
+          const fac = cands[i];
+          if (!hitSet.has(fac) && featureMatchesDistrict(fac, regionFilter) && fastIntersectsCheck(fac, poly)) {
+            hitSet.add(fac);
+          }
+        }
+      }
+      return hitSet.size;
+    }
+
     function updateSimulation(options = {}) {
       const opts = (options && typeof options === 'object') ? options : {};
       const forceFull = opts.forceFull === true;
@@ -5688,47 +5761,10 @@
       const allDayHotspots = dataStore.hotspotsByDate[activeDateIso] || [];
 
       if (calcExposure) {
-        let exposedSchoolsCount = 0;
-        let exposedHealthCount = 0;
-        let exposedAirportCount = 0;
-
-        if (dangerPolygons.length > 0 && typeof turf !== 'undefined') {
-          const eduSet = new Set();
-          const healthSet = new Set();
-          const airportSet = new Set();
-
-          for (let pIdx = 0; pIdx < dangerPolygons.length; pIdx++) {
-            const poly = dangerPolygons[pIdx];
-
-            const eduCands = spatialGrids.education ? querySpatialGrid(spatialGrids.education, poly) : dataStore.education;
-            for (let i = 0; i < eduCands.length; i++) {
-              const fac = eduCands[i];
-              if (!eduSet.has(fac) && featureMatchesDistrict(fac, districtFilter) && fastIntersectsCheck(fac, poly)) {
-                eduSet.add(fac);
-              }
-            }
-
-            const healthCands = spatialGrids.health ? querySpatialGrid(spatialGrids.health, poly) : dataStore.health;
-            for (let i = 0; i < healthCands.length; i++) {
-              const fac = healthCands[i];
-              if (!healthSet.has(fac) && featureMatchesDistrict(fac, districtFilter) && fastIntersectsCheck(fac, poly)) {
-                healthSet.add(fac);
-              }
-            }
-
-            const airCands = spatialGrids.airport ? querySpatialGrid(spatialGrids.airport, poly) : dataStore.airport;
-            for (let i = 0; i < airCands.length; i++) {
-              const fac = airCands[i];
-              if (!airportSet.has(fac) && featureMatchesDistrict(fac, districtFilter) && fastIntersectsCheck(fac, poly)) {
-                airportSet.add(fac);
-              }
-            }
-          }
-
-          exposedSchoolsCount = eduSet.size;
-          exposedHealthCount = healthSet.size;
-          exposedAirportCount = airportSet.size;
-        }
+        const exposedSchoolsCount = countExposedFacilitiesInDangerPolygons(dangerPolygons, dataStore.education, spatialGrids.education, districtFilter);
+        const exposedHealthCount = countExposedFacilitiesInDangerPolygons(dangerPolygons, dataStore.health, spatialGrids.health, districtFilter);
+        const exposedAirportCount = countExposedFacilitiesInDangerPolygons(dangerPolygons, dataStore.airport, spatialGrids.airport, districtFilter);
+        const exposedSeaportCount = countExposedFacilitiesInDangerPolygons(dangerPolygons, dataStore.seaport, spatialGrids.seaport, districtFilter);
 
         const popCalc = computeArealWeightedPopulation(dangerPolygons, districtFilter);
         const basePopCalc = computeArealWeightedPopulation(baselineDangerPolygons, districtFilter);
@@ -5753,6 +5789,7 @@
           exposedSchoolsCount,
           exposedHealthCount,
           exposedAirportCount,
+          exposedSeaportCount,
           activeDayHotspotsCount: activeDayHotspots.length,
           maxPm25,
           activeWindLabel,
@@ -5767,6 +5804,8 @@
           document.getElementById('kpiHealth').textContent = `${exposedHealthCount.toLocaleString('id-ID')} Unit`;
           const kpiAirportEl = document.getElementById('kpiAirport');
           if (kpiAirportEl) kpiAirportEl.textContent = `${exposedAirportCount.toLocaleString('id-ID')} Unit`;
+          const kpiSeaportEl = document.getElementById('kpiSeaport');
+          if (kpiSeaportEl) kpiSeaportEl.textContent = `${exposedSeaportCount.toLocaleString('id-ID')} Unit`;
           const kpiHotspotMiniEl = document.getElementById('kpiHotspotMini');
           if (kpiHotspotMiniEl) {
             kpiHotspotMiniEl.textContent = (step && step.isForecast)
@@ -5790,6 +5829,8 @@
         document.getElementById('kpiHealth').textContent = '—';
         const kpiAirportEl = document.getElementById('kpiAirport');
         if (kpiAirportEl) kpiAirportEl.textContent = '—';
+        const kpiSeaportEl = document.getElementById('kpiSeaport');
+        if (kpiSeaportEl) kpiSeaportEl.textContent = '—';
         const kpiHotspotMiniEl = document.getElementById('kpiHotspotMini');
         if (kpiHotspotMiniEl) kpiHotspotMiniEl.textContent = '—';
         if (deltaBadge) deltaBadge.innerHTML = '';
@@ -5846,7 +5887,8 @@
         popPct: calcExposure && window._latestExposureSummary ? window._latestExposureSummary.popPct : '0.0',
         exposedSchools: calcExposure && window._latestExposureSummary ? window._latestExposureSummary.exposedSchoolsCount : 0,
         exposedHealth: calcExposure && window._latestExposureSummary ? window._latestExposureSummary.exposedHealthCount : 0,
-        exposedAirport: calcExposure && window._latestExposureSummary ? window._latestExposureSummary.exposedAirportCount : 0
+        exposedAirport: calcExposure && window._latestExposureSummary ? window._latestExposureSummary.exposedAirportCount : 0,
+        exposedSeaports: calcExposure && window._latestExposureSummary ? window._latestExposureSummary.exposedSeaportCount : 0
       });
 
       exposureChart.data.labels = ['Sedang', 'Tidak Sehat', 'Sangat Tdk Sehat', 'Berbahaya'];
@@ -5874,7 +5916,8 @@
         popPct = '0.0',
         exposedSchools = 0,
         exposedHealth = 0,
-        exposedAirport = 0
+        exposedAirport = 0,
+        exposedSeaports = 0
       } = ctx || {};
 
       const isEmergency = maxPm25 > 150.4;
@@ -5972,6 +6015,16 @@
           title: 'Navigasi Udara',
           text: `Pantau jarak pandang (<em>visibility</em>) pada <strong>${exposedAirport} bandara/helipad</strong> di zona asap.`,
           plain: `Navigasi Udara: Pantau jarak pandang pada ${exposedAirport} bandara/helipad di zona asap.`
+        });
+      }
+
+      // 4b. Pelabuhan & Dermaga (bila terdampak)
+      if (calcExposure && exposedSeaports > 0) {
+        items.push({
+          level: isEmergency ? 'danger' : 'warn',
+          title: 'Pelayaran & Sungai',
+          text: `Waspadai gangguan jarak pandang navigasi pada <strong>${exposedSeaports} pelabuhan/dermaga</strong> di zona asap.`,
+          plain: `Pelayaran & Sungai: Waspadai gangguan jarak pandang pada ${exposedSeaports} pelabuhan/dermaga di zona asap.`
         });
       }
 
@@ -6389,40 +6442,98 @@
     }
 
     function loadRealHotspotsFromGitHub() {
-      const files = [
-        { file: 'hotspot_viirs_noaa20.geojson', label: 'VIIRS NOAA-20' },
-        { file: 'hotspot_viirs_noaa21.geojson', label: 'VIIRS NOAA-21' },
-        { file: 'hotspot_viirs_snpp.geojson', label: 'VIIRS Suomi-NPP' }
-      ];
+      const applyGeoJsonFallback = () => {
+        const files = [
+          { file: 'hotspot_viirs_noaa20.geojson', label: 'VIIRS NOAA-20' },
+          { file: 'hotspot_viirs_noaa21.geojson', label: 'VIIRS NOAA-21' },
+          { file: 'hotspot_viirs_snpp.geojson', label: 'VIIRS Suomi-NPP' }
+        ];
 
-      Promise.all(
-        files.map(item =>
-          fetch(`${BASE_PJBL_URL}/hotspot/${item.file}`)
-            .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-            .then(geo => {
-              (geo.features || []).forEach(feat => {
-                if (feat.properties) feat.properties._sourceSat = item.label;
-              });
-              return geo.features || [];
-            })
-            .catch(() => [])
-        )
-      ).then(results => {
-        dataStore.hotspots = sanitizeGeoJsonFeatures(results.flat());
-        dataStore.hotspotsByDate = {};
-        for (let i = 0; i < dataStore.hotspots.length; i++) {
-          const f = dataStore.hotspots[i];
-          const dIso = normalizeDateKey((f.properties || {}).acq_date);
-          if (!dIso) continue;
-          if (!dataStore.hotspotsByDate[dIso]) {
-            dataStore.hotspotsByDate[dIso] = [];
+        Promise.all(
+          files.map(item =>
+            fetch(`${BASE_PJBL_URL}/hotspot/${item.file}`)
+              .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+              .then(geo => {
+                (geo.features || []).forEach(feat => {
+                  if (feat.properties) feat.properties._sourceSat = item.label;
+                });
+                return geo.features || [];
+              })
+              .catch(() => [])
+          )
+        ).then(results => {
+          dataStore.hotspots = sanitizeGeoJsonFeatures(results.flat());
+          dataStore.hotspotsByDate = {};
+          for (let i = 0; i < dataStore.hotspots.length; i++) {
+            const f = dataStore.hotspots[i];
+            const dIso = normalizeDateKey((f.properties || {}).acq_date);
+            if (!dIso) continue;
+            if (!dataStore.hotspotsByDate[dIso]) {
+              dataStore.hotspotsByDate[dIso] = [];
+            }
+            dataStore.hotspotsByDate[dIso].push(f);
           }
-          dataStore.hotspotsByDate[dIso].push(f);
-        }
-        tagFeaturesWithDistricts(dataStore.hotspots);
-        console.log(`Total hotspot VIIRS dimuat: ${dataStore.hotspots.length} titik.`);
-        requestSimulationUpdate(false);
-      });
+          tagFeaturesWithDistricts(dataStore.hotspots);
+          console.log(`Total hotspot VIIRS dimuat (GeoJSON fallback): ${dataStore.hotspots.length} titik.`);
+          requestSimulationUpdate(false);
+        });
+      };
+
+      fetch(`${BASE_PJBL_URL}/hotspot/Hotspot_VIIRS_Kalbar_2026_Indexed.json`)
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(payload => {
+          if (!payload || !payload.dates || !payload.meta) throw new Error('Format JSON hotspot tidak valid');
+          const sats = payload.meta.sats || ['VIIRS NOAA-20', 'VIIRS NOAA-21', 'VIIRS Suomi-NPP'];
+          const kabs = payload.meta.kabs || [];
+          const emptyKabSet = new Set();
+          const kabSets = kabs.map(name => new Set([name]));
+
+          const allFeatures = [];
+          const byDate = {};
+
+          Object.keys(payload.dates).forEach(rawDate => {
+            const dIso = normalizeDateKey(rawDate);
+            const rows = payload.dates[rawDate];
+            if (!dIso || !Array.isArray(rows)) return;
+            const list = new Array(rows.length);
+            for (let i = 0; i < rows.length; i++) {
+              const row = rows[i];
+              const lon = Number(row[0]);
+              const lat = Number(row[1]);
+              const kabIdx = typeof row[7] === 'number' ? row[7] : -1;
+              const kabName = kabIdx >= 0 && kabIdx < kabs.length ? kabs[kabIdx] : null;
+              const feat = {
+                type: 'Feature',
+                geometry: { type: 'Point', coordinates: [lon, lat] },
+                properties: {
+                  _sourceSat: sats[row[3]] || 'VIIRS',
+                  acq_date: dIso,
+                  acq_time: row[4],
+                  frp: row[2],
+                  brightness: row[5],
+                  confidence: row[6] || 'n',
+                  longitude: lon,
+                  latitude: lat
+                },
+                _kabSet: kabIdx >= 0 && kabIdx < kabSets.length ? kabSets[kabIdx] : emptyKabSet,
+                _kabName: kabName,
+                _kabTagged: true,
+                _preTaggedKab: true
+              };
+              list[i] = feat;
+              allFeatures.push(feat);
+            }
+            byDate[dIso] = list;
+          });
+
+          dataStore.hotspots = allFeatures;
+          dataStore.hotspotsByDate = byDate;
+          console.log(`Total hotspot VIIRS terindeks dimuat: ${allFeatures.length} titik (${Object.keys(byDate).length} hari).`);
+          requestSimulationUpdate(false);
+        })
+        .catch(() => {
+          applyGeoJsonFallback();
+        });
     }
 
     let _facilitiesRenderRaf = null;
@@ -6467,6 +6578,15 @@
         spatialGrids.airport = buildSpatialGridIndex(dataStore.airport);
         scheduleFacilitiesRender();
       });
+
+      fetch(`${BASE_PJBL_URL}/seaports_kalbar.geojson`)
+        .then(r => r.ok ? r.json() : { features: [] })
+        .then(data => {
+          dataStore.seaport = sanitizeGeoJsonFeatures(data.features || []);
+          spatialGrids.seaport = buildSpatialGridIndex(dataStore.seaport);
+          scheduleFacilitiesRender();
+        })
+        .catch(() => {});
     }
 
     const _era5InlandCoordCache = new Map();
@@ -6495,12 +6615,15 @@
     // Hitung ulang rata-rata kecepatan & arah angin harian khusus titik grid di daratan Kalbar (mengecualikan laut)
     function recomputeEra5LandMeanWind() {
       if (!dataStore.era5WindLoaded) return;
-      const hasAdmin = dataStore.adminFeatures.length > 0;
       const dateKeys = Object.keys(dataStore.era5WindByDate);
       if (!dateKeys.length) return;
 
+      const pendingKeys = dateKeys.filter(dIso => !dataStore.era5WindByDate[dIso].isPreIndexed);
+      if (!pendingKeys.length) return;
+
+      const hasAdmin = dataStore.adminFeatures.length > 0;
       // Hitung masker indeks daratan 1 kali saja karena grid koordinat tetap sama antar hari
-      const samplePts = dataStore.era5WindByDate[dateKeys[0]].points || [];
+      const samplePts = dataStore.era5WindByDate[pendingKeys[0]].points || [];
       const refLen = samplePts.length;
       const inlandIdx = [];
       for (let i = 0; i < refLen; i++) {
@@ -6509,7 +6632,7 @@
         }
       }
 
-      dateKeys.forEach(dIso => {
+      pendingKeys.forEach(dIso => {
         const dayGrid = dataStore.era5WindByDate[dIso];
         const pts = dayGrid.points || [];
         let uSum = 0, vSum = 0, spdMsSum = 0, spdKmhSum = 0, count = 0;
@@ -6570,13 +6693,18 @@
             const entry = payload.dates[rawDate];
             const srcU = entry.u || [];
             const srcV = entry.v || [];
+            const hasPreIndexedMeans = (
+              typeof entry.meanU === 'number' && !isNaN(entry.meanU) &&
+              typeof entry.meanV === 'number' && !isNaN(entry.meanV) &&
+              typeof entry.meanSpdKmh === 'number' && !isNaN(entry.meanSpdKmh)
+            );
 
             const uArr = new Float32Array(totalCells);
             const vArr = new Float32Array(totalCells);
             const points = [];
 
             for (let r = 0; r < nLat; r++) {
-              const latKey = Number((minLat + r * stepLat).toFixed(2));
+              const latKey = hasPreIndexedMeans ? 0 : Number((minLat + r * stepLat).toFixed(2));
               for (let c = 0; c < nLon; c++) {
                 const idx = r * nLon + c;
                 const uVal = srcU[idx];
@@ -6587,10 +6715,12 @@
                 } else {
                   uArr[idx] = uVal;
                   vArr[idx] = vVal;
-                  const lonKey = Number((minLon + c * stepLon).toFixed(2));
-                  const effSpdMs = Math.hypot(uVal, vVal);
-                  const effSpdKmh = effSpdMs * 3.6;
-                  points.push({ latKey, lonKey, u: uVal, v: vVal, effSpdMs, effSpdKmh });
+                  if (!hasPreIndexedMeans) {
+                    const lonKey = Number((minLon + c * stepLon).toFixed(2));
+                    const effSpdMs = Math.hypot(uVal, vVal);
+                    const effSpdKmh = effSpdMs * 3.6;
+                    points.push({ latKey, lonKey, u: uVal, v: vVal, effSpdMs, effSpdKmh });
+                  }
                 }
               }
             }
@@ -6607,11 +6737,14 @@
               uArr,
               vArr,
               points,
-              meanU: undefined,
-              meanV: undefined,
-              meanSpdMs: undefined,
-              meanSpdKmh: undefined,
-              inlandPointCount: 0
+              isPreIndexed: hasPreIndexedMeans,
+              meanU: hasPreIndexedMeans ? entry.meanU : undefined,
+              meanV: hasPreIndexedMeans ? entry.meanV : undefined,
+              meanSpdMs: hasPreIndexedMeans
+                ? (typeof entry.meanSpdMs === 'number' ? entry.meanSpdMs : entry.meanSpdKmh / 3.6)
+                : undefined,
+              meanSpdKmh: hasPreIndexedMeans ? entry.meanSpdKmh : undefined,
+              inlandPointCount: hasPreIndexedMeans ? (entry.inlandCount || 0) : 0
             };
           });
 
@@ -7238,6 +7371,7 @@
       const filteredHealth = dataStore.health.filter(f => featureMatchesDistrict(f, districtFilter));
       const filteredEdu = dataStore.education.filter(f => featureMatchesDistrict(f, districtFilter));
       const filteredAirport = dataStore.airport.filter(f => featureMatchesDistrict(f, districtFilter));
+      const filteredSeaport = dataStore.seaport.filter(f => featureMatchesDistrict(f, districtFilter));
 
       const expSummary = window._latestExposureSummary || {
         totalDangerAreaKm2: 0,
@@ -7247,6 +7381,7 @@
         exposedSchoolsCount: 0,
         exposedHealthCount: 0,
         exposedAirportCount: 0,
+        exposedSeaportCount: 0,
         maxPm25: 0,
         activeWindLabel: step ? step.wind : '-',
         riskClassCounts: { critical: 0, high: 0, med: 0, low: 0 }
@@ -7332,7 +7467,9 @@
           eduTotal: filteredEdu.length,
           eduExposed: expSummary.exposedSchoolsCount,
           airportTotal: filteredAirport.length,
-          airportExposed: expSummary.exposedAirportCount
+          airportExposed: expSummary.exposedAirportCount,
+          seaportTotal: filteredSeaport.length,
+          seaportExposed: expSummary.exposedSeaportCount || 0
         },
         comparison: {
           weeklyLabel: activeWeeklyLabel || 'Periode Mingguan Aktif',
@@ -7379,8 +7516,8 @@
         </div>
         <div class="stats-kpi-card">
           <div class="s-label">Fasilitas Vital Terdampak (&ge; ${st.threshold} µg/m³)</div>
-          <div class="s-val" style="color:#0369a1;">${(st.facilities.healthExposed + st.facilities.eduExposed + st.facilities.airportExposed).toLocaleString('id-ID')} Unit</div>
-          <div class="s-sub">Faskes: ${st.facilities.healthExposed} • Sekolah: ${st.facilities.eduExposed} • Bandara/Helipad: ${st.facilities.airportExposed}</div>
+          <div class="s-val" style="color:#0369a1;">${(st.facilities.healthExposed + st.facilities.eduExposed + st.facilities.airportExposed + st.facilities.seaportExposed).toLocaleString('id-ID')} Unit</div>
+          <div class="s-sub">Faskes: ${st.facilities.healthExposed} • Sekolah: ${st.facilities.eduExposed} • Bandara: ${st.facilities.airportExposed} • Pelabuhan: ${st.facilities.seaportExposed}</div>
         </div>
       `;
 
@@ -7466,6 +7603,12 @@
           <td class="mono-cell">${st.facilities.airportExposed} / ${st.facilities.airportTotal}</td>
           <td>Unit</td>
           <td>Prasarana transportasi udara di zona PM2.5 &ge; ${st.threshold} µg/m³ (<code>layer_dampak/airport</code>)</td>
+        </tr>
+        <tr>
+          <td>Pelabuhan &amp; Dermaga Terdampak / Total Wilayah</td>
+          <td class="mono-cell">${st.facilities.seaportExposed} / ${st.facilities.seaportTotal}</td>
+          <td>Unit</td>
+          <td>Pelabuhan laut &amp; terminal penyeberangan di zona PM2.5 &ge; ${st.threshold} µg/m³ (<code>seaports_kalbar.geojson</code>)</td>
         </tr>
         <tr>
           <td>Curah Hujan Harian Wilayah (${st.rainfall && st.rainfall.available ? st.rainfall.source : 'CHIRPS / ERA5-Land'})</td>
@@ -7710,82 +7853,349 @@
       }
     }
 
-    // 8J. EKSPOR CSV LENGKAP & CETAK LAPORAN LANDSCAPE TERSTRUKTUR
-    function downloadComprehensiveCsv() {
-      const st = computeComprehensiveStats();
+    // 8J. EKSPOR CSV LENGKAP (SELURUH WILAYAH ADMINISTRASI) & CETAK LAPORAN LANDSCAPE TERSTRUKTUR
+    function computeCsvValidationFromPairs(pairs, sameUnit) {
+      return computePairwiseValidationStats(pairs.map(x => ({ m: x.m, o: x.o })), sameUnit);
+    }
+
+    function buildCsvActiveDayContext() {
+      const step = getActiveStepObj();
+      const targetDate = step.ddmmyyyy;
+      const activeDateIso = step.isoDate;
+      const isForecastDay = Boolean(step && step.isForecast);
       const modeName = timelineMode === 'seasonal' ? 'Harian (1 Agt - 3 Nov 2026)' : 'Episode Puncak (26 Agt - 3 Sep 2026)';
-      const merraMeanStr = st.comparison.merra.mean !== null ? st.comparison.merra.mean.toFixed(2) : 'Tidak tersedia';
-      const modisMeanStr = st.comparison.modis.mean !== null ? st.comparison.modis.mean.toFixed(3) : 'Tidak tersedia';
-      const camsMeanStr = st.comparison.cams.mean !== null ? st.comparison.cams.mean.toFixed(2) : 'Tidak tersedia';
-      const frpMeanStr = (!st.hotspot.isForecastDay && st.hotspot.frpStats.mean !== null) ? st.hotspot.frpStats.mean.toFixed(2) : 'Tidak tersedia';
-      const frpMaxStr = (!st.hotspot.isForecastDay && st.hotspot.frpStats.max !== null) ? st.hotspot.frpStats.max.toFixed(2) : 'Tidak tersedia';
-      const totalHotspotStr = st.hotspot.isForecastDay ? 'Tidak tersedia (Forecast)' : st.hotspot.total;
+      const threshold = parseFloat(document.getElementById('thresholdSlider').value);
+      const mitigationPct = parseInt(document.getElementById('mitigationSlider').value, 10);
+      const emissionFactor = 1 - (mitigationPct / 100);
+      const isManualWind = document.getElementById('chkManualWind').checked;
 
-      const baseRows = st.rows.length > 0 ? st.rows : [{
-        Kategori_ISPU: 'Tidak ada sebaran asap terdeteksi',
-        Rentang_ugm3: '-',
-        PM25_Rata_ugm3: 0,
-        PM25_Maks_ugm3: 0,
-        Luas_km2: 0,
-        Durasi_Paparan_Hari: 0,
-        Skor_Bahaya_H: '1.00',
-        Poligon_Gambut_KHG: 0,
-        Fasilitas_Rentan_Unit: 0,
-        Skor_Kerentanan_Paparan_VE: '1.00',
-        Indeks_Risiko_BNPB_IPCC: '0.000',
-        Kelas_Risiko: 'Rendah',
-        Status_Ambang: 'AMAN'
-      }];
+      const { activeWindFromDeg, activeWindSpeed, activeWindLabel } = resolveActiveWindState(step, activeDateIso, isManualWind);
+      const flowToDeg = (activeWindFromDeg + 180) % 360;
+      const flowRad = (flowToDeg - 90) * (Math.PI / 180);
+      const windDistScale = (activeWindSpeed / 16) * 0.14;
+      const dynamicShiftLon = isManualWind ? Math.cos(flowRad) * windDistScale : 0;
+      const dynamicShiftLat = isManualWind ? -Math.sin(flowRad) * windDistScale : 0;
+      const shiftSuffix = (dynamicShiftLon !== 0 || dynamicShiftLat !== 0)
+        ? `${dynamicShiftLon.toFixed(3)}_${dynamicShiftLat.toFixed(3)}`
+        : '';
 
-      const exportObjects = baseRows.map(r => {
-        const areaKm2 = Number(r.Luas_km2) || 0;
-        return {
-          Wilayah_Analisis: st.regionLabel,
-          Tanggal_Simulasi: st.targetDate,
-          Mode_Waktu: modeName,
-          Kategori_ISPU: r.Kategori_ISPU,
-          Rentang_Konsentrasi_ug_m3: r.Rentang_ugm3,
-          PM25_Rata_Rata_ug_m3: r.PM25_Rata_ugm3,
-          PM25_Maksimum_ug_m3: r.PM25_Maks_ugm3,
-          Luas_Zona_km2: areaKm2,
-          Ambang_Bahaya_PM25_ug_m3: st.threshold,
-          Status_Ambang: r.Status_Ambang,
-          Total_Luas_Melebihi_Ambang_km2: Math.round(st.expSummary.totalDangerAreaKm2),
-          Total_Estimasi_Populasi_Terpapar_Jiwa: st.expSummary.estExposedPop,
-          Persentase_Populasi_Terpapar_Persen: st.expSummary.popPct,
-          Durasi_Paparan_Hari_Sejak_1Agt: r.Durasi_Paparan_Hari,
-          Skor_Bahaya_H_Maks5: r.Skor_Bahaya_H,
-          Poligon_Gambut_KHG_Bertampalan: r.Poligon_Gambut_KHG,
-          Fasilitas_Rentan_Dalam_Zona_Unit: r.Fasilitas_Rentan_Unit,
-          Skor_Kerentanan_Paparan_VE_Maks5: r.Skor_Kerentanan_Paparan_VE,
-          Indeks_Risiko_BNPB_IPCC_0_1: r.Indeks_Risiko_BNPB_IPCC,
-          Kelas_Risiko_BNPB_IPCC: r.Kelas_Risiko,
-          Total_Hotspot_VIIRS_Titik: totalHotspotStr,
-          Hotspot_NOAA20_Titik: st.hotspot.isForecastDay ? 'Tidak tersedia' : st.hotspot.bySensor['VIIRS NOAA-20'],
-          Hotspot_NOAA21_Titik: st.hotspot.isForecastDay ? 'Tidak tersedia' : st.hotspot.bySensor['VIIRS NOAA-21'],
-          Hotspot_SNPP_Titik: st.hotspot.isForecastDay ? 'Tidak tersedia' : st.hotspot.bySensor['VIIRS Suomi-NPP'],
-          FRP_Rata_Rata_MW: frpMeanStr,
-          FRP_Maksimum_MW: frpMaxStr,
-          Faskes_Terdampak_Unit: st.facilities.healthExposed,
-          Sekolah_Terdampak_Unit: st.facilities.eduExposed,
-          Bandara_Helipad_Terdampak_Unit: st.facilities.airportExposed,
-          Luas_Gambut_KHG_Wilayah_ha: Math.round(st.peat.areaHa),
-          Luas_Area_Terbakar_MODIS_km2: st.burned.areaKm2.toFixed(2),
-          Pembanding_MERRA2_PM25_Rata_ug_m3: merraMeanStr,
-          Pembanding_MODIS_AOD_550nm_Rata: modisMeanStr,
-          Pembanding_CAMS_PM25_Rata_ug_m3: camsMeanStr,
-          Curah_Hujan_mm_hari: (st.rainfall && st.rainfall.available) ? st.rainfall.meanMm.toFixed(2) : 'Tidak tersedia',
-          Kategori_Hujan: st.rainfall ? st.rainfall.category : 'Tidak tersedia',
-          Sumber_Curah_Hujan: (st.rainfall && st.rainfall.available) ? st.rainfall.source : 'Tidak tersedia',
-          Validasi_MERRA2_r: (st.validation && st.validation.merra.r !== null) ? st.validation.merra.r.toFixed(3) : 'N/A',
-          Validasi_MERRA2_Bias_ug_m3: (st.validation && st.validation.merra.bias !== null) ? st.validation.merra.bias.toFixed(2) : 'N/A',
-          Validasi_MERRA2_RMSE_ug_m3: (st.validation && st.validation.merra.rmse !== null) ? st.validation.merra.rmse.toFixed(2) : 'N/A',
-          Validasi_MODIS_AOD_r: (st.validation && st.validation.modis.r !== null) ? st.validation.modis.r.toFixed(3) : 'N/A',
-          Validasi_CAMS_r: (st.validation && st.validation.cams.r !== null) ? st.validation.cams.r.toFixed(3) : 'N/A',
-          Validasi_CAMS_RMSE_ug_m3: (st.validation && st.validation.cams.rmse !== null) ? st.validation.cams.rmse.toFixed(2) : 'N/A',
-          Sumber_Data: 'HYSPLIT; ERA5 Wind (Darat & Laut); UCSB CHIRPS Daily (Agt-Sep) & ERA5-Land (Okt-Nov); BPS Kalbar; NASA FIRMS VIIRS 375m; KHG Gambut; MODIS MCD64A1; MERRA-2; MODIS AOD; CAMS'
-        };
+      const rawDayHysplit = dataStore.hysplitByDate[activeDateIso] || [];
+      const dayHysplitProcessed = rawDayHysplit.map(feat => {
+        const p = feat.properties || {};
+        const rawRata = parseFloat(String(p.pm25_rata || 0).replace(',', '.')) || 0;
+        const rawMaks = parseFloat(String(p.pm25_maks || rawRata).replace(',', '.')) || rawRata;
+        const rawLuasKm2 = parseFloat(String(p.luas_km2 || 0).replace(',', '.')) || 0;
+
+        const effRata = Number((rawRata * emissionFactor).toFixed(1));
+        const effMaks = Number((rawMaks * emissionFactor).toFixed(1));
+
+        let displayFeature = feat;
+        if (isManualWind && (dynamicShiftLon !== 0 || dynamicShiftLat !== 0)) {
+          const shiftRing = ring => ring.map(pt => [pt[0] + dynamicShiftLon, pt[1] + dynamicShiftLat]);
+          let displayGeometry = feat.geometry;
+          if (feat.geometry.type === 'Polygon') {
+            displayGeometry = { type: 'Polygon', coordinates: feat.geometry.coordinates.map(shiftRing) };
+          } else if (feat.geometry.type === 'MultiPolygon') {
+            displayGeometry = { type: 'MultiPolygon', coordinates: feat.geometry.coordinates.map(poly => poly.map(shiftRing)) };
+          }
+          displayFeature = { type: 'Feature', properties: p, geometry: displayGeometry };
+        }
+
+        const ispu = getIspuCategory(effRata);
+        const katLabel = mitigationPct === 0 ? (p.kategori || ispu.label) : ispu.label;
+        const risk = evaluateBnpbIpccRisk(displayFeature, effRata, effMaks, activeDateIso, shiftSuffix);
+        const adminHits = dataStore.adminFeatures.length > 0 ? getSmokeAdminIntersections(displayFeature) : [];
+
+        return { displayFeature, rawLuasKm2, effRata, effMaks, katLabel, risk, adminHits };
       });
+
+      // Prakalkulasi pasangan validasi sekali untuk seluruh Kalbar, lalu disaring per Kab/Kota
+      const period = getWeeklyPeriodForIsoDate(activeDateIso);
+      const weekDates = [];
+      const cur = new Date(`${period.start}T00:00:00Z`);
+      const endD = new Date(`${period.end}T00:00:00Z`);
+      while (cur <= endD) {
+        const iso = cur.toISOString().slice(0, 10);
+        if (dataStore.hysplitByDate[iso] && dataStore.hysplitByDate[iso].length > 0) {
+          weekDates.push(iso);
+        }
+        cur.setUTCDate(cur.getUTCDate() + 1);
+      }
+
+      const weeklyMeanAt = (lon, lat) => {
+        if (!weekDates.length) return 0;
+        let s = 0;
+        for (let i = 0; i < weekDates.length; i++) {
+          s += getHysplitPm25AtPointForDate(lon, lat, weekDates[i], emissionFactor);
+        }
+        return s / weekDates.length;
+      };
+
+      const allHysplitDates = Object.keys(dataStore.hysplitByDate);
+      const seasonalMaxAt = (lon, lat) => {
+        let mx = 0;
+        for (let i = 0; i < allHysplitDates.length; i++) {
+          const v = getHysplitPm25AtPointForDate(lon, lat, allHysplitDates[i], emissionFactor);
+          if (v > mx) mx = v;
+        }
+        return mx;
+      };
+
+      const merraObsPairs = [];
+      for (let i = 0; i < dataStore.merra.length; i++) {
+        const f = dataStore.merra[i];
+        const obs = Number(extractPropValue(f.properties, ['pm25_ugm3', 'PM25', 'pm25', 'value'], NaN));
+        const ctr = getGridFeatureCenter(f);
+        if (!isNaN(obs) && ctr) merraObsPairs.push({ feat: f, m: weeklyMeanAt(ctr[0], ctr[1]), o: obs });
+      }
+
+      const modisObsPairs = [];
+      for (let i = 0; i < dataStore.modis.length; i++) {
+        const f = dataStore.modis[i];
+        const obs = Number(extractPropValue(f.properties, ['aod_550nm', 'aod', 'AOD', 'value'], NaN));
+        const ctr = getGridFeatureCenter(f);
+        if (!isNaN(obs) && ctr) modisObsPairs.push({ feat: f, m: weeklyMeanAt(ctr[0], ctr[1]), o: obs });
+      }
+
+      const camsObsPairs = [];
+      for (let i = 0; i < dataStore.cams.length; i++) {
+        const f = dataStore.cams[i];
+        const obs = extractPm25Value(f.properties);
+        const ctr = getGridFeatureCenter(f);
+        if (obs !== null && !isNaN(obs) && ctr) camsObsPairs.push({ feat: f, m: seasonalMaxAt(ctr[0], ctr[1]), o: obs });
+      }
+
+      return {
+        targetDate,
+        activeDateIso,
+        isForecastDay,
+        modeName,
+        threshold,
+        mitigationPct,
+        emissionFactor,
+        activeWindLabel,
+        hasAdminPolys: dataStore.adminFeatures.length > 0,
+        dayHysplitProcessed,
+        merraObsPairs,
+        modisObsPairs,
+        camsObsPairs
+      };
+    }
+
+    function buildCsvSummaryRowForRegion(regionScope, ctx) {
+      const isProv = regionScope === 'ALL';
+      const regionLabel = isProv ? 'Provinsi Kalimantan Barat (14 Kab/Kota)' : regionScope;
+
+      const areaByIspu = {
+        'Sedang': 0,
+        'Tidak sehat': 0,
+        'Sangat tidak sehat': 0,
+        'Berbahaya': 0
+      };
+      const dangerPolygons = [];
+      let totalDangerAreaKm2 = 0;
+      let totalSmokeAreaKm2 = 0;
+      let weightedPmSum = 0;
+      let simplePmSum = 0;
+      let matchedCount = 0;
+      let maxEffRata = 0;
+      let maxEffMaks = 0;
+      let maxDurationDays = 0;
+      let maxRiskObj = null;
+
+      ctx.dayHysplitProcessed.forEach(item => {
+        let matches = false;
+        let luasKm2 = item.rawLuasKm2;
+
+        if (isProv) {
+          matches = true;
+        } else if (ctx.hasAdminPolys) {
+          const hit = item.adminHits.find(h => h.kabName === regionScope);
+          if (hit && hit.areaKm2 > 0) {
+            matches = true;
+            luasKm2 = Number(hit.areaKm2.toFixed(1));
+          }
+        } else if (featureMatchesDistrict(item.displayFeature, regionScope)) {
+          matches = true;
+        }
+
+        if (!matches) return;
+
+        matchedCount++;
+        totalSmokeAreaKm2 += luasKm2;
+        weightedPmSum += item.effRata * luasKm2;
+        simplePmSum += item.effRata;
+        if (item.effRata > maxEffRata) maxEffRata = item.effRata;
+        if (item.effMaks > maxEffMaks) maxEffMaks = item.effMaks;
+
+        const normKat = String(item.katLabel || '').toLowerCase();
+        if (normKat.includes('sangat tidak')) areaByIspu['Sangat tidak sehat'] += luasKm2;
+        else if (normKat.includes('tidak sehat')) areaByIspu['Tidak sehat'] += luasKm2;
+        else if (normKat.includes('berbahaya')) areaByIspu['Berbahaya'] += luasKm2;
+        else areaByIspu['Sedang'] += luasKm2;
+
+        if (item.effRata >= ctx.threshold) {
+          totalDangerAreaKm2 += luasKm2;
+          dangerPolygons.push(item.displayFeature);
+        }
+
+        if (item.risk) {
+          if (item.risk.durationDays > maxDurationDays) maxDurationDays = item.risk.durationDays;
+          if (!maxRiskObj || item.risk.normalizedRisk > maxRiskObj.normalizedRisk) {
+            maxRiskObj = item.risk;
+          }
+        }
+      });
+
+      const meanPmVal = matchedCount > 0
+        ? Number((totalSmokeAreaKm2 > 0 ? (weightedPmSum / totalSmokeAreaKm2) : (simplePmSum / matchedCount)).toFixed(1))
+        : 0;
+      const highestIspuCat = matchedCount > 0 ? getIspuCategory(maxEffRata).label : 'Tidak ada sebaran asap terdeteksi';
+
+      const popCalc = computeArealWeightedPopulation(dangerPolygons, regionScope);
+      const popPct = popCalc.totalRefPop > 0 ? ((popCalc.exposedPop / popCalc.totalRefPop) * 100).toFixed(1) : '0.0';
+
+      // Fasilitas vital total & terdampak ambang batas di wilayah
+      const totalHealthCount = dataStore.health.filter(f => featureMatchesDistrict(f, regionScope)).length;
+      const totalEduCount = dataStore.education.filter(f => featureMatchesDistrict(f, regionScope)).length;
+      const totalAirportCount = dataStore.airport.filter(f => featureMatchesDistrict(f, regionScope)).length;
+      const totalSeaportCount = dataStore.seaport.filter(f => featureMatchesDistrict(f, regionScope)).length;
+      const exposedHealthCount = countExposedFacilitiesInDangerPolygons(dangerPolygons, dataStore.health, spatialGrids.health, regionScope);
+      const exposedEduCount = countExposedFacilitiesInDangerPolygons(dangerPolygons, dataStore.education, spatialGrids.education, regionScope);
+      const exposedAirportCount = countExposedFacilitiesInDangerPolygons(dangerPolygons, dataStore.airport, spatialGrids.airport, regionScope);
+      const exposedSeaportCount = countExposedFacilitiesInDangerPolygons(dangerPolygons, dataStore.seaport, spatialGrids.seaport, regionScope);
+
+      // Lahan gambut KHG & Burned Area MODIS di wilayah
+      const filteredPeat = dataStore.peat.filter(f => featureMatchesDistrict(f, regionScope));
+      let totalPeatHa = 0;
+      filteredPeat.forEach(f => {
+        const p = f.properties || {};
+        const areaM2 = parseFloat(String(p.shape_Area || 0).replace(',', '.'));
+        if (areaM2 > 0) {
+          totalPeatHa += areaM2 / 10000;
+        } else if (typeof turf !== 'undefined' && f.geometry) {
+          try { totalPeatHa += turf.area(f) / 10000; } catch (e) {}
+        }
+      });
+
+      const filteredBurned = dataStore.burnedArea.filter(f => featureMatchesDistrict(f, regionScope));
+      let totalBurnedKm2 = 0;
+      if (typeof turf !== 'undefined') {
+        filteredBurned.forEach(f => {
+          try { totalBurnedKm2 += turf.area(f) / 1e6; } catch (e) {}
+        });
+      }
+
+      // Hotspot VIIRS di wilayah
+      const dayPool = dataStore.hotspotsByDate[ctx.activeDateIso] || [];
+      const dayHotspots = isProv ? dayPool : dayPool.filter(f => featureMatchesDistrict(f, regionScope));
+      const sensorCounts = { 'VIIRS NOAA-20': 0, 'VIIRS NOAA-21': 0, 'VIIRS Suomi-NPP': 0 };
+      const frpValues = [];
+      let hotspotsOnPeatCount = 0;
+      dayHotspots.forEach(f => {
+        const p = f.properties || {};
+        const sat = p._sourceSat || p.satellite || 'VIIRS';
+        if (sensorCounts[sat] !== undefined) sensorCounts[sat]++;
+        const rawFrp = parseFloat(String(p.frp ?? '').replace(',', '.'));
+        if (!isNaN(rawFrp)) frpValues.push(Number((rawFrp * ctx.emissionFactor).toFixed(2)));
+        if (filteredPeat.length > 0 && typeof turf !== 'undefined') {
+          const peatCands = spatialGrids.peat ? querySpatialGrid(spatialGrids.peat, f) : filteredPeat;
+          if (peatCands.some(peatFeat => fastIntersectsCheck(f, peatFeat))) hotspotsOnPeatCount++;
+        }
+      });
+      const frpStats = summarizeNumericArray(frpValues);
+
+      // Pembanding & Validasi wilayah
+      const merraReg = isProv ? ctx.merraObsPairs : ctx.merraObsPairs.filter(x => featureMatchesDistrict(x.feat, regionScope));
+      const modisReg = isProv ? ctx.modisObsPairs : ctx.modisObsPairs.filter(x => featureMatchesDistrict(x.feat, regionScope));
+      const camsReg = isProv ? ctx.camsObsPairs : ctx.camsObsPairs.filter(x => featureMatchesDistrict(x.feat, regionScope));
+
+      const merraStats = summarizeNumericArray(merraReg.map(x => x.o));
+      const modisStats = summarizeNumericArray(modisReg.map(x => x.o));
+      const camsStats = summarizeNumericArray(camsReg.map(x => x.o));
+
+      const valMerra = computeCsvValidationFromPairs(merraReg, true);
+      const valModis = computeCsvValidationFromPairs(modisReg, false);
+      const valCams = computeCsvValidationFromPairs(camsReg, true);
+
+      const rainfall = getDailyRainSummary(ctx.activeDateIso, regionScope);
+
+      return {
+        Wilayah_Analisis: regionLabel,
+        Tingkat_Wilayah: isProv ? 'Provinsi' : 'Kabupaten/Kota',
+        Tanggal_Simulasi: ctx.targetDate,
+        Mode_Waktu: ctx.modeName,
+        Kategori_ISPU_Tertinggi: highestIspuCat,
+        PM25_Rata_Rata_ug_m3: meanPmVal,
+        PM25_Maksimum_ug_m3: Number(maxEffMaks.toFixed(1)),
+        Total_Luas_Sebaran_Asap_km2: Number(totalSmokeAreaKm2.toFixed(1)),
+        Luas_Zona_Sedang_km2: Number(areaByIspu['Sedang'].toFixed(1)),
+        Luas_Zona_Tidak_Sehat_km2: Number(areaByIspu['Tidak sehat'].toFixed(1)),
+        Luas_Zona_Sangat_Tidak_Sehat_km2: Number(areaByIspu['Sangat tidak sehat'].toFixed(1)),
+        Luas_Zona_Berbahaya_km2: Number(areaByIspu['Berbahaya'].toFixed(1)),
+        Ambang_Bahaya_PM25_ug_m3: ctx.threshold,
+        Status_Ambang: dangerPolygons.length > 0 ? 'MELEBIHI AMBANG' : 'AMAN',
+        Total_Luas_Melebihi_Ambang_km2: Math.round(totalDangerAreaKm2),
+        Jumlah_Penduduk_BPS_Jiwa: popCalc.totalRefPop,
+        Total_Estimasi_Populasi_Terpapar_Jiwa: popCalc.exposedPop,
+        Persentase_Populasi_Terpapar_Persen: popPct,
+        Durasi_Paparan_Maks_Hari_Sejak_1Agt: maxDurationDays,
+        Skor_Bahaya_H_Maks5: maxRiskObj ? maxRiskObj.hazardScore.toFixed(2) : '1.00',
+        Skor_Kerentanan_Paparan_VE_Maks5: maxRiskObj ? maxRiskObj.vulnExpScore.toFixed(2) : '1.00',
+        Indeks_Risiko_BNPB_IPCC_Maks_0_1: maxRiskObj ? maxRiskObj.normalizedRisk.toFixed(3) : '0.000',
+        Kelas_Risiko_BNPB_IPCC: maxRiskObj ? maxRiskObj.riskClass.label : 'Rendah',
+        Total_Hotspot_VIIRS_Titik: ctx.isForecastDay ? 'Tidak tersedia (Forecast)' : dayHotspots.length,
+        Hotspot_NOAA20_Titik: ctx.isForecastDay ? 'Tidak tersedia' : sensorCounts['VIIRS NOAA-20'],
+        Hotspot_NOAA21_Titik: ctx.isForecastDay ? 'Tidak tersedia' : sensorCounts['VIIRS NOAA-21'],
+        Hotspot_SNPP_Titik: ctx.isForecastDay ? 'Tidak tersedia' : sensorCounts['VIIRS Suomi-NPP'],
+        Hotspot_Di_Gambut_Titik: ctx.isForecastDay ? 'Tidak tersedia' : hotspotsOnPeatCount,
+        FRP_Rata_Rata_MW: (!ctx.isForecastDay && frpStats.mean !== null) ? frpStats.mean.toFixed(2) : 'Tidak tersedia',
+        FRP_Maksimum_MW: (!ctx.isForecastDay && frpStats.max !== null) ? frpStats.max.toFixed(2) : 'Tidak tersedia',
+        Faskes_Terdampak_Unit: exposedHealthCount,
+        Total_Faskes_Wilayah_Unit: totalHealthCount,
+        Sekolah_Terdampak_Unit: exposedEduCount,
+        Total_Sekolah_Wilayah_Unit: totalEduCount,
+        Bandara_Helipad_Terdampak_Unit: exposedAirportCount,
+        Total_Bandara_Helipad_Wilayah_Unit: totalAirportCount,
+        Pelabuhan_Dermaga_Terdampak_Unit: exposedSeaportCount,
+        Total_Pelabuhan_Dermaga_Wilayah_Unit: totalSeaportCount,
+        Poligon_Gambut_KHG_Wilayah_Unit: filteredPeat.length,
+        Luas_Gambut_KHG_Wilayah_ha: Math.round(totalPeatHa),
+        Luas_Area_Terbakar_MODIS_km2: totalBurnedKm2.toFixed(2),
+        Pembanding_MERRA2_PM25_Rata_ug_m3: merraStats.mean !== null ? merraStats.mean.toFixed(2) : 'Tidak tersedia',
+        Pembanding_MODIS_AOD_550nm_Rata: modisStats.mean !== null ? modisStats.mean.toFixed(3) : 'Tidak tersedia',
+        Pembanding_CAMS_PM25_Rata_ug_m3: camsStats.mean !== null ? camsStats.mean.toFixed(2) : 'Tidak tersedia',
+        Curah_Hujan_mm_hari: (rainfall && rainfall.available) ? rainfall.meanMm.toFixed(2) : 'Tidak tersedia',
+        Kategori_Hujan: rainfall ? rainfall.category : 'Tidak tersedia',
+        Sumber_Curah_Hujan: (rainfall && rainfall.available) ? rainfall.source : 'Tidak tersedia',
+        Validasi_MERRA2_r: valMerra.r !== null ? valMerra.r.toFixed(3) : 'N/A',
+        Validasi_MERRA2_Bias_ug_m3: valMerra.bias !== null ? valMerra.bias.toFixed(2) : 'N/A',
+        Validasi_MERRA2_RMSE_ug_m3: valMerra.rmse !== null ? valMerra.rmse.toFixed(2) : 'N/A',
+        Validasi_MODIS_AOD_r: valModis.r !== null ? valModis.r.toFixed(3) : 'N/A',
+        Validasi_CAMS_r: valCams.r !== null ? valCams.r.toFixed(3) : 'N/A',
+        Validasi_CAMS_RMSE_ug_m3: valCams.rmse !== null ? valCams.rmse.toFixed(2) : 'N/A',
+        Skenario_Mitigasi_Emisi_Persen: ctx.mitigationPct,
+        Angin_Dominan: ctx.activeWindLabel,
+        Sumber_Data: 'HYSPLIT; ERA5 Wind (Darat & Laut); UCSB CHIRPS Daily (Agt-Sep) & ERA5-Land (Okt-Nov); BPS Kalbar; NASA FIRMS VIIRS 375m; KHG Gambut; MODIS MCD64A1; MERRA-2; MODIS AOD; CAMS'
+      };
+    }
+
+    function downloadComprehensiveCsv() {
+      syncComparisonWithMainSlider(true);
+      const ctx = buildCsvActiveDayContext();
+
+      const districtNames = dataStore.adminFeatures.length > 0
+        ? [...new Set(dataStore.adminFeatures.map(f => {
+            const p = f.properties || {};
+            return p.WADMKK || p.NAMOBJ;
+          }).filter(Boolean))].sort()
+        : Array.from(document.querySelectorAll('#districtFilter option'))
+            .map(o => o.value)
+            .filter(v => v && v !== 'ALL')
+            .sort();
+
+      const regionScopes = ['ALL', ...districtNames];
+      const exportObjects = regionScopes.map(scope => buildCsvSummaryRowForRegion(scope, ctx));
 
       const headers = Object.keys(exportObjects[0]);
       const csvLines = [
@@ -7797,10 +8207,9 @@
       const blob = new Blob([bom + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const safeRegion = st.districtFilter === 'ALL' ? 'Kalbar' : st.districtFilter.replace(/\s+/g, '_');
-      const safeDate = st.targetDate.replace(/\//g, '-');
+      const safeDate = ctx.targetDate.replace(/\//g, '-');
       a.href = url;
-      a.download = `Laporan_Risiko_Karhutla_${safeRegion}_${safeDate}.csv`;
+      a.download = `Laporan_Risiko_Karhutla_Seluruh_KabKota_Kalbar_${safeDate}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -8147,8 +8556,8 @@
           </div>
           <div class="rep-kpi">
             <div class="rk-title">Objek Vital Terdampak</div>
-            <div class="rk-val">${st.facilities.healthExposed + st.facilities.eduExposed + st.facilities.airportExposed} Unit</div>
-            <div class="rk-note">Faskes: ${st.facilities.healthExposed} | Sekolah: ${st.facilities.eduExposed} | Bandara: ${st.facilities.airportExposed}</div>
+            <div class="rk-val">${st.facilities.healthExposed + st.facilities.eduExposed + st.facilities.airportExposed + st.facilities.seaportExposed} Unit</div>
+            <div class="rk-note">Faskes: ${st.facilities.healthExposed} | Sekolah: ${st.facilities.eduExposed} | Bandara: ${st.facilities.airportExposed} | Pelabuhan: ${st.facilities.seaportExposed}</div>
           </div>
           <div class="rep-kpi">
             <div class="rk-title">Luas Lahan Gambut (KHG)</div>
@@ -8220,7 +8629,7 @@
               <tr>
                 <td>Infrastruktur &amp; Layanan Publik</td>
                 <td>Unit Terdampak di Zona &ge; ${st.threshold} µg/m³</td>
-                <td>Faskes: ${st.facilities.healthExposed}/${st.facilities.healthTotal} unit &bull; Sekolah: ${st.facilities.eduExposed}/${st.facilities.eduTotal} unit &bull; Bandara/Helipad: ${st.facilities.airportExposed}/${st.facilities.airportTotal} unit</td>
+                <td>Faskes: ${st.facilities.healthExposed}/${st.facilities.healthTotal} unit &bull; Sekolah: ${st.facilities.eduExposed}/${st.facilities.eduTotal} unit &bull; Bandara/Helipad: ${st.facilities.airportExposed}/${st.facilities.airportTotal} unit &bull; Pelabuhan: ${st.facilities.seaportExposed}/${st.facilities.seaportTotal} unit</td>
                 <td>Layer Objek Vital Provinsi Kalimantan Barat</td>
               </tr>
               <tr>
@@ -8302,7 +8711,8 @@
               popPct: st.expSummary.popPct,
               exposedSchools: st.facilities.eduExposed,
               exposedHealth: st.facilities.healthExposed,
-              exposedAirport: st.facilities.airportExposed
+              exposedAirport: st.facilities.airportExposed,
+              exposedSeaports: st.facilities.seaportExposed
             }).items.map(it => `<li><strong>${it.title}:</strong> ${it.text}</li>`).join('')}
           </ul>
         </div>
@@ -8343,6 +8753,7 @@
       { id: 'chkHealth', layer: layerGroups.health },
       { id: 'chkEducation', layer: layerGroups.education },
       { id: 'chkAirport', layer: layerGroups.airport },
+      { id: 'chkSeaport', layer: layerGroups.seaport },
       { id: 'chkWind', layer: windLayer },
       { id: 'chkAdminBoundary', layer: adminBoundaryGroup },
       { id: 'chkRoiMask', layer: outsideMaskGroup },
@@ -8360,7 +8771,8 @@
           if (
             (item.id === 'chkHealth' && _dirtyVectorLayers.health) ||
             (item.id === 'chkEducation' && _dirtyVectorLayers.education) ||
-            (item.id === 'chkAirport' && _dirtyVectorLayers.airport)
+            (item.id === 'chkAirport' && _dirtyVectorLayers.airport) ||
+            (item.id === 'chkSeaport' && _dirtyVectorLayers.seaport)
           ) {
             renderFilteredFacilities();
           }
