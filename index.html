@@ -3537,6 +3537,7 @@
                   <th>PM2.5 Rata-rata (µg/m³)</th>
                   <th>PM2.5 Maks (µg/m³)</th>
                   <th>Luas Zona (km²)</th>
+                  <th>Est. Penduduk (Jiwa)</th>
                   <th>Durasi Paparan (&gt;55,4 µg/m³)</th>
                   <th>Kelas Risiko (BNPB/IPCC)</th>
                 </tr>
@@ -3612,6 +3613,30 @@
                 </tr>
               </thead>
               <tbody id="statsValidationTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TABEL 5: ANALISIS KONTRIBUSI ASAP LINTAS BATAS -->
+        <div class="stats-table-section" id="statsTransboundarySection">
+          <h3>5. Analisis Kontribusi Asap Lintas Batas (Internal Kalbar vs Wilayah/Negara Tetangga)</h3>
+          <div class="table-source-note">
+            Membandingkan konsentrasi PM2.5 total ambien (<code>pm25_harian.tif</code>) terhadap porsi emisi internal Kalbar (<code>pm25_kalbar_harian.tif</code>) serta titik reseptor lintas batas termasuk Kuching, Sarawak (<code>reseptor_harian.csv</code>).
+          </div>
+          <div id="statsTransboundarySummaryBox" style="margin-bottom:8px;"></div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Titik Reseptor</th>
+                  <th>Konteks Wilayah</th>
+                  <th>Total PM2.5 (µg/m³)</th>
+                  <th>Sumber Internal Kalbar (µg/m³)</th>
+                  <th>Porsi Dari Kalbar (%)</th>
+                  <th>Kiriman Luar Kalbar (µg/m³)</th>
+                </tr>
+              </thead>
+              <tbody id="statsTransboundaryTableBody"></tbody>
             </table>
           </div>
         </div>
@@ -5949,6 +5974,64 @@
       return { exposedPop: totalExposedPop, totalRefPop };
     }
 
+    function normalizeIspuCatKey(rawCat) {
+      const s = String(rawCat || '').toLowerCase();
+      if (s.includes('sangat tidak')) return 'Sangat tidak sehat';
+      if (s.includes('tidak sehat')) return 'Tidak sehat';
+      if (s.includes('berbahaya')) return 'Berbahaya';
+      if (s.includes('baik')) return 'Baik';
+      return 'Sedang';
+    }
+
+    function computePopulationByIspuCategory(items, districtFilter, getFeatureFn, getCatFn) {
+      const catGroups = {
+        'Sedang': [],
+        'Tidak sehat': [],
+        'Sangat tidak sehat': [],
+        'Berbahaya': []
+      };
+      (items || []).forEach(it => {
+        const feat = getFeatureFn(it);
+        const key = normalizeIspuCatKey(getCatFn(it));
+        if (feat && key in catGroups) {
+          catGroups[key].push(feat);
+        }
+      });
+
+      const basePopInfo = computeArealWeightedPopulation([], districtFilter);
+      const totalRefPop = basePopInfo.totalRefPop || 0;
+      const popByCat = {
+        'Baik': totalRefPop,
+        'Sedang': 0,
+        'Tidak sehat': 0,
+        'Sangat tidak sehat': 0,
+        'Berbahaya': 0
+      };
+
+      let sumNonBaik = 0;
+      ['Sedang', 'Tidak sehat', 'Sangat tidak sehat', 'Berbahaya'].forEach(cat => {
+        if (catGroups[cat].length > 0) {
+          const calc = computeArealWeightedPopulation(catGroups[cat], districtFilter);
+          popByCat[cat] = calc.exposedPop;
+          sumNonBaik += calc.exposedPop;
+        }
+      });
+
+      if (totalRefPop > 0 && sumNonBaik > totalRefPop) {
+        const scale = totalRefPop / sumNonBaik;
+        let scaledSum = 0;
+        ['Sedang', 'Tidak sehat', 'Sangat tidak sehat', 'Berbahaya'].forEach(cat => {
+          popByCat[cat] = Math.round(popByCat[cat] * scale);
+          scaledSum += popByCat[cat];
+        });
+        popByCat['Baik'] = Math.max(0, totalRefPop - scaledSum);
+      } else {
+        popByCat['Baik'] = Math.max(0, totalRefPop - sumNonBaik);
+      }
+
+      return { popByCat, totalRefPop };
+    }
+
     // Hitung & Render Peringkat Otomatis Top 5 Wilayah Terdampak (memakai _kabName & _adminIntersectionCache)
     function renderTop5AffectedDistricts(dayHotspotsAll, dayHysplitProcessed, isManualWind, updateDom = true) {
       const listContainer = document.getElementById('top5DistrictList');
@@ -6554,7 +6637,8 @@
             Skor_Kerentanan_Paparan_VE: risk.vulnExpScore.toFixed(2),
             Indeks_Risiko_BNPB_IPCC: risk.normalizedRisk.toFixed(3),
             Kelas_Risiko: risk.riskClass.label,
-            Status_Ambang: isDanger ? 'MELEBIHI AMBANG' : 'AMAN'
+            Status_Ambang: isDanger ? 'MELEBIHI AMBANG' : 'AMAN',
+            _feature: displayFeature
           });
         }
       });
@@ -7358,7 +7442,10 @@
             byDate[dIso] = {
               meanAll: Number(item.m || 0),
               maxAll: Number(item.x || 0),
+              localMeanAll: Number(item.lm !== undefined ? item.lm : 0),
+              localMaxAll: Number(item.lx !== undefined ? item.lx : 0),
               byKab: item.k || {},
+              receptors: item.rec || {},
               vals: Uint16Array.from(item.v)
             };
           });
@@ -8521,6 +8608,19 @@
       const validation = computeModelValidationMetrics(activeDateIso, emissionFactor, filteredMerra, filteredModis, filteredCams);
       const rainfall = getDailyRainSummary(activeDateIso, districtFilter);
 
+      const popByIspuInfo = computePopulationByIspuCategory(
+        currentSimulationResults,
+        districtFilter,
+        r => r._feature,
+        r => r.Kategori_ISPU
+      );
+      currentSimulationResults.forEach(row => {
+        const key = normalizeIspuCatKey(row.Kategori_ISPU);
+        row.Est_Penduduk_Jiwa = popByIspuInfo.popByCat[key] || 0;
+      });
+
+      const transboundary = computeTransboundarySummary(activeDateIso, districtFilter, emissionFactor);
+
       return {
         districtFilter,
         regionLabel,
@@ -8566,11 +8666,59 @@
           cams: camsStats
         },
         ispuBreakdown,
+        ispuPopBreakdown: popByIspuInfo.popByCat,
+        totalRefPop: popByIspuInfo.totalRefPop,
+        transboundary,
         dailyTrend,
         validation,
         rainfall,
         rows: currentSimulationResults
       };
+    }
+
+    function computeTransboundarySummary(activeDateIso, districtFilter, emissionFactor) {
+      const gDay = dataStore.hysplitGridLoaded ? dataStore.hysplitGridByDate[activeDateIso] : null;
+      if (!gDay) {
+        return { available: false, totalMean: 0, localMean: 0, externalMean: 0, localPct: 0, externalPct: 0, receptors: [] };
+      }
+
+      let rawTotMean = Number(gDay.meanAll || 0);
+      let rawLocMean = Number(gDay.localMeanAll || 0);
+      if (districtFilter !== 'ALL' && gDay.byKab && gDay.byKab[districtFilter]) {
+        const arr = gDay.byKab[districtFilter];
+        rawTotMean = Number(arr[0] || 0);
+        rawLocMean = Number(arr[4] !== undefined ? arr[4] : 0);
+      }
+
+      const totalMean = Number((rawTotMean * emissionFactor).toFixed(1));
+      const localMean = Number((Math.min(rawTotMean, rawLocMean) * emissionFactor).toFixed(1));
+      const externalMean = Number(Math.max(0, totalMean - localMean).toFixed(1));
+      const localPct = totalMean > 0.05 ? Number(Math.min(100, (localMean / totalMean) * 100).toFixed(1)) : 0;
+      const externalPct = totalMean > 0.05 ? Number(Math.max(0, 100 - localPct).toFixed(1)) : 0;
+
+      const receptorMeta = [
+        { key: 'Kuching', role: 'Lintas Batas Negara (Sarawak, Malaysia)' },
+        { key: 'Pontianak', role: 'Ibu Kota Provinsi (Pesisir Barat)' },
+        { key: 'Singkawang', role: 'Pesisir Utara Kalbar' },
+        { key: 'Ketapang', role: 'Kalbar Selatan (Dekat Perbatasan Kalteng)' },
+        { key: 'Sintang', role: 'Pedalaman Tengah-Timur Kalbar' },
+        { key: 'Putussibau', role: 'Hulu Timur (Dekat Batas Kalteng/Sarawak)' }
+      ];
+
+      const recObj = gDay.receptors || {};
+      const receptors = receptorMeta.map(meta => {
+        const pair = recObj[meta.key];
+        if (!Array.isArray(pair) || pair.length < 2) {
+          return { name: meta.key, role: meta.role, total: null, local: null, external: null, localPct: null };
+        }
+        const tot = Number((Number(pair[0] || 0) * emissionFactor).toFixed(1));
+        const loc = Number((Math.min(Number(pair[0] || 0), Number(pair[1] || 0)) * emissionFactor).toFixed(1));
+        const ext = Number(Math.max(0, tot - loc).toFixed(1));
+        const lPct = tot > 0.05 ? Number(Math.min(100, (loc / tot) * 100).toFixed(1)) : 0;
+        return { name: meta.key, role: meta.role, total: tot, local: loc, external: ext, localPct: lPct };
+      });
+
+      return { available: true, totalMean, localMean, externalMean, localPct, externalPct, receptors };
     }
 
     function renderStatsModalContent() {
@@ -8608,26 +8756,57 @@
       `;
 
       const hysplitBody = document.getElementById('statsHysplitTableBody');
+      const totalRefPop = st.totalRefPop || st.expSummary.totalRefPop || 0;
+      const baikPop = (st.ispuPopBreakdown && st.ispuPopBreakdown['Baik']) || 0;
+      const baikPct = totalRefPop > 0 ? ((baikPop / totalRefPop) * 100).toFixed(1) : '0.0';
+
       if (!st.rows.length) {
         hysplitBody.innerHTML = `
           <tr>
-            <td colspan="7" style="text-align:center; color:#475569; padding:12px;">
-              Tidak tersedia poligon sebaran PM2.5 HYSPLIT untuk wilayah <strong>${st.regionLabel}</strong> pada tanggal <strong>${st.targetDate}</strong>.
+            <td><strong>Baik (Sisa Wilayah Bersih)</strong></td>
+            <td class="mono-cell">0 – 15.4</td>
+            <td class="mono-cell">0.0</td>
+            <td class="mono-cell">0.0</td>
+            <td class="mono-cell">—</td>
+            <td class="mono-cell">${baikPop.toLocaleString('id-ID')} (${baikPct}%)</td>
+            <td class="mono-cell">0 hari</td>
+            <td><strong>Rendah</strong> (0.000)</td>
+          </tr>
+          <tr>
+            <td colspan="8" style="text-align:center; color:#475569; padding:10px;">
+              Tidak ada zona kategori Sedang ke atas untuk wilayah <strong>${st.regionLabel}</strong> pada tanggal <strong>${st.targetDate}</strong>.
             </td>
           </tr>
         `;
       } else {
-        hysplitBody.innerHTML = st.rows.map(r => `
+        const baikRowHtml = `
           <tr>
-            <td><strong>${r.Kategori_ISPU}</strong></td>
-            <td class="mono-cell">${r.Rentang_ugm3}</td>
-            <td class="mono-cell">${Number(r.PM25_Rata_ugm3).toFixed(1)}</td>
-            <td class="mono-cell">${Number(r.PM25_Maks_ugm3).toFixed(1)}</td>
-            <td class="mono-cell">${Number(r.Luas_km2).toLocaleString('id-ID', { maximumFractionDigits: 1 })}</td>
-            <td class="mono-cell">${r.Durasi_Paparan_Hari} hari</td>
-            <td><strong>${r.Kelas_Risiko}</strong> (${r.Indeks_Risiko_BNPB_IPCC})</td>
+            <td><strong>Baik (Zona Bersih &le; 15,4)</strong></td>
+            <td class="mono-cell">0 – 15.4</td>
+            <td class="mono-cell">&le; 15.4</td>
+            <td class="mono-cell">&le; 15.4</td>
+            <td class="mono-cell">Sisa wilayah</td>
+            <td class="mono-cell">${baikPop.toLocaleString('id-ID')} (${baikPct}%)</td>
+            <td class="mono-cell">0 hari</td>
+            <td><strong>Rendah</strong> (Aman)</td>
           </tr>
-        `).join('');
+        `;
+        hysplitBody.innerHTML = baikRowHtml + st.rows.map(r => {
+          const rPop = Number(r.Est_Penduduk_Jiwa || 0);
+          const rPct = totalRefPop > 0 ? ((rPop / totalRefPop) * 100).toFixed(1) : '0.0';
+          return `
+            <tr>
+              <td><strong>${r.Kategori_ISPU}</strong></td>
+              <td class="mono-cell">${r.Rentang_ugm3}</td>
+              <td class="mono-cell">${Number(r.PM25_Rata_ugm3).toFixed(1)}</td>
+              <td class="mono-cell">${Number(r.PM25_Maks_ugm3).toFixed(1)}</td>
+              <td class="mono-cell">${Number(r.Luas_km2).toLocaleString('id-ID', { maximumFractionDigits: 1 })}</td>
+              <td class="mono-cell">${rPop.toLocaleString('id-ID')} (${rPct}%)</td>
+              <td class="mono-cell">${r.Durasi_Paparan_Hari} hari</td>
+              <td><strong>${r.Kelas_Risiko}</strong> (${r.Indeks_Risiko_BNPB_IPCC})</td>
+            </tr>
+          `;
+        }).join('');
       }
 
       const envBody = document.getElementById('statsEnvTableBody');
@@ -8769,6 +8948,35 @@
           fmtValRow(st.validation.modis, 3),
           fmtValRow(st.validation.cams, 2)
         ].join('');
+      }
+
+      const tbBox = document.getElementById('statsTransboundarySummaryBox');
+      const tbBody = document.getElementById('statsTransboundaryTableBody');
+      if (tbBox && tbBody) {
+        const tb = st.transboundary;
+        if (!tb || !tb.available) {
+          tbBox.innerHTML = `<div class="table-source-note" style="background:#f8fafc; padding:8px 10px; border-radius:7px; border:1px solid #e2e8f0;">Grid kontinu HYSPLIT (<code>PM25_HYSPLIT_Kalbar_2026_Indexed.json</code>) belum dimuat sehingga atribusi lintas batas belum tersedia.</div>`;
+          tbBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b;">Data atribusi lintas batas belum termuat</td></tr>`;
+        } else {
+          tbBox.innerHTML = `
+            <div style="background:#f8fafc; border:1px solid rgba(15,23,42,0.12); border-radius:8px; padding:10px 12px; font-size:12px;">
+              <strong>Ringkasan Atribusi Wilayah (${st.regionLabel} &bull; ${st.targetDate}):</strong>
+              Rata-rata PM2.5 Total = <strong>${tb.totalMean.toFixed(1)} µg/m³</strong> |
+              Sumber Internal Kalbar = <strong style="color:#0369a1;">${tb.localMean.toFixed(1)} µg/m³ (${tb.localPct}%)</strong> |
+              Transpor Masuk dari Luar Kalbar = <strong style="color:#c2410c;">${tb.externalMean.toFixed(1)} µg/m³ (${tb.externalPct}%)</strong>
+            </div>
+          `;
+          tbBody.innerHTML = tb.receptors.map(rc => `
+            <tr>
+              <td><strong>${rc.name}</strong></td>
+              <td>${rc.role}</td>
+              <td class="mono-cell">${rc.total !== null ? rc.total.toFixed(1) : '—'}</td>
+              <td class="mono-cell">${rc.local !== null ? rc.local.toFixed(1) : '—'}</td>
+              <td class="mono-cell">${rc.localPct !== null ? rc.localPct.toFixed(1) + '%' : '—'}</td>
+              <td class="mono-cell">${rc.external !== null ? rc.external.toFixed(1) : '—'}</td>
+            </tr>
+          `).join('');
+        }
       }
 
       renderStatsCharts(st);
@@ -9161,6 +9369,7 @@
         'Sangat tidak sehat': 0,
         'Berbahaya': 0
       };
+      const matchedItems = [];
       const dangerPolygons = [];
       let totalDangerAreaKm2 = 0;
       let totalSmokeAreaKm2 = 0;
@@ -9190,6 +9399,7 @@
 
         if (!matches) return;
 
+        matchedItems.push(item);
         matchedCount++;
         totalSmokeAreaKm2 += luasKm2;
         weightedPmSum += item.effRata * luasKm2;
@@ -9233,6 +9443,13 @@
 
       const popCalc = computeArealWeightedPopulation(dangerPolygons, regionScope);
       const popPct = popCalc.totalRefPop > 0 ? ((popCalc.exposedPop / popCalc.totalRefPop) * 100).toFixed(1) : '0.0';
+      const popByIspuInfo = computePopulationByIspuCategory(
+        matchedItems,
+        regionScope,
+        it => it.displayFeature,
+        it => it.katLabel
+      );
+      const tbSummary = computeTransboundarySummary(ctx.activeDateIso, regionScope, ctx.emissionFactor);
 
       // Fasilitas vital total & terdampak ambang batas di wilayah
       const totalHealthCount = dataStore.health.filter(f => featureMatchesDistrict(f, regionScope)).length;
@@ -9318,6 +9535,14 @@
         Jumlah_Penduduk_BPS_Jiwa: popCalc.totalRefPop,
         Total_Estimasi_Populasi_Terpapar_Jiwa: popCalc.exposedPop,
         Persentase_Populasi_Terpapar_Persen: popPct,
+        Populasi_Baik_Jiwa: popByIspuInfo.popByCat['Baik'],
+        Populasi_Sedang_Jiwa: popByIspuInfo.popByCat['Sedang'],
+        Populasi_Tidak_Sehat_Jiwa: popByIspuInfo.popByCat['Tidak sehat'],
+        Populasi_Sangat_Tidak_Sehat_Jiwa: popByIspuInfo.popByCat['Sangat tidak sehat'],
+        Populasi_Berbahaya_Jiwa: popByIspuInfo.popByCat['Berbahaya'],
+        PM25_Rata_Sumber_Kalbar_ug_m3: tbSummary.available ? tbSummary.localMean : 'Tidak tersedia',
+        Porsi_Sumber_Kalbar_Persen: tbSummary.available ? tbSummary.localPct : 'Tidak tersedia',
+        Porsi_Lintas_Batas_Masuk_Persen: tbSummary.available ? tbSummary.externalPct : 'Tidak tersedia',
         Durasi_Paparan_Maks_Hari_Sejak_1Agt: maxDurationDays,
         Skor_Bahaya_H_Maks5: maxRiskObj ? maxRiskObj.hazardScore.toFixed(2) : '1.00',
         Skor_Kerentanan_Paparan_VE_Maks5: maxRiskObj ? maxRiskObj.vulnExpScore.toFixed(2) : '1.00',
@@ -9703,18 +9928,81 @@
         timeStyle: 'short'
       });
 
+      const repTotalPop = st.totalRefPop || st.expSummary.totalRefPop || 0;
+      const repBaikPop = (st.ispuPopBreakdown && st.ispuPopBreakdown['Baik']) || 0;
+      const repBaikPct = repTotalPop > 0 ? ((repBaikPop / repTotalPop) * 100).toFixed(1) : '0.0';
+      const baikRowRep = `
+        <tr>
+          <td><strong>Baik (Zona Bersih &le; 15,4)</strong></td>
+          <td>0 – 15.4</td>
+          <td>&le; 15.4</td>
+          <td>Sisa wilayah</td>
+          <td><strong>${repBaikPop.toLocaleString('id-ID')} (${repBaikPct}%)</strong></td>
+          <td>0 hr</td>
+          <td><strong>Rendah</strong> (Aman)</td>
+        </tr>
+      `;
       const hysplitRowsHtml = st.rows.length > 0
-        ? st.rows.map(r => `
-            <tr>
-              <td><strong>${r.Kategori_ISPU}</strong></td>
-              <td>${r.Rentang_ugm3}</td>
-              <td>${Number(r.PM25_Rata_ugm3).toFixed(1)}</td>
-              <td>${Number(r.Luas_km2).toLocaleString('id-ID', { maximumFractionDigits: 1 })}</td>
-              <td>${r.Durasi_Paparan_Hari} hr</td>
-              <td><strong>${r.Kelas_Risiko}</strong> (${r.Indeks_Risiko_BNPB_IPCC})</td>
-            </tr>
-          `).join('')
-        : `<tr><td colspan="6" style="text-align:center;">Tidak terdeteksi poligon sebaran PM2.5 pada tanggal dan wilayah terpilih.</td></tr>`;
+        ? baikRowRep + st.rows.map(r => {
+            const rPop = Number(r.Est_Penduduk_Jiwa || 0);
+            const rPct = repTotalPop > 0 ? ((rPop / repTotalPop) * 100).toFixed(1) : '0.0';
+            return `
+              <tr>
+                <td><strong>${r.Kategori_ISPU}</strong></td>
+                <td>${r.Rentang_ugm3}</td>
+                <td>${Number(r.PM25_Rata_ugm3).toFixed(1)}</td>
+                <td>${Number(r.Luas_km2).toLocaleString('id-ID', { maximumFractionDigits: 1 })}</td>
+                <td><strong>${rPop.toLocaleString('id-ID')} (${rPct}%)</strong></td>
+                <td>${r.Durasi_Paparan_Hari} hr</td>
+                <td><strong>${r.Kelas_Risiko}</strong> (${r.Indeks_Risiko_BNPB_IPCC})</td>
+              </tr>
+            `;
+          }).join('')
+        : baikRowRep + `<tr><td colspan="7" style="text-align:center;">Tidak terdeteksi zona Sedang ke atas pada tanggal dan wilayah terpilih.</td></tr>`;
+
+      const tb = st.transboundary;
+      const transboundarySectionHtml = (tb && tb.available)
+        ? `
+          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:7px; padding:10px 12px; margin-bottom:10px; font-size:8.4pt;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+              <strong>Atribusi Sumber Asap (${st.regionLabel} &bull; ${st.targetDate}):</strong>
+              <span>Total Ambien: <strong>${tb.totalMean.toFixed(1)} µg/m³</strong> &bull; Internal Kalbar: <strong style="color:#0369a1;">${tb.localMean.toFixed(1)} µg/m³ (${tb.localPct}%)</strong> &bull; Lintas Batas Masuk: <strong style="color:#c2410c;">${tb.externalMean.toFixed(1)} µg/m³ (${tb.externalPct}%)</strong></span>
+            </div>
+            <div style="height:10px; border-radius:999px; background:#fed7aa; overflow:hidden; display:flex;">
+              <div style="width:${tb.localPct}%; background:#0284c7;" title="Sumber Internal Kalbar"></div>
+              <div style="width:${tb.externalPct}%; background:#ea580c;" title="Transpor Lintas Batas Masuk"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:7.4pt; color:#475569; margin-top:4px;">
+              <span>&#9632; Sumber Kebakaran Internal Kalbar (${tb.localPct}%)</span>
+              <span>&#9632; Transpor Masuk dari Luar Kalbar (${tb.externalPct}%)</span>
+            </div>
+          </div>
+          <table class="rep-table">
+            <thead>
+              <tr>
+                <th>Titik Reseptor</th>
+                <th>Konteks Lintas Batas</th>
+                <th>Total Ambien (µg/m³)</th>
+                <th>Sumber Kalbar (µg/m³)</th>
+                <th>Porsi Kalbar (%)</th>
+                <th>Sumber Luar Kalbar (µg/m³)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${tb.receptors.map(rc => `
+                <tr>
+                  <td><strong>${rc.name}</strong></td>
+                  <td>${rc.role}</td>
+                  <td>${rc.total !== null ? rc.total.toFixed(1) : '—'}</td>
+                  <td>${rc.local !== null ? rc.local.toFixed(1) : '—'}</td>
+                  <td><strong>${rc.localPct !== null ? rc.localPct.toFixed(1) + '%' : '—'}</strong></td>
+                  <td>${rc.external !== null ? rc.external.toFixed(1) : '—'}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `
+        : `<div style="padding:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; font-size:8.2pt; color:#475569;">Data atribusi lintas batas (<code>PM25_HYSPLIT_Kalbar_2026_Indexed.json</code>) belum dimuat pada sesi ini. Unggah berkas tersebut ke folder <code>data_pjbl/</code> GitHub untuk mengaktifkan analisis lintas batas otomatis.</div>`;
 
       const hysplitWeeklySummary = (st.comparison.hysplitWeekly && st.comparison.hysplitWeekly.count > 0)
         ? `${st.comparison.hysplitWeekly.mean.toFixed(2)} µg/m³ (Min: ${st.comparison.hysplitWeekly.min.toFixed(2)}, Maks: ${st.comparison.hysplitWeekly.max.toFixed(2)}, N=${st.comparison.hysplitWeekly.count})`
@@ -9956,10 +10244,10 @@
                 <ol class="rep-cover-toc-list">
                   <li>Ringkasan Eksekutif &amp; Dashboard Visual Keseluruhan</li>
                   <li>Peta Sebaran Spasial &amp; Legenda Layer Aktif</li>
-                  <li>Tabel Sebaran PM2.5 (HYSPLIT) &amp; Risiko BNPB/IPCC</li>
+                  <li>Tabel Sebaran PM2.5, Penduduk per ISPU &amp; Risiko</li>
                   <li>Grafik Distribusi ISPU, Sensor VIIRS &amp; Tren Harian</li>
-                  <li>Ringkasan Lingkungan, HOTOSM &amp; Data Pembanding</li>
-                  <li>Perbandingan Kuantitatif, Aksi BPBD &amp; Referensi</li>
+                  <li>Lingkungan, HOTOSM, Pembanding &amp; Lintas Batas</li>
+                  <li>Rekomendasi Aksi BPBD &amp; Referensi Metodologi</li>
                 </ol>
               </div>
             </div>
@@ -10088,7 +10376,7 @@
         </div>
 
         <div class="rep-section">
-          <div class="rep-section-title">2. Tabel Sebaran PM2.5 (Model HYSPLIT) &amp; Indeks Risiko Bencana (BNPB / IPCC)</div>
+          <div class="rep-section-title">2. Tabel Sebaran PM2.5 (Model HYSPLIT), Est. Penduduk per Kategori ISPU &amp; Risiko (BNPB / IPCC)</div>
           <table class="rep-table">
             <thead>
               <tr>
@@ -10096,6 +10384,7 @@
                 <th>Rentang (µg/m³)</th>
                 <th>Rata-rata</th>
                 <th>Luas Area (km²)</th>
+                <th>Est. Penduduk (Jiwa)</th>
                 <th>Durasi</th>
                 <th>Tingkat Risiko (Indeks)</th>
               </tr>
@@ -10222,14 +10511,19 @@
         </div>
 
         <div class="rep-section">
-          <div class="rep-section-title">6. Rekomendasi Tindak Lanjut BPBD &amp; Dinas Kesehatan</div>
+          <div class="rep-section-title">6. Analisis Kontribusi Asap Lintas Batas (Kalbar &harr; Wilayah / Negara Tetangga)</div>
+          ${transboundarySectionHtml}
+        </div>
+
+        <div class="rep-section">
+          <div class="rep-section-title">7. Rekomendasi Tindak Lanjut BPBD &amp; Dinas Kesehatan</div>
           <ul style="margin:0; padding-left:18px; font-size:8.6pt; line-height:1.6; color:#0f172a;">
             ${protocolsObj.items.map(it => `<li style="margin-bottom:4px;"><strong>${it.title}:</strong> ${it.text}</li>`).join('')}
           </ul>
         </div>
 
         <div class="rep-section">
-          <div class="rep-section-title">7A. Referensi Sumber Data &amp; Dataset WebGIS</div>
+          <div class="rep-section-title">8A. Referensi Sumber Data &amp; Dataset WebGIS</div>
           <table class="rep-table">
             <thead>
               <tr>
@@ -10279,7 +10573,7 @@
         </div>
 
         <div class="rep-section">
-          <div class="rep-section-title">7B. Referensi Metode Perhitungan &amp; Pemodelan Spasial</div>
+          <div class="rep-section-title">8B. Referensi Metode Perhitungan &amp; Pemodelan Spasial</div>
           <table class="rep-table">
             <thead>
               <tr>
@@ -10297,7 +10591,7 @@
               <tr>
                 <td><strong>Estimasi Populasi Terpapar</strong></td>
                 <td><em>Areal-Weighted Spatial Overlay</em>:<br/><em>P</em><sub>terpapar</sub> = &Sigma; min(<em>P</em><sub>maks,kab</sub>, Luas<sub>irisan</sub> &times; Kepadatan<sub>kab</sub>)</td>
-                <td>Poligon asap &ge; ambang bahaya diiriskan (<code>turf.intersect</code>) dengan batas 14 Kab/Kota BPS; luas irisan per Kab/Kota dibatasi maks. luas wilayahnya lalu dikalikan kepadatan penduduk (jiwa/km&sup2;).</td>
+                <td>Poligon zona asap diiriskan (<code>turf.intersect</code>) dengan batas 14 Kab/Kota BPS baik untuk zona &ge; ambang bahaya maupun masing-masing kategori ISPU; sisa penduduk wilayah dimasukkan ke kelas <em>Baik</em>.</td>
               </tr>
               <tr>
                 <td><strong>Indeks Risiko Bencana (BNPB / IPCC)</strong></td>
@@ -10307,7 +10601,12 @@
               <tr>
                 <td><strong>Perbandingan Kuantitatif Pembanding</strong></td>
                 <td>Korelasi Pearson (<em>r</em>), <em>R</em>&sup2; = <em>r</em>&sup2;, Bias (ME) = &Sigma;(<em>M<sub>i</sub></em> &minus; <em>O<sub>i</sub></em>)/<em>N</em>, RMSE = &radic;(&Sigma;(<em>M<sub>i</sub></em> &minus; <em>O<sub>i</sub></em>)&sup2;/<em>N</em>)</td>
-                <td>Titik tengah grid pembanding (MERRA-2, MODIS AOD, CAMS) dipasangkan ke poligon HYSPLIT (<code>turf.booleanPointInPolygon</code>) terhadap rata-rata mingguan / maksimum Agt–Okt. Beda satuan (AOD) hanya dihitung <em>r</em> dan <em>R</em>&sup2;.</td>
+                <td>Titik tengah grid pembanding (MERRA-2, MODIS AOD, CAMS) dipasangkan ke grid kontinu 0,05&deg; HYSPLIT (<code>PM25_HYSPLIT_Kalbar_2026_Indexed.json</code>, fallback ke poligon ISPU) terhadap rata-rata mingguan / maksimum Agt–Okt. Beda satuan (AOD) hanya dihitung <em>r</em> dan <em>R</em>&sup2;.</td>
+              </tr>
+              <tr>
+                <td><strong>Atribusi Asap Lintas Batas</strong></td>
+                <td><em>PM</em><sub>luar</sub> = max(0, <em>PM</em><sub>total</sub> &minus; <em>PM</em><sub>sumber_kalbar</sub>)<br/>Porsi (%) = (<em>PM</em><sub>sumber_kalbar</sub> / <em>PM</em><sub>total</sub>) &times; 100%</td>
+                <td>Membandingkan simulasi total seluruh sumber (<code>pm25_harian.tif</code>) terhadap simulasi khusus emisi internal Kalbar (<code>pm25_kalbar_harian.tif</code>) pada 14 Kab/Kota serta 6 titik reseptor termasuk Kuching, Sarawak (<code>reseptor_harian.csv</code>).</td>
               </tr>
               <tr>
                 <td><strong>Meteorologi Darat &amp; Hotspot Gambut</strong></td>
