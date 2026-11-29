@@ -84,7 +84,6 @@ webgis-karhutla-kalbar/
     ├── Curah_Hujan_Kalbar_2026_Indexed.json           # Curah hujan harian terindeks (CHIRPS + ERA5-Land)
     ├── CHIRPS_Curah_Hujan_Kalbar_2026_WebGIS.csv      # Dataset CSV curah hujan harian (fallback)
     ├── trajektori_hysplit_mingguan.geojson            # Lintasan partikel NOAA HYSPLIT mingguan
-    ├── seaports_kalbar.geojson                        # Layer pelabuhan & dermaga Kalbar (HOT OSM)
     ├── hotspot/                                       # Data titik api VIIRS 375 m (1 Agt – 30 Okt 2026)
     │   ├── Hotspot_VIIRS_Kalbar_2026_Indexed.json     # Dataset hotspot terindeks (utama)
     │   ├── hotspot_viirs_noaa20.geojson               # Fallback GeoJSON NOAA-20
@@ -98,6 +97,7 @@ webgis-karhutla-kalbar/
     │   ├── education_polygon.geojson
     │   ├── health_point.geojson
     │   └── health_polygon.geojson
+    │   └── seaports_kalbar.geojson
     ├── merra2_mingguan/                               # Seri mingguan NASA MERRA-2 PM2.5
     └── MODIS_mingguan/                                # Seri mingguan NASA MODIS AOD
 ```
