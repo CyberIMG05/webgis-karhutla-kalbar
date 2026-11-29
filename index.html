@@ -2020,7 +2020,7 @@
 
     @page {
       size: A4 portrait;
-      margin: 10mm 11mm;
+      margin: 14mm 15mm;
     }
 
     @media print {
@@ -2053,8 +2053,8 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        min-height: 256mm;
-        border: 1.5px solid #cbd5e1;
+        min-height: 248mm;
+        border: 1px solid #cbd5e1;
         border-radius: 10px;
         overflow: hidden;
         background: #ffffff;
@@ -2211,13 +2211,13 @@
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
-        gap: 14px;
+        gap: 16px;
         border-bottom: 2px solid #0f172a;
-        padding-bottom: 10px;
-        margin-bottom: 14px;
+        padding-bottom: 12px;
+        margin-bottom: 20px;
       }
       .rep-header h1 {
-        font-size: 13.5pt;
+        font-size: 13pt;
         font-weight: 800;
         letter-spacing: -0.018em;
         color: #090d16;
@@ -2227,84 +2227,232 @@
       .rep-header p {
         font-size: 8.5pt;
         font-weight: 400;
-        color: #334155;
+        color: #475569;
         margin: 0;
-        line-height: 1.4;
+        line-height: 1.45;
       }
       .rep-meta-box {
         flex-shrink: 0;
-        min-width: 205px;
+        min-width: 210px;
         text-align: left;
         font-size: 8pt;
         font-family: 'IBM Plex Mono', monospace;
         background: #f8fafc;
-        padding: 8px 11px;
+        padding: 9px 12px;
         border-radius: 7px;
-        border: 1px solid #cbd5e1;
-        line-height: 1.5;
+        border: 1px solid #e2e8f0;
+        line-height: 1.55;
       }
-      .rep-kpi-row {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        margin-bottom: 14px;
-      }
-      .rep-kpi.danger {
-        grid-column: span 2;
-      }
-      .rep-kpi {
-        border: 1px solid #cbd5e1;
-        border-left: 4px solid #0284c7;
-        border-radius: 7px;
-        padding: 8px 11px;
-        background: #f8fafc;
+      /* PAGE 2: EXECUTIVE SUMMARY SCIENTIFIC DASHBOARD */
+      .rep-exec-page {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        break-after: page;
+        page-break-after: always;
+        break-inside: avoid;
         page-break-inside: avoid;
       }
-      .rep-kpi.danger { border-left-color: #dc2626; }
-      .rep-kpi .rk-title { font-size: 7.5pt; color: #475569; font-weight: 600; }
-      .rep-kpi .rk-val { font-size: 11.5pt; font-weight: 700; font-family: 'IBM Plex Mono', monospace; margin: 3px 0; }
-      .rep-kpi .rk-note { font-size: 7.5pt; color: #64748b; }
+      .rep-exec-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 14px;
+        border-bottom: 1.5px solid #e2e8f0;
+        padding-bottom: 10px;
+      }
+      .rep-exec-head h2 {
+        font-size: 14.5pt;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #090d16;
+        margin: 0 0 2px 0;
+      }
+      .rep-exec-head p {
+        font-size: 8.8pt;
+        color: #475569;
+        margin: 0;
+      }
+      .rep-exec-badge {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 8pt;
+        font-weight: 600;
+        color: #1e293b;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        padding: 5px 10px;
+        border-radius: 6px;
+        white-space: nowrap;
+      }
+      .rep-exec-kpis {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .rep-exec-kpi {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 9px;
+        padding: 12px 13px;
+      }
+      .rep-exec-kpi .ek-lbl {
+        font-size: 8pt;
+        font-weight: 600;
+        color: #475569;
+        margin-bottom: 5px;
+      }
+      .rep-exec-kpi .ek-val {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 13pt;
+        font-weight: 700;
+        color: #090d16;
+        line-height: 1.15;
+        margin-bottom: 4px;
+      }
+      .rep-exec-kpi .ek-sub {
+        font-size: 7.5pt;
+        color: #64748b;
+        line-height: 1.35;
+      }
+      .rep-exec-grid-3 {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr 0.95fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .rep-dash-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 13px 14px;
+      }
+      .rep-dash-card h4 {
+        font-size: 9.2pt;
+        font-weight: 700;
+        color: #090d16;
+        margin: 0 0 11px 0;
+        letter-spacing: -0.01em;
+      }
+      .rep-donut-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .rep-donut-legend {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+        min-width: 0;
+      }
+      .rep-donut-leg-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        font-size: 7.8pt;
+        color: #1e293b;
+      }
+      .rep-donut-leg-left {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+      .rep-donut-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .rep-hbar-list {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .rep-hbar-row {
+        display: grid;
+        grid-template-columns: 88px 1fr 48px;
+        align-items: center;
+        gap: 8px;
+        font-size: 7.8pt;
+      }
+      .rep-hbar-label {
+        color: #1e293b;
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .rep-hbar-track {
+        height: 7px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        overflow: hidden;
+      }
+      .rep-hbar-fill {
+        height: 100%;
+        border-radius: 999px;
+      }
+      .rep-hbar-val {
+        font-family: 'IBM Plex Mono', monospace;
+        font-weight: 600;
+        font-size: 7.5pt;
+        color: #0f172a;
+        text-align: right;
+      }
+      .rep-bullet-list {
+        margin: 0;
+        padding-left: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        font-size: 8pt;
+        line-height: 1.45;
+        color: #1e293b;
+      }
       .rep-two-col {
         display: block;
-        margin-bottom: 14px;
+        margin-bottom: 22px;
       }
       .rep-section,
       .rep-keep-together {
         display: block;
-        margin-bottom: 14px;
+        margin-bottom: 22px;
         break-inside: avoid;
         page-break-inside: avoid;
       }
       .rep-section-title {
-        font-size: 10.5pt;
+        font-size: 10.8pt;
         font-weight: 800;
         letter-spacing: -0.01em;
         color: #0f172a;
         border-bottom: 1.5px solid #cbd5e1;
-        padding-bottom: 4px;
-        margin-bottom: 8px;
+        padding-bottom: 6px;
+        margin-bottom: 12px;
         break-after: avoid;
         page-break-after: avoid;
       }
       .rep-table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 8.5pt;
+        font-size: 8.6pt;
       }
       .rep-table tr {
         break-inside: avoid;
         page-break-inside: avoid;
       }
       .rep-table th {
-        background: #0f172a;
+        background: #1e293b;
         color: #ffffff;
         font-weight: 700;
-        padding: 6px 8px;
+        padding: 7.5px 10px;
         text-align: left;
       }
       .rep-table td {
-        border: 1px solid #cbd5e1;
-        padding: 5.5px 8px;
+        border: 1px solid #e2e8f0;
+        padding: 7px 10px;
+        line-height: 1.48;
       }
       .rep-table tr:nth-child(even) td {
         background: #f8fafc;
@@ -2312,7 +2460,7 @@
       .rep-charts-pair {
         display: flex;
         align-items: stretch;
-        gap: 12px;
+        gap: 14px;
         break-inside: avoid;
         page-break-inside: avoid;
       }
@@ -2321,9 +2469,9 @@
         min-width: 0;
       }
       .rep-chart-box {
-        border: 1px solid #cbd5e1;
-        border-radius: 7px;
-        padding: 9px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 12px;
         text-align: center;
         background: #ffffff;
         break-inside: avoid;
@@ -2338,32 +2486,32 @@
         page-break-inside: avoid;
       }
       .rep-chart-box .rc-cap {
-        font-size: 8pt;
+        font-size: 8.2pt;
         font-weight: 600;
         color: #1e293b;
-        margin-bottom: 6px;
+        margin-bottom: 8px;
         break-after: avoid;
         page-break-after: avoid;
       }
       .rep-footer-notes {
-        font-size: 7.5pt;
+        font-size: 8pt;
         color: #334155;
         background: #f8fafc;
-        border: 1px solid #cbd5e1;
-        border-radius: 7px;
-        padding: 8px 11px;
-        line-height: 1.5;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 12px 15px;
+        line-height: 1.6;
         page-break-inside: avoid;
       }
       .rep-exec-summary {
-        background: #eff6ff;
-        border: 1px solid #bfdbfe;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
         border-left: 4px solid #0284c7;
-        border-radius: 7px;
-        padding: 9px 12px;
-        margin-bottom: 14px;
-        font-size: 8.5pt;
-        line-height: 1.5;
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin-bottom: 6px;
+        font-size: 8.6pt;
+        line-height: 1.62;
         color: #0f172a;
         page-break-inside: avoid;
       }
@@ -2374,16 +2522,16 @@
       }
       .rep-map-legend-grid {
         display: grid;
-        grid-template-columns: 1.65fr 1fr;
-        gap: 10px;
-        margin-bottom: 14px;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 14px;
+        margin-bottom: 22px;
         page-break-inside: avoid;
       }
       .rep-map-box,
       .rep-legend-box {
-        border: 1px solid #cbd5e1;
-        border-radius: 7px;
-        padding: 8px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 11px;
         background: #ffffff;
       }
       .rep-map-box img {
@@ -5619,6 +5767,7 @@
 
       districtMetrics.sort((a, b) => b.compositeScore - a.compositeScore);
       const top5 = districtMetrics.slice(0, 5);
+      window._latestTop5Districts = top5;
 
       listContainer.innerHTML = top5.map((d, idx) => {
         const rankClass = idx === 0 ? 'r1' : idx === 1 ? 'r2' : idx === 2 ? 'r3' : '';
@@ -8879,6 +9028,132 @@
         ? `${st.rainfall.meanMm.toFixed(1)} mm/hari (${st.rainfall.category}, ${st.rainfall.source})`
         : 'Tidak tersedia';
 
+      const buildReportDonutSvg = (segments) => {
+        const total = segments.reduce((s, g) => s + g.val, 0);
+        const radius = 40;
+        const circ = 2 * Math.PI * radius;
+        let offset = 0;
+        const arcs = total > 0
+          ? segments.filter(g => g.val > 0).map(g => {
+              const len = (g.val / total) * circ;
+              const str = `<circle cx="56" cy="56" r="${radius}" fill="none" stroke="${g.color}" stroke-width="17" stroke-dasharray="${len.toFixed(2)} ${(circ - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 56 56)" />`;
+              offset += len;
+              return str;
+            }).join('')
+          : `<circle cx="56" cy="56" r="${radius}" fill="none" stroke="#e2e8f0" stroke-width="17" />`;
+
+        const centerText = total > 0 ? Math.round(total).toLocaleString('id-ID') : '0';
+        const svg = `
+          <svg width="106" height="106" viewBox="0 0 112 112" style="flex-shrink:0;">
+            ${arcs}
+            <text x="56" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#090d16">${centerText}</text>
+            <text x="56" y="68" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="8.5" font-weight="600" fill="#64748b">km² asap</text>
+          </svg>
+        `;
+        const legend = segments.map(g => {
+          const pct = total > 0 ? ((g.val / total) * 100).toFixed(0) : '0';
+          return `
+            <div class="rep-donut-leg-item">
+              <div class="rep-donut-leg-left">
+                <span class="rep-donut-dot" style="background:${g.color};"></span>
+                <span>${g.label}</span>
+              </div>
+              <strong style="font-family:'IBM Plex Mono',monospace; font-size:7.5pt;">${Math.round(g.val).toLocaleString('id-ID')} (${pct}%)</strong>
+            </div>
+          `;
+        }).join('');
+        return `<div class="rep-donut-wrap">${svg}<div class="rep-donut-legend">${legend}</div></div>`;
+      };
+
+      const buildReportBarSvg = (bars) => {
+        const maxVal = Math.max(10, ...bars.map(b => b.val));
+        const chartH = 74;
+        const baseY = 92;
+        const gridLines = [0, 0.5, 1].map(f => {
+          const y = baseY - f * chartH;
+          const lbl = Math.round(f * maxVal);
+          return `<line x1="26" y1="${y.toFixed(1)}" x2="208" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1" />
+                  <text x="22" y="${(y + 3).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#64748b">${lbl}</text>`;
+        }).join('');
+        const colW = 34;
+        const gap = 22;
+        const startX = 40;
+        const cols = bars.map((b, idx) => {
+          const h = Math.max(2, (b.val / maxVal) * chartH);
+          const x = startX + idx * (colW + gap);
+          const y = baseY - h;
+          return `
+            <rect x="${x}" y="${y.toFixed(1)}" width="${colW}" height="${h.toFixed(1)}" rx="3" fill="${b.color}" />
+            <text x="${x + colW / 2}" y="${(y - 4).toFixed(1)}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="700" fill="#090d16">${b.val}</text>
+            <text x="${x + colW / 2}" y="106" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="8" font-weight="600" fill="#334155">${b.label}</text>
+          `;
+        }).join('');
+        return `<svg width="100%" viewBox="0 0 216 114" style="display:block; max-height:118px;">${gridLines}${cols}</svg>`;
+      };
+
+      const buildReportHBarList = (items, barColor = '#2563eb') => {
+        if (!items || !items.length) return '<div style="font-size:8pt; color:#64748b;">Tidak ada data untuk filter ini.</div>';
+        const maxV = Math.max(1, ...items.map(i => i.max || i.val));
+        return `<div class="rep-hbar-list">${items.map(it => {
+          const pct = Math.min(100, Math.max(it.val > 0 ? 6 : 0, (it.val / maxV) * 100));
+          return `
+            <div class="rep-hbar-row">
+              <span class="rep-hbar-label" title="${it.label}">${it.label}</span>
+              <div class="rep-hbar-track"><div class="rep-hbar-fill" style="width:${pct.toFixed(1)}%; background:${it.color || barColor};"></div></div>
+              <span class="rep-hbar-val">${it.display}</span>
+            </div>
+          `;
+        }).join('')}</div>`;
+      };
+
+      const donutSegments = [
+        { label: 'Sedang', val: st.ispuBreakdown['Sedang'].area || 0, color: '#0284c7' },
+        { label: 'Tidak Sehat', val: st.ispuBreakdown['Tidak sehat'].area || 0, color: '#f59e0b' },
+        { label: 'Sgt Tdk Sehat', val: st.ispuBreakdown['Sangat tidak sehat'].area || 0, color: '#dc2626' },
+        { label: 'Berbahaya', val: st.ispuBreakdown['Berbahaya'].area || 0, color: '#18181b' }
+      ];
+      const sensorBars = [
+        { label: 'NOAA-20', val: st.hotspot.bySensor['VIIRS NOAA-20'] || 0, color: '#2563eb' },
+        { label: 'NOAA-21', val: st.hotspot.bySensor['VIIRS NOAA-21'] || 0, color: '#0284c7' },
+        { label: 'Suomi-NPP', val: st.hotspot.bySensor['VIIRS Suomi-NPP'] || 0, color: '#0ea5e9' }
+      ];
+
+      const top5List = Array.isArray(window._latestTop5Districts) ? window._latestTop5Districts : [];
+      const top5MaxPm = Math.max(15, ...top5List.map(d => d.maxPm || 0));
+      const top5HBarItems = top5List.map(d => ({
+        label: d.kabName.replace(/^Kabupaten\s+/i, 'Kab. ').replace(/^Kota\s+/i, 'Kota '),
+        val: d.maxPm || 0,
+        max: top5MaxPm,
+        display: `${(d.maxPm || 0).toFixed(1)}`
+      }));
+
+      const facHBarItems = [
+        { label: 'Faskes', val: st.facilities.healthExposed, max: Math.max(1, st.facilities.healthTotal), display: `${st.facilities.healthExposed}/${st.facilities.healthTotal}`, color: '#0284c7' },
+        { label: 'Pendidikan', val: st.facilities.eduExposed, max: Math.max(1, st.facilities.eduTotal), display: `${st.facilities.eduExposed}/${st.facilities.eduTotal}`, color: '#2563eb' },
+        { label: 'Bandara', val: st.facilities.airportExposed, max: Math.max(1, st.facilities.airportTotal), display: `${st.facilities.airportExposed}/${st.facilities.airportTotal}`, color: '#0ea5e9' },
+        { label: 'Pelabuhan', val: st.facilities.seaportExposed, max: Math.max(1, st.facilities.seaportTotal), display: `${st.facilities.seaportExposed}/${st.facilities.seaportTotal}`, color: '#0369a1' },
+        { label: 'Api Gambut', val: st.hotspot.onPeat, max: Math.max(1, st.hotspot.total), display: `${st.hotspot.onPeat}/${st.hotspot.total}`, color: '#dc2626' }
+      ];
+
+      const protocolsObj = buildBpbdDinkesProtocols({
+        maxPm25: st.expSummary.maxPm25,
+        threshold: st.threshold,
+        districtFilter: st.districtFilter,
+        targetDate: st.targetDate,
+        step: st.step,
+        activeWindLabel: st.expSummary.activeWindLabel,
+        calcExposure: true,
+        hotspotCount: st.hotspot.total,
+        estExposedPop: st.expSummary.estExposedPop,
+        popPct: st.expSummary.popPct,
+        exposedSchools: st.facilities.eduExposed,
+        exposedHealth: st.facilities.healthExposed,
+        exposedAirport: st.facilities.airportExposed,
+        exposedSeaports: st.facilities.seaportExposed
+      });
+      const totalFacExposed = st.facilities.healthExposed + st.facilities.eduExposed + st.facilities.airportExposed + st.facilities.seaportExposed;
+      const totalFacAll = st.facilities.healthTotal + st.facilities.eduTotal + st.facilities.airportTotal + st.facilities.seaportTotal;
+
       const reportContainer = document.getElementById('printableReport');
       reportContainer.innerHTML = `
         <div class="rep-cover">
@@ -8925,7 +9200,7 @@
               </div>
 
               <div class="rep-cover-block">
-                <div class="rep-cover-block-title">Tim Penyusun &mdash; Kelompok 5 (Teknik Geodesi dan Geomatika ITB)</div>
+                <div class="rep-cover-block-title">Tim Penyusun | Kelompok 5 (Teknik Geodesi dan Geomatika ITB)</div>
                 <div class="rep-cover-team-grid">
                   <div class="rep-cover-member">
                     <span class="rep-cover-member-name">Kafi Maulana Malik</span>
@@ -8953,12 +9228,12 @@
               <div class="rep-cover-block">
                 <div class="rep-cover-block-title">Ikhtisar Struktur Laporan</div>
                 <ol class="rep-cover-toc-list">
-                  <li>Ringkasan Kondisi, Peta Sebaran &amp; KPI Dampak</li>
+                  <li>Ringkasan Eksekutif &amp; Dashboard Visual Keseluruhan</li>
+                  <li>Peta Sebaran Spasial &amp; Legenda Layer Aktif</li>
                   <li>Tabel Sebaran PM2.5 (HYSPLIT) &amp; Risiko BNPB/IPCC</li>
-                  <li>Grafik Statistik ISPU, Sensor VIIRS &amp; Tren Harian</li>
-                  <li>Ringkasan Lingkungan, Objek Vital &amp; Data Pembanding</li>
-                  <li>Perbandingan Kuantitatif Model vs Data Pembanding</li>
-                  <li>Rekomendasi Aksi BPBD/Dinkes &amp; Referensi Data WebGIS</li>
+                  <li>Grafik Distribusi ISPU, Sensor VIIRS &amp; Tren Harian</li>
+                  <li>Ringkasan Lingkungan, HOTOSM &amp; Data Pembanding</li>
+                  <li>Perbandingan Kuantitatif, Aksi BPBD &amp; Referensi</li>
                 </ol>
               </div>
             </div>
@@ -8970,10 +9245,87 @@
           </div>
         </div>
 
+        <div class="rep-exec-page">
+          <div class="rep-exec-head">
+            <div>
+              <h2>Ringkasan Eksekutif Simulasi &amp; Kondisi Spasial</h2>
+              <p>Ikhtisar cepat dampak asap PM2.5, titik panas VIIRS, keterpaparan objek vital, dan faktor meteorologi.</p>
+            </div>
+            <span class="rep-exec-badge">${st.step ? st.step.timestamp : st.targetDate}</span>
+          </div>
+
+          <div class="rep-exec-kpis">
+            <div class="rep-exec-kpi">
+              <div class="ek-lbl">PM2.5 Maksimum</div>
+              <div class="ek-val">${maxPmVal.toFixed(1)} µg/m³</div>
+              <div class="ek-sub">Kategori: <strong>${airQualityDesc}</strong></div>
+            </div>
+            <div class="rep-exec-kpi">
+              <div class="ek-lbl">Populasi Terpapar (&ge; ${st.threshold})</div>
+              <div class="ek-val">${st.expSummary.estExposedPop.toLocaleString('id-ID')}</div>
+              <div class="ek-sub">${st.expSummary.popPct}% dari referensi BPS</div>
+            </div>
+            <div class="rep-exec-kpi">
+              <div class="ek-lbl">Titik Api Aktif (VIIRS)</div>
+              <div class="ek-val">${st.hotspot.total.toLocaleString('id-ID')}</div>
+              <div class="ek-sub">FRP Maks: ${st.hotspot.frpStats.max !== null ? st.hotspot.frpStats.max.toFixed(1) + ' MW' : '0 MW'}</div>
+            </div>
+            <div class="rep-exec-kpi">
+              <div class="ek-lbl">Objek Vital Terdampak</div>
+              <div class="ek-val">${totalFacExposed} Unit</div>
+              <div class="ek-sub">dari ${totalFacAll} fasilitas HOTOSM</div>
+            </div>
+          </div>
+
+          <div class="rep-exec-grid-3">
+            <div class="rep-dash-card">
+              <h4>Proporsi Luas Zona ISPU</h4>
+              ${buildReportDonutSvg(donutSegments)}
+            </div>
+            <div class="rep-dash-card">
+              <h4>Titik Api per Sensor VIIRS</h4>
+              ${buildReportBarSvg(sensorBars)}
+            </div>
+            <div class="rep-dash-card">
+              <h4>Kondisi Meteorologi &amp; Lahan</h4>
+              <ul class="rep-bullet-list">
+                <li><strong>Angin:</strong> ${st.expSummary.activeWindLabel}</li>
+                <li><strong>Hujan:</strong> ${rainCoverText}</li>
+                <li><strong>Gambut KHG:</strong> ${Math.round(st.peat.areaHa).toLocaleString('id-ID')} ha (${st.peat.count} poligon)</li>
+                <li><strong>Area Terbakar:</strong> ${st.burned.areaKm2.toFixed(1)} km² (MODIS)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rep-exec-grid-3">
+            <div class="rep-dash-card">
+              <h4>Top 5 Kab/Kota PM2.5 (µg/m³)</h4>
+              ${buildReportHBarList(top5HBarItems, '#2563eb')}
+            </div>
+            <div class="rep-dash-card">
+              <h4>Keterpaparan Vital &amp; Gambut</h4>
+              ${buildReportHBarList(facHBarItems, '#0284c7')}
+            </div>
+            <div class="rep-dash-card">
+              <h4>Prioritas Tindak Lanjut</h4>
+              <ul class="rep-bullet-list">
+                ${protocolsObj.items.slice(0, 4).map(it => `<li><strong>${it.title}:</strong> ${it.plain.slice(0, 82)}${it.plain.length > 82 ? '...' : ''}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div class="rep-exec-summary ${isAlertCondition ? 'alert' : ''}">
+            <strong>Kesimpulan Cepat (${st.regionLabel}):</strong>
+            Kualitas udara tertinggi berada pada tingkat <strong>${airQualityDesc}</strong> (${maxPmVal.toFixed(1)} µg/m³) dengan angin dominan <strong>${st.expSummary.activeWindLabel}</strong>${st.rainfall && st.rainfall.available ? ` dan curah hujan rata-rata <strong>${st.rainfall.meanMm.toFixed(1)} mm/hari (${st.rainfall.category})</strong>` : ''}.
+            ${st.expSummary.estExposedPop > 0 ? `Sekitar <strong>${st.expSummary.estExposedPop.toLocaleString('id-ID')} jiwa (${st.expSummary.popPct}%)</strong> berada di zona &ge; ${st.threshold} µg/m³.` : `Belum ada penduduk di zona melebihi &ge; ${st.threshold} µg/m³.`}
+            <em>Rekomendasi:</em> ${actionAdvice}
+          </div>
+        </div>
+
         <div class="rep-header">
           <div>
             <h1>SDSS PEMODELAN BAHAYA &amp; DAMPAK ASAP KARHUTLA</h1>
-            <p>Dispersi PM2.5 HYSPLIT, Medan Angin ERA5 &amp; Analisis Paparan &bull; Kalimantan Barat (Agt–Okt 2026)</p>
+            <p>Analisis Detail Peta Sebaran, Grafik Tren &amp; Pembanding &bull; Kalimantan Barat (Agt–Okt 2026)</p>
             <p style="margin-top:2px;"><strong>Wilayah Kajian:</strong> ${st.regionLabel} &bull; <strong>Kelompok 5 (GD4103 Sistem Informasi Geografis — ITB)</strong></p>
           </div>
           <div class="rep-meta-box">
@@ -8984,60 +9336,28 @@
           </div>
         </div>
 
-        <div class="rep-exec-summary ${isAlertCondition ? 'alert' : ''}">
-          <strong>Ringkasan Kondisi &amp; Rekomendasi Singkat:</strong>
-          Pada tanggal simulasi ini di wilayah <strong>${st.regionLabel}</strong>, kualitas udara tertinggi berada pada kategori <strong>${airQualityDesc}</strong> (PM2.5 maks. <strong>${maxPmVal.toFixed(1)} µg/m³</strong>) dengan angin dominan <strong>${st.expSummary.activeWindLabel}</strong>${st.rainfall && st.rainfall.available ? `, curah hujan rata-rata <strong>${st.rainfall.meanMm.toFixed(1)} mm/hari (${st.rainfall.category})</strong>` : ''}, serta terpantau <strong>${st.hotspot.total.toLocaleString('id-ID')} titik api</strong>.
-          ${st.expSummary.estExposedPop > 0 ? `Diperkirakan sekitar <strong>${st.expSummary.estExposedPop.toLocaleString('id-ID')} jiwa (${st.expSummary.popPct}%)</strong> berada di zona melebihi ambang batas &ge; ${st.threshold} µg/m³.` : `Belum ada populasi yang masuk zona melebihi ambang batas &ge; ${st.threshold} µg/m³.`}
-          <em>Rekomendasi:</em> ${actionAdvice}
-        </div>
-
-        <div class="rep-map-legend-grid">
-          <div class="rep-map-box">
-            <div class="rc-cap" style="font-size:8.5pt; font-weight:700; color:#0f172a; margin-bottom:5px;">Tangkapan Layar Peta Sebaran Aktif</div>
-            ${mapSnapshotImg
-              ? `<img src="${mapSnapshotImg}" alt="Tangkapan Layar Peta Sebaran Aktif" />`
-              : `<div style="height:200px; display:flex; align-items:center; justify-content:center; color:#64748b; font-size:8pt; background:#f8fafc; border-radius:5px;">Tangkapan layar peta tidak tersedia</div>`}
-            <div class="rep-map-cap">
-              <span>${activeBasemapLabel}</span>
-              <span>Zoom: ${map.getZoom()} &bull; Utara &uarr;</span>
+        <div class="rep-section">
+          <div class="rep-section-title">1. Peta Sebaran Spasial &amp; Legenda Layer Aktif</div>
+          <div class="rep-map-legend-grid" style="margin-bottom:0;">
+            <div class="rep-map-box">
+              <div class="rc-cap" style="font-size:8.5pt; font-weight:700; color:#0f172a; margin-bottom:6px;">Tangkapan Layar Peta Sebaran Aktif</div>
+              ${mapSnapshotImg
+                ? `<img src="${mapSnapshotImg}" alt="Tangkapan Layar Peta Sebaran Aktif" />`
+                : `<div style="height:210px; display:flex; align-items:center; justify-content:center; color:#64748b; font-size:8pt; background:#f8fafc; border-radius:5px;">Tangkapan layar peta tidak tersedia</div>`}
+              <div class="rep-map-cap">
+                <span>${activeBasemapLabel}</span>
+                <span>Zoom: ${map.getZoom()} &bull; Utara &uarr;</span>
+              </div>
             </div>
-          </div>
-          <div class="rep-legend-box">
-            <div class="rc-cap" style="font-size:8.5pt; font-weight:700; color:#0f172a; margin-bottom:5px; border-bottom:1px solid #e2e8f0; padding-bottom:3px;">Legenda Layer Aktif</div>
-            ${activeLegendHtml || '<div style="font-size:7.5pt; color:#64748b;">Tidak ada layer aktif</div>'}
-          </div>
-        </div>
-
-        <div class="rep-kpi-row">
-          <div class="rep-kpi danger">
-            <div class="rk-title">Estimasi Populasi Terpapar (&ge; ${st.threshold} µg/m³)</div>
-            <div class="rk-val">${st.expSummary.estExposedPop.toLocaleString('id-ID')} Jiwa (${st.expSummary.popPct}%)</div>
-            <div class="rk-note">Luas terdampak: ${Math.round(st.expSummary.totalDangerAreaKm2).toLocaleString('id-ID')} km² (Data BPS)</div>
-          </div>
-          <div class="rep-kpi">
-            <div class="rk-title">Total Titik Api Aktif (VIIRS 375 m)</div>
-            <div class="rk-val">${hotspotValRep}</div>
-            <div class="rk-note">${hotspotNoteRep}</div>
-          </div>
-          <div class="rep-kpi">
-            <div class="rk-title">Objek Vital Terdampak</div>
-            <div class="rk-val">${st.facilities.healthExposed + st.facilities.eduExposed + st.facilities.airportExposed + st.facilities.seaportExposed} Unit</div>
-            <div class="rk-note">Faskes: ${st.facilities.healthExposed} | Sekolah: ${st.facilities.eduExposed} | Bandara: ${st.facilities.airportExposed} | Pelabuhan: ${st.facilities.seaportExposed}</div>
-          </div>
-          <div class="rep-kpi">
-            <div class="rk-title">Luas Lahan Gambut (KHG)</div>
-            <div class="rk-val">${Math.round(st.peat.areaHa).toLocaleString('id-ID')} ha</div>
-            <div class="rk-note">${st.peat.count} poligon KHG (${st.peat.areaKm2.toFixed(1)} km²)</div>
-          </div>
-          <div class="rep-kpi">
-            <div class="rk-title">Distribusi Kelas Risiko (BNPB/IPCC)</div>
-            <div class="rk-val">${rc.critical + rc.high} Zona Tinggi/Kritis</div>
-            <div class="rk-note">Kritis: ${rc.critical} | Tinggi: ${rc.high} | Sedang: ${rc.med} | Rendah: ${rc.low}</div>
+            <div class="rep-legend-box">
+              <div class="rc-cap" style="font-size:8.5pt; font-weight:700; color:#0f172a; margin-bottom:6px; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">Legenda Layer Aktif</div>
+              ${activeLegendHtml || '<div style="font-size:7.5pt; color:#64748b;">Tidak ada layer aktif</div>'}
+            </div>
           </div>
         </div>
 
         <div class="rep-section">
-          <div class="rep-section-title">1. Tabel Sebaran PM2.5 (Model HYSPLIT) &amp; Indeks Risiko Bencana (BNPB / IPCC)</div>
+          <div class="rep-section-title">2. Tabel Sebaran PM2.5 (Model HYSPLIT) &amp; Indeks Risiko Bencana (BNPB / IPCC)</div>
           <table class="rep-table">
             <thead>
               <tr>
@@ -9054,7 +9374,7 @@
         </div>
 
         <div class="rep-section rep-keep-together">
-          <div class="rep-section-title">2. Grafik Statistik Sebaran ISPU &amp; Sensor VIIRS</div>
+          <div class="rep-section-title">3. Grafik Statistik Sebaran ISPU, Sensor VIIRS &amp; Tren Harian (1 Agt – 31 Okt 2026)</div>
           <div class="rep-charts-pair">
             <div class="rep-chart-box">
               <div class="rc-cap">Luas Zona PM2.5 per Kategori ISPU (km²)</div>
@@ -9065,14 +9385,14 @@
               ${sensorChartImg ? `<img src="${sensorChartImg}" alt="Grafik Titik Api per Sensor VIIRS" />` : '<div>Grafik tidak tersedia</div>'}
             </div>
           </div>
-          <div class="rep-chart-box" style="margin-top: 10px;">
+          <div class="rep-chart-box" style="margin-top: 12px;">
             <div class="rc-cap">Tren Harian PM2.5 Maksimum (HYSPLIT), Titik Api VIIRS &amp; Curah Hujan (CHIRPS / ERA5-Land)</div>
             ${trendChartImg ? `<img src="${trendChartImg}" alt="Grafik Tren Harian PM2.5 Maksimum dan Titik Api VIIRS" style="max-height: 195px;" />` : '<div>Grafik tidak tersedia</div>'}
           </div>
         </div>
 
         <div class="rep-section">
-          <div class="rep-section-title">3. Ringkasan Data Lingkungan, Objek Vital &amp; Data Pembanding Satelit/Reanalisis</div>
+          <div class="rep-section-title">4. Ringkasan Data Lingkungan, Objek Vital &amp; Data Pembanding Satelit/Reanalisis</div>
           <table class="rep-table">
             <thead>
               <tr>
@@ -9093,7 +9413,7 @@
                 <td>Infrastruktur &amp; Layanan Publik</td>
                 <td>Unit Terdampak di Zona &ge; ${st.threshold} µg/m³</td>
                 <td>Faskes: ${st.facilities.healthExposed}/${st.facilities.healthTotal} unit &bull; Sekolah: ${st.facilities.eduExposed}/${st.facilities.eduTotal} unit &bull; Bandara/Helipad: ${st.facilities.airportExposed}/${st.facilities.airportTotal} unit &bull; Pelabuhan: ${st.facilities.seaportExposed}/${st.facilities.seaportTotal} unit</td>
-                <td>Layer Objek Vital Provinsi Kalimantan Barat</td>
+                <td>Humanitarian OpenStreetMap Team (HOTOSM — Layer Infrastruktur &amp; Pelabuhan Kalbar)</td>
               </tr>
               <tr>
                 <td>Model Simulasi (HYSPLIT)</td>
@@ -9136,7 +9456,7 @@
         </div>
 
         <div class="rep-section">
-          <div class="rep-section-title">4. Perbandingan Kuantitatif Model HYSPLIT vs Data Pembanding (Korelasi <em>r</em>, R&sup2;, Selisih/Bias, RMSE)</div>
+          <div class="rep-section-title">5. Perbandingan Kuantitatif Model HYSPLIT vs Data Pembanding (Korelasi <em>r</em>, R&sup2;, Selisih/Bias, RMSE)</div>
           <table class="rep-table">
             <thead>
               <tr>
@@ -9165,67 +9485,97 @@
         </div>
 
         <div class="rep-section">
-          <div class="rep-section-title">5. Rekomendasi Tindak Lanjut BPBD &amp; Dinas Kesehatan</div>
-          <ul style="margin:0; padding-left:18px; font-size:8.5pt; line-height:1.5; color:#0f172a;">
-            ${buildBpbdDinkesProtocols({
-              maxPm25: st.expSummary.maxPm25,
-              threshold: st.threshold,
-              districtFilter: st.districtFilter,
-              targetDate: st.targetDate,
-              step: st.step,
-              activeWindLabel: st.expSummary.activeWindLabel,
-              calcExposure: true,
-              hotspotCount: st.hotspot.total,
-              estExposedPop: st.expSummary.estExposedPop,
-              popPct: st.expSummary.popPct,
-              exposedSchools: st.facilities.eduExposed,
-              exposedHealth: st.facilities.healthExposed,
-              exposedAirport: st.facilities.airportExposed,
-              exposedSeaports: st.facilities.seaportExposed
-            }).items.map(it => `<li><strong>${it.title}:</strong> ${it.text}</li>`).join('')}
+          <div class="rep-section-title">6. Rekomendasi Tindak Lanjut BPBD &amp; Dinas Kesehatan</div>
+          <ul style="margin:0; padding-left:18px; font-size:8.6pt; line-height:1.6; color:#0f172a;">
+            ${protocolsObj.items.map(it => `<li style="margin-bottom:4px;"><strong>${it.title}:</strong> ${it.text}</li>`).join('')}
           </ul>
         </div>
 
         <div class="rep-section">
-          <div class="rep-section-title">6. Referensi Sumber Data, Dataset &amp; Metodologi WebGIS</div>
+          <div class="rep-section-title">7A. Referensi Sumber Data &amp; Dataset WebGIS</div>
           <table class="rep-table">
             <thead>
               <tr>
                 <th>Kategori Data</th>
                 <th>Sumber &amp; Lembaga Penyedia</th>
-                <th>Berkas / Cakupan di WebGIS</th>
+                <th>Berkas &amp; Cakupan di WebGIS</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>Model Dispersi &amp; Trajektori</strong></td>
                 <td>NOAA Air Resources Laboratory (ARL) HYSPLIT</td>
-                <td>Poligon sebaran PM2.5 harian (<code>asap_pm25_harian_ispu.geojson</code>) &amp; lintasan partikel mingguan 20 m, 500 m, 1.000 m (<code>trajektori_hysplit_mingguan.geojson</code>), periode 1 Agt – 31 Okt 2026.</td>
+                <td>Poligon sebaran PM2.5 harian (<code>asap_pm25_harian_ispu.geojson</code>) &amp; lintasan partikel mingguan ketinggian 20 m, 500 m, dan 1.000 m (<code>trajektori_hysplit_mingguan.geojson</code>), periode 1 Agt – 31 Okt 2026.</td>
               </tr>
               <tr>
                 <td><strong>Meteorologi (Angin &amp; Hujan)</strong></td>
                 <td>ECMWF ERA5 / ERA5-Land &amp; UCSB CHIRPS Daily 0,05&deg;</td>
-                <td>Vektor angin 10 m U/V darat–laut (<code>ERA5_Wind_UV_Kalbar_Buffer_2026_Indexed.json</code>) serta curah hujan harian CHIRPS Agt–Sep &amp; ERA5-Land Okt (<code>Curah_Hujan_Kalbar_2026_Indexed.json</code>).</td>
+                <td>Grid vektor angin 10 m komponen <em>u/v</em> darat–laut (<code>ERA5_Wind_UV_Kalbar_Buffer_2026_Indexed.json</code>) serta curah hujan harian CHIRPS Agt–Sep &amp; ERA5-Land Okt (<code>Curah_Hujan_Kalbar_2026_Indexed.json</code>).</td>
               </tr>
               <tr>
                 <td><strong>Titik Api, Area Terbakar &amp; Gambut</strong></td>
                 <td>NASA FIRMS VIIRS 375 m, NASA MODIS MCD64A1 &amp; Peta KHG</td>
-                <td>Hotspot NOAA-20, NOAA-21, Suomi-NPP &amp; FRP (<code>Hotspot_VIIRS_Kalbar_2026_Indexed.json</code>), area terbakar Agt–Sep (<code>burned_area_modis_mcd64a1.geojson</code>), serta lahan gambut KHG (<code>khg_gambut_kalbar.geojson</code>).</td>
+                <td>Titik hotspot NOAA-20, NOAA-21, Suomi-NPP &amp; FRP (<code>Hotspot_VIIRS_Kalbar_2026_Indexed.json</code>), bekas area terbakar Agt–Sep (<code>burned_area_modis_mcd64a1.geojson</code>), serta peta KHG Kalimantan Barat (<code>khg_gambut_kalbar.geojson</code>).</td>
               </tr>
               <tr>
                 <td><strong>Data Pembanding Satelit &amp; Reanalisis</strong></td>
                 <td>NASA MERRA-2, NASA MODIS AOD (550 nm) &amp; Copernicus CAMS</td>
-                <td>Rujukan silang pola spasial mingguan MERRA-2 (<code>MERRA2_PM25_*.geojson</code>), MODIS AOD (<code>MODIS_AOD_*.geojson</code>), dan CAMS PM2.5 (<code>CAMS_PM25.geojson</code>).</td>
+                <td>Data pembanding rujukan silang pola spasial: MERRA-2 mingguan (<code>MERRA2_PM25_*.geojson</code>), MODIS AOD mingguan (<code>MODIS_AOD_*.geojson</code>), dan CAMS PM2.5 (<code>CAMS_PM25.geojson</code>).</td>
               </tr>
               <tr>
-                <td><strong>Administrasi, Populasi &amp; Objek Vital</strong></td>
-                <td>BPS Kalimantan Barat &amp; Layer Infrastruktur Kalbar</td>
-                <td>Batas 14 Kab/Kota &amp; penduduk <code>JML_PDDK</code>/<code>KEPADATAN</code> (<code>Batas_KabKota_KalimantanBarat.geojson</code>), faskes, pendidikan, bandara (<code>layer_dampak/*</code>), serta pelabuhan (<code>seaports_kalbar.geojson</code>).</td>
+                <td><strong>Administrasi &amp; Kependudukan</strong></td>
+                <td>Badan Pusat Statistik (BPS) Kalimantan Barat</td>
+                <td>Batas administrasi 14 Kabupaten/Kota, luas wilayah (<code>LUASWH</code>), jumlah penduduk (<code>JML_PDDK</code>), dan kepadatan penduduk (<code>KEPADATAN</code>) pada <code>Batas_KabKota_KalimantanBarat.geojson</code>.</td>
               </tr>
               <tr>
-                <td><strong>Peta Dasar &amp; Standar Analisis</strong></td>
-                <td>Esri Basemaps, Standar ISPU PM2.5 &amp; BNPB / IPCC</td>
-                <td>Peta dasar Esri (Satellite, Light/Dark Gray, Street Map), klasifikasi ISPU PM2.5, serta formulasi Indeks Risiko Bencana <em>Risiko = Bahaya (H) &times; Kerentanan &amp; Paparan (V&amp;E)</em>.</td>
+                <td><strong>Infrastruktur, Objek Vital &amp; Pelabuhan</strong></td>
+                <td>Humanitarian OpenStreetMap Team (HOTOSM)</td>
+                <td>Layer fasilitas kesehatan, fasilitas pendidikan, dan bandara/helipad (<code>layer_dampak/health_*</code>, <code>education_*</code>, <code>airport_*</code>), serta pelabuhan &amp; dermaga (<code>seaports_kalbar.geojson</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Peta Dasar &amp; Pustaka Komputasi</strong></td>
+                <td>Esri Basemaps, Leaflet v1.9.4, Turf.js v6 &amp; Chart.js v4.4.1</td>
+                <td>Citra satelit &amp; peta dasar Esri (Imagery, Light/Dark Gray, Street Map) serta mesin analisis geometri spasial &amp; visualisasi grafik sisi klien.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rep-section">
+          <div class="rep-section-title">7B. Referensi Metode Perhitungan &amp; Pemodelan Spasial</div>
+          <table class="rep-table">
+            <thead>
+              <tr>
+                <th>Aspek Analisis</th>
+                <th>Metode &amp; Rumus Perhitungan</th>
+                <th>Keterangan Implementasi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Klasifikasi ISPU &amp; Skenario Mitigasi</strong></td>
+                <td><em>PM</em><sub>2.5,eff</sub> = <em>PM</em><sub>2.5,raw</sub> &times; (1 &minus; Mitigasi / 100)</td>
+                <td>Kategori kualitas udara PM2.5 (µg/m³): Baik (0–15,4), Sedang (15,5–55,4), Tidak Sehat (55,5–150,4), Sangat Tidak Sehat (150,5–250,4), Berbahaya (&gt; 250,4). Pergeseran arah angin manual memakai vektor tujuan <code>(deg + 180)&deg;</code> sebanding dengan <code>(spd / 16) &times; 0,14&deg;</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Estimasi Populasi Terpapar</strong></td>
+                <td><em>Areal-Weighted Spatial Overlay</em>:<br/><em>P</em><sub>terpapar</sub> = &Sigma; min(<em>P</em><sub>maks,kab</sub>, Luas<sub>irisan</sub> &times; Kepadatan<sub>kab</sub>)</td>
+                <td>Poligon asap &ge; ambang bahaya diiriskan (<code>turf.intersect</code>) dengan batas 14 Kab/Kota BPS; luas irisan per Kab/Kota dibatasi maks. luas wilayahnya lalu dikalikan kepadatan penduduk (jiwa/km&sup2;).</td>
+              </tr>
+              <tr>
+                <td><strong>Indeks Risiko Bencana (BNPB / IPCC)</strong></td>
+                <td><em>H</em> = 0,65&thinsp;<em>S</em><sub>PM2.5</sub> + 0,35&thinsp;<em>S</em><sub>durasi</sub><br/><em>V&amp;E</em> = 0,35&thinsp;<em>S</em><sub>gambut</sub> + 0,35&thinsp;<em>S</em><sub>vital</sub> + 0,30&thinsp;<em>S</em><sub>pop</sub><br/><em>R</em><sub>norm</sub> = clamp((<em>H</em> &times; <em>V&amp;E</em> &minus; 1) / 24, 0, 1)</td>
+                <td>Skor <em>H</em> (1–5) menggabungkan tingkat PM2.5 dan akumulasi hari terpapar &gt; 55,4 µg/m³ pada grid 0,05&deg; sejak 1 Agt 2026; <em>V&amp;E</em> (1–5) menggabungkan jumlah poligon KHG, faskes + sekolah terdampak, dan kepadatan terbobot irisan area. Kelas risiko: Rendah, Sedang, Tinggi, Kritis.</td>
+              </tr>
+              <tr>
+                <td><strong>Perbandingan Kuantitatif Pembanding</strong></td>
+                <td>Korelasi Pearson (<em>r</em>), <em>R</em>&sup2; = <em>r</em>&sup2;, Bias (ME) = &Sigma;(<em>M<sub>i</sub></em> &minus; <em>O<sub>i</sub></em>)/<em>N</em>, RMSE = &radic;(&Sigma;(<em>M<sub>i</sub></em> &minus; <em>O<sub>i</sub></em>)&sup2;/<em>N</em>)</td>
+                <td>Titik tengah grid pembanding (MERRA-2, MODIS AOD, CAMS) dipasangkan ke poligon HYSPLIT (<code>turf.booleanPointInPolygon</code>) terhadap rata-rata mingguan / maksimum Agt–Okt. Beda satuan (AOD) hanya dihitung <em>r</em> dan <em>R</em>&sup2;.</td>
+              </tr>
+              <tr>
+                <td><strong>Meteorologi Darat &amp; Hotspot Gambut</strong></td>
+                <td>Vektor angin rata-rata daratan (<em>u</em>, <em>v</em>); overlay titik api &ndash; poligon KHG</td>
+                <td>Arah &amp; laju angin dominan diambil dari rata-rata grid ERA5 daratan Kalbar; curah hujan diambil dari rata-rata/maks CHIRPS/ERA5-Land per wilayah; persentase hotspot gambut dihitung dari irisan titik VIIRS dengan KHG serta FRP terskalakan mitigasi.</td>
               </tr>
             </tbody>
           </table>
@@ -9233,9 +9583,8 @@
 
         <div class="rep-footer-notes">
           <strong>Catatan Metodologi:</strong>
-          (1) <em>Bahaya (H)</em> dihitung dari konsentrasi PM2.5 dan akumulasi hari terpapar &gt; 55,4 µg/m³ sejak 1 Agustus 2026; <em>Kerentanan &amp; Paparan (V&amp;E)</em> mempertimbangkan kepadatan penduduk BPS, keberadaan gambut KHG, serta faskes/sekolah; <em>Risiko = H &times; V&amp;E</em>.
-          (2) Dataset CAMS PM2.5, MERRA-2 PM2.5, dan MODIS AOD digunakan sebagai <strong>data pembanding spasial</strong> terhadap model HYSPLIT, bukan sebagai pengukuran langsung kualitas udara di lapangan.
-          (3) Estimasi populasi terpapar dihitung dari irisan poligon zona terdampak terhadap batas Kabupaten/Kota berdasarkan kepadatan penduduk wilayah terkait.
+          (1) Dataset CAMS PM2.5, MERRA-2 PM2.5, dan MODIS AOD digunakan sebagai <strong>data pembanding spasial</strong> terhadap keluaran model HYSPLIT, bukan sebagai pengukuran langsung kualitas udara di lapangan.
+          (2) Seluruh layer infrastruktur dan fasilitas publik (kesehatan, pendidikan, bandara/helipad, serta pelabuhan/dermaga) bersumber dari kontribusi data terbuka <strong>Humanitarian OpenStreetMap Team (HOTOSM)</strong> untuk wilayah Provinsi Kalimantan Barat.
         </div>
       `;
 
