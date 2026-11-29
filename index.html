@@ -7081,7 +7081,7 @@
         scheduleFacilitiesRender();
       });
 
-      fetch(`${BASE_PJBL_URL}/seaports_kalbar.geojson`)
+      fetch(`${BASE_IMPACT_URL}/seaports_kalbar.geojson`)
         .then(r => r.ok ? r.json() : { features: [] })
         .then(data => {
           dataStore.seaport = sanitizeGeoJsonFeatures(data.features || []);
@@ -8131,7 +8131,7 @@
           <td>Pelabuhan &amp; Dermaga Terdampak / Total Wilayah</td>
           <td class="mono-cell">${st.facilities.seaportExposed} / ${st.facilities.seaportTotal}</td>
           <td>Unit</td>
-          <td>Pelabuhan laut &amp; terminal penyeberangan di zona PM2.5 &ge; ${st.threshold} µg/m³ (<code>seaports_kalbar.geojson</code>)</td>
+          <td>Pelabuhan laut &amp; terminal penyeberangan di zona PM2.5 &ge; ${st.threshold} µg/m³ (<code>layer_dampak/seaports_kalbar.geojson</code>)</td>
         </tr>
         <tr>
           <td>Curah Hujan Harian Wilayah (${st.rainfall && st.rainfall.available ? st.rainfall.source : 'CHIRPS / ERA5-Land'})</td>
@@ -9530,7 +9530,7 @@
               <tr>
                 <td><strong>Infrastruktur, Objek Vital &amp; Pelabuhan</strong></td>
                 <td>Humanitarian OpenStreetMap Team (HOTOSM)</td>
-                <td>Layer fasilitas kesehatan, fasilitas pendidikan, dan bandara/helipad (<code>layer_dampak/health_*</code>, <code>education_*</code>, <code>airport_*</code>), serta pelabuhan &amp; dermaga (<code>seaports_kalbar.geojson</code>).</td>
+                <td>Layer fasilitas kesehatan, fasilitas pendidikan, dan bandara/helipad (<code>layer_dampak/health_*</code>, <code>education_*</code>, <code>airport_*</code>), serta pelabuhan &amp; dermaga (<code>layer_dampak/seaports_kalbar.geojson</code>).</td>
               </tr>
               <tr>
                 <td><strong>Peta Dasar &amp; Pustaka Komputasi</strong></td>
