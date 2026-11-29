@@ -9141,6 +9141,7 @@
         threshold,
         mitigationPct,
         emissionFactor,
+        isManualWind,
         activeWindLabel,
         hasAdminPolys: dataStore.adminFeatures.length > 0,
         dayHysplitProcessed,
@@ -9215,10 +9216,20 @@
         }
       });
 
-      const meanPmVal = matchedCount > 0
+      let meanPmVal = matchedCount > 0
         ? Number((totalSmokeAreaKm2 > 0 ? (weightedPmSum / totalSmokeAreaKm2) : (simplePmSum / matchedCount)).toFixed(1))
         : 0;
-      const highestIspuCat = matchedCount > 0 ? getIspuCategory(maxEffRata).label : 'Tidak ada sebaran asap terdeteksi';
+      if (!ctx.isManualWind && dataStore.hysplitGridLoaded && dataStore.hysplitGridByDate[ctx.activeDateIso]) {
+        const gDay = dataStore.hysplitGridByDate[ctx.activeDateIso];
+        if (isProv) {
+          meanPmVal = Number((Number(gDay.meanAll || 0) * ctx.emissionFactor).toFixed(1));
+          maxEffMaks = Number((Number(gDay.maxAll || 0) * ctx.emissionFactor).toFixed(1));
+        } else if (gDay.byKab && gDay.byKab[regionScope]) {
+          meanPmVal = Number((Number(gDay.byKab[regionScope][0] || 0) * ctx.emissionFactor).toFixed(1));
+          maxEffMaks = Number((Number(gDay.byKab[regionScope][1] || 0) * ctx.emissionFactor).toFixed(1));
+        }
+      }
+      const highestIspuCat = (matchedCount > 0 || maxEffMaks > 15.4) ? getIspuCategory(maxEffRata > 0 ? maxEffRata : meanPmVal).label : 'Tidak ada sebaran asap terdeteksi';
 
       const popCalc = computeArealWeightedPopulation(dangerPolygons, regionScope);
       const popPct = popCalc.totalRefPop > 0 ? ((popCalc.exposedPop / popCalc.totalRefPop) * 100).toFixed(1) : '0.0';
