@@ -198,7 +198,7 @@
     }
 
     .brand-text h1 {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: #090d16;
@@ -207,7 +207,7 @@
     }
 
     .brand-text p {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 400;
       color: #475569;
       margin-top: 2px;
@@ -241,9 +241,9 @@
     .telemetry-chip {
       background: rgba(15, 23, 42, 0.05);
       border: 1px solid rgba(15, 23, 42, 0.12);
-      padding: 5.5px 9px;
+      padding: 6px 10px;
       border-radius: 8px;
-      font-size: 11.5px;
+      font-size: 12px;
       color: #1e293b;
       display: flex;
       align-items: center;
@@ -258,10 +258,10 @@
     }
 
     .alert-pill {
-      padding: 6px 9px;
+      padding: 6px 10px;
       border-radius: 8px;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -290,12 +290,12 @@
 
     .group-badge {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
       color: #0f172a;
       background: rgba(15, 23, 42, 0.06);
       border: 1px solid rgba(15, 23, 42, 0.14);
-      padding: 6px 8px;
+      padding: 6px 9px;
       border-radius: 8px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -350,6 +350,22 @@
       color: #ffffff;
     }
 
+    body.power-saver .btn-power {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+    }
+
+    body.power-saver .brand-mark,
+    body.power-saver .brand-mark *,
+    body.power-saver .pulse-dot {
+      animation: none !important;
+    }
+
+    body.power-saver #headerSmokeCanvas {
+      display: none;
+    }
+
     body.zen-mode .dock-left,
     body.zen-mode .dock-right {
       opacity: 0;
@@ -367,7 +383,7 @@
       top: 90px;
       left: 14px;
       bottom: 44px;
-      width: 282px;
+      width: 294px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -383,7 +399,7 @@
       top: 90px;
       right: 14px;
       bottom: 14px;
-      width: 326px;
+      width: 338px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -419,10 +435,10 @@
     }
 
     .card-title {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       color: #090d16;
       display: flex;
       align-items: center;
@@ -440,12 +456,12 @@
 
     .card-tag {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 600;
       color: #0f172a;
       background: rgba(15, 23, 42, 0.07);
       border: 1px solid rgba(15, 23, 42, 0.14);
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 5px;
     }
 
@@ -454,10 +470,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 5px 6px;
+      padding: 5.5px 6px;
       border-radius: 7px;
       transition: background 0.15s;
-      font-size: 11.8px;
+      font-size: 12.8px;
       font-weight: 500;
       color: #090d16;
     }
@@ -501,12 +517,12 @@
       width: 100%;
       background: transparent;
       border: none;
-      padding: 7px 9px;
+      padding: 7.5px 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-family: 'Inter Tight', sans-serif;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #0f172a;
       cursor: pointer;
@@ -525,7 +541,7 @@
 
     .dropdown-badge {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 9.5px;
+      font-size: 10.5px;
       font-weight: 700;
       background: rgba(2, 132, 199, 0.12);
       color: #0369a1;
@@ -563,7 +579,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 500;
       color: #1e293b;
       margin-bottom: 6px;
@@ -573,7 +589,7 @@
       font-family: 'IBM Plex Mono', monospace;
       font-weight: 700;
       color: #090d16;
-      font-size: 11px;
+      font-size: 12px;
     }
 
     /* CUSTOM MODERN RANGE SLIDER */
@@ -616,10 +632,10 @@
       background: rgba(255, 255, 255, 0.78);
       border: 1px solid rgba(15, 23, 42, 0.16);
       color: #090d16;
-      padding: 7.5px 10px;
+      padding: 8px 10px;
       border-radius: 8px;
       font-family: 'Inter Tight', sans-serif;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       transition: border-color 0.2s, background 0.2s;
@@ -657,7 +673,7 @@
     }
 
     .legend-section-title {
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #334155;
       margin-bottom: 5px;
@@ -676,7 +692,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       color: #090d16;
     }
@@ -712,13 +728,13 @@
 
     .legend-val {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 500;
       color: #1e293b;
     }
 
     .legend-empty {
-      font-size: 11px;
+      font-size: 11.5px;
       color: #64748b;
       font-style: italic;
       text-align: center;
@@ -732,9 +748,9 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 850;
-      padding: 6px 15px;
+      padding: 6.5px 16px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 600;
       color: #090d16;
       display: flex;
@@ -754,10 +770,10 @@
     .timeline-dock {
       position: absolute;
       bottom: 16px;
-      left: 50%;
+      left: calc(50% - 32px);
       transform: translateX(-50%);
-      width: min(700px, calc(100vw - 644px));
-      min-width: 410px;
+      width: min(720px, calc(100vw - 725px));
+      min-width: 390px;
       border-radius: 14px;
       padding: 10px 14px;
       z-index: 900;
@@ -775,19 +791,22 @@
     .timeline-controls {
       display: flex;
       align-items: center;
+      flex-wrap: nowrap;
       gap: 5px;
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.02em;
       color: #090d16;
       text-transform: uppercase;
+      flex: 0 1 auto;
       min-width: 0;
     }
 
     #currentTimestampLabel {
       white-space: nowrap;
       flex-shrink: 0;
-      font-size: 10.5px;
+      margin-left: auto;
+      font-size: 12px;
       text-align: right;
     }
 
@@ -796,9 +815,9 @@
       color: #ffffff;
       border: 1px solid #090d16;
       border-radius: 6px;
-      padding: 3.5px 8.5px;
+      padding: 4px 9.5px;
       font-family: 'Inter Tight', sans-serif;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -807,6 +826,25 @@
 
     .btn-play:hover {
       background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .play-speed-select {
+      width: auto;
+      background: rgba(15, 23, 42, 0.06);
+      color: #090d16;
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      border-radius: 6px;
+      padding: 3.5px 4px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .play-speed-select:hover,
+    .play-speed-select:focus {
       border-color: var(--accent);
     }
 
@@ -844,9 +882,9 @@
       border: none;
       color: #1e293b;
       font-family: 'Inter Tight', sans-serif;
-      font-size: 9.8px;
+      font-size: 11px;
       font-weight: 600;
-      padding: 3px 6.5px;
+      padding: 3.5px 8px;
       border-radius: 5px;
       cursor: pointer;
       white-space: nowrap;
@@ -863,7 +901,7 @@
       display: flex;
       justify-content: space-between;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 500;
       color: #334155;
       margin-top: 6px;
@@ -908,7 +946,7 @@
     }
 
     .kpi-name {
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 600;
       color: #1e293b;
       margin-bottom: 3px;
@@ -916,7 +954,7 @@
 
     .kpi-num {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 15.5px;
+      font-size: 16.5px;
       font-weight: 700;
       color: #090d16;
     }
@@ -943,10 +981,10 @@
       justify-content: space-between;
       background: rgba(15, 23, 42, 0.045);
       border: 1px solid rgba(15, 23, 42, 0.10);
-      padding: 7px 10px;
+      padding: 7.5px 10px;
       border-radius: 8px;
       margin: 8px 0;
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 600;
       color: #090d16;
     }
@@ -1018,9 +1056,9 @@
       border: 1px solid rgba(15, 23, 42, 0.14);
       color: #1e293b;
       border-radius: 6px;
-      padding: 5px 0;
+      padding: 5.5px 0;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s;
@@ -1067,7 +1105,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-size: 11px;
+      font-size: 12px;
       color: #090d16;
     }
 
@@ -1124,10 +1162,10 @@
     }
 
     .btn-action {
-      padding: 7.5px 10px;
+      padding: 8px 10px;
       border-radius: 8px;
       font-family: 'Inter Tight', sans-serif;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       border: 1px solid rgba(15, 23, 42, 0.16);
@@ -1175,7 +1213,7 @@
     }
 
     .leaflet-bottom.leaflet-right {
-      right: 350px;
+      right: 362px;
       bottom: 14px;
     }
 
@@ -1209,7 +1247,7 @@
 
     .popup-header {
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: 13.5px;
       color: #090d16;
       margin-bottom: 6px;
       padding-bottom: 5px;
@@ -1217,29 +1255,43 @@
     }
 
     .popup-line {
-      font-size: 11px;
+      font-size: 12px;
       color: #1e293b;
-      margin: 3.5px 0;
-    }
-
-    @media (max-width: 1150px) {
-      .timeline-dock,
-      .center-sim-pill {
-        display: none;
-      }
+      margin: 4px 0;
     }
 
     @media (max-width: 1180px) {
       .dock-left,
       .dock-right {
-        width: clamp(235px, 24vw, 290px);
+        width: clamp(248px, 24vw, 295px);
       }
       .timeline-dock {
-        width: min(560px, calc(100vw - 520px));
-        min-width: 300px;
+        left: 50%;
+        width: min(560px, calc(100vw - 535px));
+        min-width: 280px;
       }
       .timeline-top {
         flex-wrap: wrap;
+        gap: 6px;
+      }
+    }
+
+    @media (max-width: 1150px) and (min-width: 769px) {
+      .center-sim-pill {
+        max-width: calc(100vw - 515px);
+        font-size: 11.5px;
+        padding: 5px 12px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .timeline-dock {
+        bottom: 10px;
+        padding: 8px 11px;
+      }
+      .mode-pill-btn {
+        font-size: 10px;
+        padding: 3px 6px;
       }
     }
 
@@ -1327,10 +1379,10 @@
       background: rgba(2, 132, 199, 0.10);
       border: 1px solid rgba(2, 132, 199, 0.32);
       color: #0369a1;
-      padding: 6px 9px;
+      padding: 6px 10px;
       border-radius: 8px;
       font-family: 'Inter Tight', sans-serif;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -1375,13 +1427,13 @@
     .btn-open-stats-inline {
       width: 100%;
       margin-top: 9px;
-      padding: 7px 10px;
+      padding: 7.5px 10px;
       border-radius: 8px;
       background: rgba(2, 132, 199, 0.10);
       border: 1px solid rgba(2, 132, 199, 0.30);
       color: #0369a1;
       font-family: 'Inter Tight', sans-serif;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -1721,6 +1773,88 @@
       transition: width 0.2s linear;
     }
 
+    .welcome-fetch-alert {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      color: #92400e;
+      font-size: 11px;
+      line-height: 1.45;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .welcome-fetch-alert.visible {
+      display: flex;
+    }
+
+    .btn-retry-inline {
+      background: #d97706;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-retry-inline:hover {
+      background: #b45309;
+    }
+
+    .whatif-disclaimer {
+      margin-top: 6px;
+      padding: 6.5px 9px;
+      border-radius: 7px;
+      background: rgba(2, 132, 199, 0.08);
+      border: 1px solid rgba(2, 132, 199, 0.22);
+      color: #0f172a;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .data-error-toast {
+      position: fixed;
+      top: 76px;
+      right: 16px;
+      z-index: 2400;
+      max-width: 340px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(255, 251, 235, 0.96);
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
+      color: #78350f;
+      font-size: 11px;
+      line-height: 1.4;
+      display: none;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .data-error-toast.visible {
+      display: flex;
+    }
+
+    .data-error-toast button.toast-close {
+      background: transparent;
+      border: none;
+      color: #92400e;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0 2px;
+    }
+
     /* GLOBAL LOADING INDICATOR SAAT PROSES BERAT */
     .global-loading-pill {
       position: fixed;
@@ -1782,7 +1916,7 @@
     }
 
     .modal-title-group p {
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 400;
       color: #475569;
       margin-top: 2px;
@@ -1837,21 +1971,21 @@
     }
 
     .stats-kpi-card .s-label {
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 600;
       color: #475569;
     }
 
     .stats-kpi-card .s-val {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
       color: #090d16;
       margin: 4px 0 2px;
     }
 
     .stats-kpi-card .s-sub {
-      font-size: 10px;
+      font-size: 11px;
       color: #64748b;
       line-height: 1.35;
     }
@@ -1874,7 +2008,7 @@
     }
 
     .stats-chart-title {
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 700;
       letter-spacing: -0.01em;
       color: #090d16;
@@ -1882,7 +2016,7 @@
     }
 
     .stats-chart-caption {
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 400;
       color: #64748b;
       margin-bottom: 8px;
@@ -1894,7 +2028,7 @@
     }
 
     .stats-table-section h3 {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: -0.01em;
       color: #090d16;
@@ -1902,7 +2036,7 @@
     }
 
     .stats-table-section .table-source-note {
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 400;
       color: #475569;
       margin-bottom: 8px;
@@ -1918,7 +2052,7 @@
     .data-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 11px;
+      font-size: 12px;
       text-align: left;
     }
 
@@ -1961,7 +2095,7 @@
     }
 
     .guide-section h3 {
-      font-size: 13.5px;
+      font-size: 14.5px;
       font-weight: 700;
       letter-spacing: -0.01em;
       color: #0369a1;
@@ -1972,7 +2106,7 @@
     }
 
     .guide-section p, .guide-section li {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 400;
       line-height: 1.55;
       color: #1e293b;
@@ -2001,19 +2135,19 @@
 
     .glossary-item strong {
       display: block;
-      font-size: 11.5px;
+      font-size: 12.5px;
       color: #090d16;
       margin-bottom: 2px;
     }
 
     .glossary-item span {
-      font-size: 11px;
+      font-size: 12px;
       color: #475569;
       line-height: 1.45;
       display: block;
     }
 
-    /* PRINTABLE LANDSCAPE REPORT (HIDDEN ON SCREEN, SHOWN ON PRINT) */
+    /* PRINTABLE A4 PORTRAIT REPORT (HIDDEN ON SCREEN, SHOWN ON PRINT) */
     #printableReport {
       display: none;
     }
@@ -2039,7 +2173,9 @@
       .dock-left,
       .dock-right,
       .timeline-dock,
-      .modal-backdrop {
+      .modal-backdrop,
+      .global-loading-pill,
+      .data-error-toast {
         display: none !important;
       }
       #printableReport {
@@ -2316,15 +2452,17 @@
       }
       .rep-exec-grid-3 {
         display: grid;
-        grid-template-columns: 1.05fr 1fr 0.95fr;
-        gap: 16px;
-        align-items: start;
+        grid-template-columns: 1.05fr 0.95fr 1fr;
+        gap: 14px;
+        align-items: stretch;
       }
       .rep-dash-card {
         background: #ffffff;
         border: 1px solid #e2e8f0;
         border-radius: 10px;
         padding: 13px 14px;
+        display: flex;
+        flex-direction: column;
       }
       .rep-dash-card h4 {
         font-size: 9.2pt;
@@ -2335,22 +2473,23 @@
       }
       .rep-donut-wrap {
         display: flex;
+        flex-direction: column;
         align-items: center;
-        gap: 12px;
+        gap: 10px;
       }
       .rep-donut-legend {
         display: flex;
         flex-direction: column;
-        gap: 6px;
-        flex: 1;
+        gap: 5px;
+        width: 100%;
         min-width: 0;
       }
       .rep-donut-leg-item {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 6px;
-        font-size: 7.8pt;
+        gap: 10px;
+        font-size: 7.6pt;
         color: #1e293b;
       }
       .rep-donut-leg-left {
@@ -2358,6 +2497,15 @@
         align-items: center;
         gap: 6px;
         min-width: 0;
+        white-space: nowrap;
+      }
+      .rep-donut-leg-val {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 7.4pt;
+        font-weight: 600;
+        color: #0f172a;
+        white-space: nowrap;
+        flex-shrink: 0;
       }
       .rep-donut-dot {
         width: 8px;
@@ -2689,7 +2837,7 @@
     }
 
     .top5-name {
-      font-size: 11.5px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #090d16;
       white-space: nowrap;
@@ -2698,7 +2846,7 @@
     }
 
     .top5-sub {
-      font-size: 10px;
+      font-size: 11px;
       color: #475569;
       margin-top: 1px;
     }
@@ -2710,7 +2858,7 @@
 
     .top5-pm {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: #090d16;
     }
@@ -2718,9 +2866,9 @@
     .risk-pill {
       display: inline-block;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 9px;
+      font-size: 10px;
       font-weight: 700;
-      padding: 1.5px 5.5px;
+      padding: 2px 6px;
       border-radius: 4px;
       margin-top: 2px;
       color: #ffffff;
@@ -2731,10 +2879,10 @@
       background: rgba(15, 23, 42, 0.045);
       border: 1px solid rgba(15, 23, 42, 0.11);
       border-radius: 8px;
-      padding: 7px 9px;
-      font-size: 10.5px;
+      padding: 7.5px 9px;
+      font-size: 11.5px;
       color: #1e293b;
-      line-height: 1.4;
+      line-height: 1.45;
       margin-bottom: 8px;
     }
 
@@ -2762,7 +2910,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 10.5px;
+      font-size: 11.5px;
     }
 
     .risk-stat-chip .rs-lbl {
@@ -2776,7 +2924,7 @@
     .risk-stat-chip .rs-val {
       font-family: 'IBM Plex Mono', monospace;
       font-weight: 700;
-      font-size: 10.5px;
+      font-size: 11.5px;
     }
 
     .card-title-toggle {
@@ -2888,6 +3036,11 @@
           <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
         </svg>
         <span>Statistik</span>
+      </button>
+      <button class="btn-zen btn-power" id="togglePowerSaverBtn" title="Mode Hemat Daya (Jeda animasi angin &amp; kanvas latar agar lebih ringan)" aria-label="Mode Hemat Daya" aria-pressed="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
       </button>
       <button class="btn-zen" id="toggleZenBtn" title="Fokus Peta (Sembunyikan/Tampilkan Panel Samping)" aria-label="Fokus Peta" aria-pressed="false">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -3115,15 +3268,20 @@
   <div class="timeline-dock glass-panel">
     <div class="timeline-top">
       <div class="timeline-controls">
-        <button type="button" class="btn-step-day" id="prevDayBtn" title="Mundur 1 Hari" aria-label="Mundur 1 Hari">&#8249;</button>
-        <button class="btn-play" id="playPauseBtn">▶ Play</button>
-        <button type="button" class="btn-step-day" id="nextDayBtn" title="Maju 1 Hari" aria-label="Maju 1 Hari">&#8250;</button>
+        <button type="button" class="btn-step-day" id="prevDayBtn" title="Mundur 1 Hari (Panah Kiri)" aria-label="Mundur 1 Hari">&#8249;</button>
+        <button class="btn-play" id="playPauseBtn" title="Putar / Jeda Animasi Timeline (Spasi)">▶ Play</button>
+        <select id="playSpeedSelect" class="play-speed-select" title="Kecepatan Putar Timeline" aria-label="Kecepatan Putar Timeline">
+          <option value="0.5">0.5x</option>
+          <option value="1" selected>1x</option>
+          <option value="2">2x</option>
+        </select>
+        <button type="button" class="btn-step-day" id="nextDayBtn" title="Maju 1 Hari (Panah Kanan)" aria-label="Maju 1 Hari">&#8250;</button>
         <div class="mode-pills">
-          <button type="button" class="mode-pill-btn active" id="btnModeSeasonal">Harian (1 Agt – 31 Okt)</button>
-          <button type="button" class="mode-pill-btn" id="btnModeEpisode">Episode Puncak (26 Agt – 3 Sep)</button>
+          <button type="button" class="mode-pill-btn active" id="btnModeSeasonal">Harian (1 Agt–31 Okt)</button>
+          <button type="button" class="mode-pill-btn" id="btnModeEpisode">Puncak (26 Agt–3 Sep)</button>
         </div>
       </div>
-      <span class="mono-val" id="currentTimestampLabel">26 Agt 2026 • Harian</span>
+      <span class="mono-val" id="currentTimestampLabel">26 Agt 2026</span>
     </div>
     <input type="range" id="timeSlider" min="0" max="91" step="1" value="25" />
     <div class="timeline-ticks" id="timeTicks">
@@ -3249,6 +3407,9 @@
           <span class="mono-val" id="manualSpeedVal">16 km/jam (4.4 m/s)</span>
         </div>
         <input type="range" id="manualSpeedSlider" min="5" max="40" step="1" value="16" />
+        <div class="whatif-disclaimer">
+          <strong>Catatan Ilmiah (Mode What-If):</strong> Pergeseran poligon asap merupakan translasi skematis mengikuti vektor angin manual, bukan hasil <em>re-run</em> model dispersi Lagrangian HYSPLIT.
+        </div>
       </div>
     </div>
 
@@ -3350,6 +3511,13 @@
             <div class="stats-chart-caption" id="chartTrendCaption">Dihitung langsung dari HYSPLIT (µg/m³), NASA FIRMS VIIRS (titik) &amp; Curah Hujan (UCSB CHIRPS Agt–Sep; ERA5-Land Okt) sesuai filter wilayah aktif</div>
             <div class="stats-canvas-wrap">
               <canvas id="statsTrendChart"></canvas>
+            </div>
+          </div>
+          <div class="stats-chart-card full-width">
+            <div class="stats-chart-title">Scatter Plot Perbandingan Kuantitatif: HYSPLIT vs MERRA-2 &amp; CAMS PM2.5 (µg/m³)</div>
+            <div class="stats-chart-caption" id="chartValidationScatterCaption">Perbandingan spasial titik tengah sel grid pembanding terhadap nilai model HYSPLIT lengkap dengan garis referensi 1:1</div>
+            <div class="stats-canvas-wrap" style="height: 205px;">
+              <canvas id="statsValidationScatterChart"></canvas>
             </div>
           </div>
         </div>
@@ -3458,6 +3626,16 @@
     <span id="globalLoadingText">Memproses analisis spasial...</span>
   </div>
 
+  <!-- DATA FETCH WARNING TOAST -->
+  <div class="data-error-toast" id="dataErrorToast" role="alert" aria-live="polite">
+    <div style="flex:1;">
+      <strong>Sebagian dataset gagal dimuat:</strong>
+      <div id="dataErrorToastText" style="margin-top:2px;"></div>
+      <button type="button" class="btn-retry-inline" id="toastRetryBtn" style="margin-top:6px;">Muat Ulang Data</button>
+    </div>
+    <button type="button" class="toast-close" id="closeDataToastBtn" aria-label="Tutup">&times;</button>
+  </div>
+
   <!-- WELCOME / INTRO PJBL KELOMPOK 5 MODAL -->
   <div class="modal-backdrop open" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeModalTitle">
     <div class="modal-dialog welcome-dialog">
@@ -3543,11 +3721,15 @@
 
         <div class="welcome-progress-wrap" id="welcomeProgressWrap">
           <div class="welcome-progress-label">
-            <span id="welcomeProgressText">Menyiapkan peta &amp; medan angin ERA5...</span>
-            <span id="welcomeCountdownText">5 dtk</span>
+            <span id="welcomeProgressText">Memuat dataset spasial inti (0/5)...</span>
+            <span id="welcomeCountdownText">0%</span>
           </div>
           <div class="welcome-progress-track">
             <div class="welcome-progress-fill" id="welcomeProgressFill"></div>
+          </div>
+          <div class="welcome-fetch-alert" id="welcomeFetchAlert">
+            <span id="welcomeFetchAlertText">Sebagian data gagal dimuat.</span>
+            <button type="button" class="btn-retry-inline" id="welcomeRetryBtn">Coba Lagi</button>
           </div>
         </div>
         <div class="welcome-actions">
@@ -3651,7 +3833,7 @@
     </div>
   </div>
 
-  <!-- PRINTABLE LANDSCAPE REPORT CONTAINER -->
+  <!-- PRINTABLE A4 PORTRAIT REPORT CONTAINER -->
   <section id="printableReport" aria-hidden="true"></section>
 
   <!-- SCRIPTS: Leaflet, Turf.js, Chart.js -->
@@ -3662,6 +3844,10 @@
   <script>
     if (typeof Chart !== 'undefined' && Chart.defaults && Chart.defaults.font) {
       Chart.defaults.font.family = "'Inter Tight', sans-serif";
+    }
+    window._isPowerSaver = false;
+    if (window._isPowerSaver) {
+      document.body.classList.add('power-saver');
     }
     // ============================================================================
     // 0. ANIMASI ASAP KEBAKARAN & BARA API HALUS PADA HEADER
@@ -3701,11 +3887,14 @@
         decay: 0.004 + Math.random() * 0.005
       }));
 
+      let headerAnimRunning = false;
       function renderHeaderAtmosphere() {
-        if (document.hidden) {
-          requestAnimationFrame(renderHeaderAtmosphere);
+        if (document.hidden || window._isPowerSaver) {
+          headerAnimRunning = false;
+          ctx.clearRect(0, 0, w, h);
           return;
         }
+        headerAnimRunning = true;
         ctx.clearRect(0, 0, w, h);
 
         for (let i = 0; i < smokePuffs.length; i++) {
@@ -3757,7 +3946,24 @@
         requestAnimationFrame(renderHeaderAtmosphere);
       }
 
-      renderHeaderAtmosphere();
+      window._syncHeaderPowerSaver = function () {
+        if (window._isPowerSaver) {
+          headerAnimRunning = false;
+          ctx.clearRect(0, 0, w, h);
+        } else if (!headerAnimRunning && !document.hidden) {
+          requestAnimationFrame(renderHeaderAtmosphere);
+        }
+      };
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !window._isPowerSaver && !headerAnimRunning) {
+          requestAnimationFrame(renderHeaderAtmosphere);
+        }
+      });
+
+      if (!window._isPowerSaver) {
+        renderHeaderAtmosphere();
+      }
     })();
 
     // ============================================================================
@@ -3904,6 +4110,9 @@
       hotspotsByDate: {},
       hysplit: [],
       hysplitByDate: {},
+      hysplitGridMeta: null,
+      hysplitGridByDate: {},
+      hysplitGridLoaded: false,
       peat: [],
       burnedArea: [],
       health: [],
@@ -3913,7 +4122,10 @@
       cams: [],
       merra: [],
       modis: [],
+      dailyTrajectories: [],
+      dailyTrajectoriesByDate: {},
       weeklyTrajectories: [],
+      trajectorySourceMode: 'fallback',
       rainByDate: {},
       rainLoaded: false,
       era5WindByDate: {},
@@ -4021,6 +4233,7 @@
         this._activeDateIso = '2026-10-12';
         this._particles = [];
         this._animId = null;
+        this._paused = Boolean(window._isPowerSaver);
         this._isLightBasemap = false;
         this._cellPx = 16;
         this._fieldCols = 0;
@@ -4098,10 +4311,47 @@
         if (dateIso) this._activeDateIso = dateIso;
         if (changed && this._map && this._canvas) {
           this._rebuildScreenField();
+          if (this._paused) this._drawStaticFrame();
         }
       },
       setBasemapContrast: function (isLight) {
         this._isLightBasemap = isLight;
+        if (this._paused) this._drawStaticFrame();
+      },
+      setPaused: function (paused) {
+        this._paused = Boolean(paused);
+        if (this._paused) {
+          this._stopAnimation();
+          this._drawStaticFrame();
+        } else if (this._map && this._ctx) {
+          this._ctx.clearRect(0, 0, this._canvas.width, this._canvas.height);
+          this._startAnimation();
+        }
+      },
+      _drawStaticFrame: function () {
+        if (!this._map || !this._ctx || !this._canvas) return;
+        const ctx = this._ctx;
+        const w = this._canvas.width;
+        const h = this._canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        const isLight = this._isLightBasemap;
+        ctx.strokeStyle = isLight ? 'rgba(3, 105, 161, 0.42)' : 'rgba(224, 242, 254, 0.38)';
+        ctx.lineWidth = 1.4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        const stepPx = 42;
+        for (let y = 20; y < h; y += stepPx) {
+          for (let x = 20; x < w; x += stepPx) {
+            const vel = this._getFieldVelocityFast(x, y);
+            const mag = Math.hypot(vel.vx, vel.vy);
+            if (mag < 0.05) continue;
+            const dx = (vel.vx / mag) * 14;
+            const dy = (vel.vy / mag) * 14;
+            ctx.moveTo(x - dx * 0.4, y - dy * 0.4);
+            ctx.lineTo(x + dx, y + dy);
+          }
+        }
+        ctx.stroke();
       },
       _onMoveStart: function () {
         if (this._ctx && this._canvas) {
@@ -4118,6 +4368,7 @@
         this._ctx.clearRect(0, 0, size.x, size.y);
         this._rebuildScreenField();
         this._initParticles();
+        if (this._paused) this._drawStaticFrame();
       },
       _initParticles: function () {
         this._particles = [];
@@ -4276,8 +4527,15 @@
         };
       },
       _startAnimation: function () {
+        if (this._paused || this._animId) {
+          if (this._paused) this._drawStaticFrame();
+          return;
+        }
         const animate = () => {
-          if (!this._map || !this._ctx) return;
+          if (!this._map || !this._ctx || this._paused) {
+            this._animId = null;
+            return;
+          }
           if (document.hidden) {
             this._animId = requestAnimationFrame(animate);
             return;
@@ -4574,20 +4832,29 @@
 
       if (isChecked('chkTrajectory')) {
         activeLayerCount++;
+        const mode = (typeof dataStore !== 'undefined' && dataStore.trajectorySourceMode) || 'fallback';
+        let trajTitle = 'Estimasi Vektor Angin (Fallback ERA5)';
+        if (mode === 'daily') {
+          trajTitle = 'Trajektori HYSPLIT Aktual (Harian)';
+        } else if (mode === 'weekly') {
+          trajTitle = 'Trajektori HYSPLIT Aktual (Mingguan)';
+        } else if (mode === 'manual') {
+          trajTitle = 'Estimasi Vektor Angin (Simulasi What-If)';
+        }
         sections.push(`
           <div class="legend-section">
-            <div class="legend-section-title"><span>Lintasan Partikel HYSPLIT (Mingguan)</span></div>
+            <div class="legend-section-title"><span>${trajTitle}</span></div>
             <div class="legend-grid">
               <div class="legend-item">
-                <div class="legend-name"><span class="legend-line" style="background:#ef4444;"></span><span>Permukaan</span></div>
+                <div class="legend-name"><span class="legend-line" style="background:${mode === 'daily' || mode === 'weekly' ? '#ef4444' : 'transparent'}; ${mode === 'daily' || mode === 'weekly' ? '' : 'border-top:2px dashed #ef4444;'}"></span><span>Permukaan</span></div>
                 <span class="legend-val">20 m AMSL</span>
               </div>
               <div class="legend-item">
-                <div class="legend-name"><span class="legend-line" style="background:#0284c7;"></span><span>Lapisan Batas</span></div>
+                <div class="legend-name"><span class="legend-line" style="background:${mode === 'daily' || mode === 'weekly' ? '#0284c7' : 'transparent'}; ${mode === 'daily' || mode === 'weekly' ? '' : 'border-top:2px dashed #0284c7;'}"></span><span>Lapisan Batas</span></div>
                 <span class="legend-val">500 m AMSL</span>
               </div>
               <div class="legend-item">
-                <div class="legend-name"><span class="legend-line" style="background:#10b981;"></span><span>Transpor Atas</span></div>
+                <div class="legend-name"><span class="legend-line" style="background:${mode === 'daily' || mode === 'weekly' ? '#10b981' : 'transparent'}; ${mode === 'daily' || mode === 'weekly' ? '' : 'border-top:2px dashed #10b981;'}"></span><span>Transpor Atas</span></div>
                 <span class="legend-val">1.000 m AMSL</span>
               </div>
             </div>
@@ -5683,30 +5950,43 @@
     }
 
     // Hitung & Render Peringkat Otomatis Top 5 Wilayah Terdampak (memakai _kabName & _adminIntersectionCache)
-    function renderTop5AffectedDistricts(dayHotspotsAll, dayHysplitProcessed, isManualWind) {
+    function renderTop5AffectedDistricts(dayHotspotsAll, dayHysplitProcessed, isManualWind, updateDom = true) {
       const listContainer = document.getElementById('top5DistrictList');
       const dateBadge = document.getElementById('top5DateBadge');
-      if (!listContainer) return;
+      if (updateDom && !listContainer) return;
 
-      if (dateBadge) {
+      if (updateDom && dateBadge) {
         dateBadge.textContent = getActiveDateDDMMYYYY();
       }
 
       const simpAdmins = getSimplifiedAdminFeatures();
       if (!simpAdmins.length) {
-        listContainer.innerHTML = `<div class="legend-empty">Memuat daftar Kabupaten/Kota...</div>`;
+        if (updateDom && listContainer) {
+          listContainer.innerHTML = `<div class="legend-empty">Memuat daftar Kabupaten/Kota...</div>`;
+        }
         return;
       }
+
+      const mitigationPct = parseInt(document.getElementById('mitigationSlider')?.value || '0', 10);
+      const emissionFactor = 1 - (mitigationPct / 100);
+      const activeIso = getActiveDateISO();
+      const gridDay = (!isManualWind && dataStore.hysplitGridLoaded) ? dataStore.hysplitGridByDate[activeIso] : null;
 
       const currentSelected = document.getElementById('districtFilter').value;
       const metricsMap = {};
       for (let i = 0; i < simpAdmins.length; i++) {
         const kabName = simpAdmins[i].kabName;
+        const p = (simpAdmins[i].feature && simpAdmins[i].feature.properties) || {};
+        const kabDens = parseFloat(String(p.KEPADATAN || 39).replace(',', '.')) || 39;
         metricsMap[kabName] = {
           kabName,
           hsCount: 0,
           hsMaxFrp: 0,
           maxPm: 0,
+          meanPm: null,
+          maxDurationDays: 0,
+          maxVulnExp: 0,
+          kabDens,
           maxRiskNorm: 0,
           riskClass: getRiskClassification(0)
         };
@@ -5740,6 +6020,8 @@
             const m = metricsMap[hits[j].kabName];
             if (!m) continue;
             if (item.effMaks > m.maxPm) m.maxPm = item.effMaks;
+            if (item.risk.durationDays > m.maxDurationDays) m.maxDurationDays = item.risk.durationDays;
+            if (item.risk.vulnExpScore > m.maxVulnExp) m.maxVulnExp = item.risk.vulnExpScore;
             if (item.risk.normalizedRisk > m.maxRiskNorm) {
               m.maxRiskNorm = item.risk.normalizedRisk;
               m.riskClass = item.risk.riskClass;
@@ -5751,6 +6033,8 @@
             if (fastIntersectsCheck(item.feature, admObj.geomFeat)) {
               const m = metricsMap[admObj.kabName];
               if (item.effMaks > m.maxPm) m.maxPm = item.effMaks;
+              if (item.risk.durationDays > m.maxDurationDays) m.maxDurationDays = item.risk.durationDays;
+              if (item.risk.vulnExpScore > m.maxVulnExp) m.maxVulnExp = item.risk.vulnExpScore;
               if (item.risk.normalizedRisk > m.maxRiskNorm) {
                 m.maxRiskNorm = item.risk.normalizedRisk;
                 m.riskClass = item.risk.riskClass;
@@ -5760,26 +6044,56 @@
         }
       }
 
+      if (gridDay && gridDay.byKab) {
+        Object.values(metricsMap).forEach(m => {
+          const kArr = gridDay.byKab[m.kabName];
+          if (!kArr) return;
+          const effMean = Number((Number(kArr[0] || 0) * emissionFactor).toFixed(1));
+          const effMax = Number((Number(kArr[1] || 0) * emissionFactor).toFixed(1));
+          m.meanPm = effMean;
+          m.maxPm = effMax;
+
+          // Hitung risiko spesifik kabupaten memakai nilai PM2.5 kontinu raster kabupaten tersebut
+          const ispuScore = getIspuCategory(effMean).score;
+          const peakBoost = effMax > 250.4 ? 0.4 : effMax > 150.4 ? 0.2 : 0;
+          const pmSubScore = Math.min(5, ispuScore + peakBoost);
+          const durDays = m.maxDurationDays || (effMean > 55.4 ? 1 : 0);
+          let durationSubScore = 1;
+          if (durDays >= 15) durationSubScore = 5;
+          else if (durDays >= 8) durationSubScore = 4;
+          else if (durDays >= 4) durationSubScore = 3;
+          else if (durDays >= 1) durationSubScore = 2;
+
+          const hazardScore = 0.65 * pmSubScore + 0.35 * durationSubScore;
+          const vulnScore = m.maxVulnExp > 0 ? m.maxVulnExp : (m.kabDens >= 120 ? 3.5 : m.kabDens >= 50 ? 2.8 : 2.1);
+          const rawProduct = hazardScore * vulnScore;
+          m.maxRiskNorm = Number(Math.min(1, Math.max(0, (rawProduct - 1) / 24)).toFixed(3));
+          m.riskClass = getRiskClassification(m.maxRiskNorm);
+        });
+      }
+
       const districtMetrics = Object.values(metricsMap).map(m => ({
         ...m,
-        compositeScore: (m.maxRiskNorm * 120) + (m.maxPm * 0.4) + (m.hsCount * 4.5) + (m.hsMaxFrp * 0.05)
+        compositeScore: (m.maxRiskNorm * 120) + (m.maxPm * 0.4) + ((m.meanPm || 0) * 0.25) + (m.hsCount * 4.5) + (m.hsMaxFrp * 0.05)
       }));
 
       districtMetrics.sort((a, b) => b.compositeScore - a.compositeScore);
       const top5 = districtMetrics.slice(0, 5);
       window._latestTop5Districts = top5;
+      if (!updateDom || !listContainer) return;
 
       listContainer.innerHTML = top5.map((d, idx) => {
         const rankClass = idx === 0 ? 'r1' : idx === 1 ? 'r2' : idx === 2 ? 'r3' : '';
         const isActive = currentSelected === d.kabName ? 'active-region' : '';
         const pmDisplay = d.maxPm > 0 ? `${d.maxPm.toFixed(1)} µg/m³` : '0.0 µg/m³';
+        const meanPart = (d.meanPm !== null && d.meanPm !== undefined) ? `Rata: <strong>${d.meanPm.toFixed(1)}</strong> &bull; ` : '';
         return `
           <div class="top5-item ${isActive}" data-kab="${d.kabName}" title="Klik untuk zoom & filter wilayah ${d.kabName}">
             <div class="top5-left">
               <span class="top5-rank ${rankClass}">${idx + 1}</span>
               <div class="top5-info">
                 <div class="top5-name">${d.kabName}</div>
-                <div class="top5-sub">Hotspot: <strong>${d.hsCount} titik</strong> &bull; Risiko: ${d.maxRiskNorm.toFixed(2)}</div>
+                <div class="top5-sub">Api: <strong>${d.hsCount}</strong> &bull; ${meanPart}Risiko: ${d.maxRiskNorm.toFixed(2)}</div>
               </div>
             </div>
             <div class="top5-right">
@@ -5899,13 +6213,13 @@
       const { activeWindFromDeg, activeWindSpeed, activeWindLabel } = resolveActiveWindState(step, activeDateIso, isManualWind);
 
       const flowToDeg = (activeWindFromDeg + 180) % 360;
-      const bannerSuffix = mitigationPct > 0 ? ` • Mitigasi Emisi -${mitigationPct}%` : '';
+      const bannerSuffix = (mitigationPct > 0 ? ` • Mitigasi Emisi -${mitigationPct}%` : '') + (isManualWind ? ' • What-If (Translasi Skematis)' : '');
       document.getElementById('simTitleBanner').innerHTML = `<span class="sim-dot" style="background:#d97706;"></span><span>${step.banner}${bannerSuffix}</span>`;
       document.getElementById('windTextContent').innerHTML = `Angin: <strong>${activeWindLabel}</strong>`;
       updateRainBanner(activeDateIso, document.getElementById('districtFilter')?.value || 'ALL');
       const needle = document.getElementById('windCompassNeedle');
       if (needle) needle.style.transform = `rotate(${flowToDeg}deg)`;
-      document.getElementById('currentTimestampLabel').textContent = step.timestamp;
+      document.getElementById('currentTimestampLabel').textContent = timelineMode === 'seasonal' ? step.label : `${step.label} 2026 • Puncak`;
 
       if (typeof windLayer !== 'undefined') {
         windLayer.setWind(activeWindFromDeg, activeWindSpeed, isManualWind, activeDateIso);
@@ -6034,13 +6348,13 @@
         ? `${dynamicShiftLon.toFixed(3)}_${dynamicShiftLat.toFixed(3)}`
         : '';
 
-      const bannerSuffix = mitigationPct > 0 ? ` • Mitigasi Emisi -${mitigationPct}%` : '';
+      const bannerSuffix = (mitigationPct > 0 ? ` • Mitigasi Emisi -${mitigationPct}%` : '') + (isManualWind ? ' • What-If (Translasi Skematis)' : '');
       document.getElementById('simTitleBanner').innerHTML = `<span class="sim-dot" style="background:#d97706;"></span><span>${step.banner}${bannerSuffix}</span>`;
       document.getElementById('windTextContent').innerHTML = `Angin: <strong>${activeWindLabel}</strong>`;
       updateRainBanner(activeDateIso, document.getElementById('districtFilter')?.value || 'ALL');
       const needle = document.getElementById('windCompassNeedle');
       if (needle) needle.style.transform = `rotate(${flowToDeg}deg)`;
-      document.getElementById('currentTimestampLabel').textContent = step.timestamp;
+      document.getElementById('currentTimestampLabel').textContent = timelineMode === 'seasonal' ? step.label : `${step.label} 2026 • Puncak`;
 
       if (typeof windLayer !== 'undefined') {
         windLayer.setWind(activeWindFromDeg, activeWindSpeed, isManualWind, activeDateIso);
@@ -6196,6 +6510,7 @@
                 <div class="popup-line"><strong>Rentang ISPU:</strong> ${p.rentang_ugm3 || '-'} µg/m³</div>
                 <div class="popup-line"><strong>Luas Zona${districtFilter !== 'ALL' ? ` (${districtFilter})` : ''}:</strong> ${luasKm2.toLocaleString('id-ID')} km²</div>
                 <div class="popup-line"><strong>Kelas Risiko BNPB/IPCC:</strong> <b>${effRisk.riskClass.label}</b> (${effRisk.normalizedRisk.toFixed(2)})</div>
+                ${isManualWind ? `<div class="popup-line" style="color:#0369a1; margin-top:4px;"><em>Mode What-If: translasi skematis plume mengikuti vektor angin manual, bukan re-run model HYSPLIT.</em></div>` : ''}
               `;
             });
           }
@@ -6243,6 +6558,15 @@
           });
         }
       });
+
+      if (!isManualWind && dataStore.hysplitGridLoaded && dataStore.hysplitGridByDate[activeDateIso]) {
+        const gDay = dataStore.hysplitGridByDate[activeDateIso];
+        if (districtFilter === 'ALL') {
+          maxPm25 = Number((Number(gDay.maxAll || 0) * emissionFactor).toFixed(1));
+        } else if (gDay.byKab && gDay.byKab[districtFilter]) {
+          maxPm25 = Number((Number(gDay.byKab[districtFilter][1] || 0) * emissionFactor).toFixed(1));
+        }
+      }
 
       const elCrit = document.getElementById('riskCountCritical');
       const elHigh = document.getElementById('riskCountHigh');
@@ -6338,9 +6662,10 @@
         if (deltaBadge) deltaBadge.innerHTML = '';
       }
 
-      if (calcTop5 && !(preserveDockPausedState && !isTop5Checked)) {
-        renderTop5AffectedDistricts(allDayHotspots, dayHysplitProcessed, isManualWind);
-      } else if (!isTop5Checked) {
+      if (calcTop5) {
+        renderTop5AffectedDistricts(allDayHotspots, dayHysplitProcessed, isManualWind, !(preserveDockPausedState && !isTop5Checked));
+      }
+      if (!isTop5Checked) {
         const dateBadge = document.getElementById('top5DateBadge');
         if (dateBadge) dateBadge.textContent = targetDate;
         const listContainer = document.getElementById('top5DistrictList');
@@ -6578,10 +6903,99 @@
       }
     }
 
+    function renderActualTrajectoryFeatures(matched, sourceKind) {
+      const seenOrigins = new Set();
+      const isDaily = sourceKind === 'daily';
+      const periodHeader = isDaily ? 'Trajektori HYSPLIT Aktual (Harian)' : 'Trajektori HYSPLIT Aktual (Mingguan)';
+      matched.forEach(feat => {
+        const p = feat.properties || {};
+        const coords = (feat.geometry && feat.geometry.coordinates) || [];
+        if (coords.length < 2) return;
+        const lineColor = p.color || '#0284c7';
+        const altLabel = p.alt_label || p.name || '500 m';
+        const timeInfo = isDaily
+          ? (p.tanggal || p.sim_date || p.acq_date || getActiveDateISO())
+          : `${p.week_label || '-'} (Run: ${p.sim_date || '-'})`;
+
+        L.geoJSON(feat, {
+          renderer: sharedVectorRenderer,
+          style: {
+            color: lineColor,
+            weight: 2.8,
+            opacity: 0.92
+          },
+          onEachFeature: (_, layer) => {
+            layer.bindPopup(() => `
+              <div class="popup-header">${periodHeader} (${altLabel})</div>
+              <div class="popup-line"><strong>${isDaily ? 'Tanggal' : 'Periode Mingguan'}:</strong> ${timeInfo}</div>
+              <div class="popup-line"><strong>Titik Asal:</strong> Klaster FRP Tertinggi (${Number(p.origin_lat || coords[0][1]).toFixed(3)}°, ${Number(p.origin_lon || coords[0][0]).toFixed(3)}°)</div>
+              <div class="popup-line"><strong>Sumber Data:</strong> NOAA ARL HYSPLIT Aktual (<code>${p.source_file || '-'}</code>)</div>
+            `);
+          }
+        }).addTo(layerGroups.trajectory);
+
+        const startPt = coords[0];
+        const endPt = coords[coords.length - 1];
+        const originKey = `${startPt[0]}_${startPt[1]}`;
+        if (!seenOrigins.has(originKey)) {
+          seenOrigins.add(originKey);
+          L.circleMarker([startPt[1], startPt[0]], {
+            renderer: sharedVectorRenderer,
+            radius: 4.5,
+            fillColor: '#ffffff',
+            color: '#090d16',
+            weight: 1.8,
+            fillOpacity: 1
+          }).bindPopup(`
+            <div class="popup-header">Titik Awal ${periodHeader}</div>
+            <div class="popup-line"><strong>Waktu:</strong> ${timeInfo}</div>
+            <div class="popup-line"><strong>Koordinat:</strong> ${startPt[1].toFixed(3)}°, ${startPt[0].toFixed(3)}°</div>
+          `).addTo(layerGroups.trajectory);
+        }
+
+        L.circleMarker([endPt[1], endPt[0]], {
+          renderer: sharedVectorRenderer,
+          radius: 3.8,
+          fillColor: lineColor,
+          color: '#090d16',
+          weight: 1.1,
+          fillOpacity: 0.95
+        }).bindPopup(`
+          <div class="popup-header">Titik Akhir Trajektori (${altLabel})</div>
+          <div class="popup-line"><strong>Waktu:</strong> ${timeInfo}</div>
+          <div class="popup-line"><strong>Koordinat:</strong> ${endPt[1].toFixed(3)}°, ${endPt[0].toFixed(3)}°</div>
+        `).addTo(layerGroups.trajectory);
+      });
+    }
+
     function renderDynamicTrajectories(fromDeg, speedKmh, isManual, stepObj, timeIdx, districtFilter = 'ALL') {
       layerGroups.trajectory.clearLayers();
+      const prevMode = dataStore.trajectorySourceMode;
+      const syncTrajLegendIfChanged = () => {
+        if (prevMode !== dataStore.trajectorySourceMode && document.getElementById('chkTrajectory')?.checked) {
+          renderDynamicLegend();
+        }
+      };
 
       const activeIso = getActiveDateISO();
+      if (!isManual && dataStore.dailyTrajectories.length > 0) {
+        const pool = dataStore.dailyTrajectoriesByDate[activeIso] || dataStore.dailyTrajectories.filter(f => {
+          const p = f.properties || {};
+          if (p.valid_from && p.valid_to) return activeIso >= p.valid_from && activeIso <= p.valid_to;
+          return false;
+        });
+        const matchedDaily = districtFilter === 'ALL'
+          ? pool
+          : pool.filter(f => featureMatchesDistrict(f, districtFilter));
+
+        if (matchedDaily.length > 0) {
+          dataStore.trajectorySourceMode = 'daily';
+          renderActualTrajectoryFeatures(matchedDaily, 'daily');
+          syncTrajLegendIfChanged();
+          return;
+        }
+      }
+
       if (!isManual && dataStore.weeklyTrajectories.length > 0) {
         const matched = dataStore.weeklyTrajectories.filter(f => {
           const p = f.properties || {};
@@ -6594,66 +7008,15 @@
         });
 
         if (matched.length > 0) {
-          const seenOrigins = new Set();
-          matched.forEach(feat => {
-            const p = feat.properties || {};
-            const coords = (feat.geometry && feat.geometry.coordinates) || [];
-            if (coords.length < 2) return;
-            const lineColor = p.color || '#0284c7';
-            const altLabel = p.alt_label || p.name || '500 m';
-
-            L.geoJSON(feat, {
-              renderer: sharedVectorRenderer,
-              style: {
-                color: lineColor,
-                weight: 2.8,
-                opacity: 0.92
-              },
-              onEachFeature: (_, layer) => {
-                layer.bindPopup(() => `
-                  <div class="popup-header">Trajektori HYSPLIT Mingguan (${altLabel})</div>
-                  <div class="popup-line"><strong>Periode Mingguan:</strong> ${p.week_label || '-'} (Run: ${p.sim_date || '-'})</div>
-                  <div class="popup-line"><strong>Titik Asal:</strong> Klaster FRP Tertinggi (${Number(p.origin_lat || coords[0][1]).toFixed(3)}°, ${Number(p.origin_lon || coords[0][0]).toFixed(3)}°)</div>
-                  <div class="popup-line"><strong>Sumber Data:</strong> NOAA ARL HYSPLIT Model (<code>${p.source_file || '-'}</code>)</div>
-                `);
-              }
-            }).addTo(layerGroups.trajectory);
-
-            const startPt = coords[0];
-            const endPt = coords[coords.length - 1];
-            const originKey = `${startPt[0]}_${startPt[1]}`;
-            if (!seenOrigins.has(originKey)) {
-              seenOrigins.add(originKey);
-              L.circleMarker([startPt[1], startPt[0]], {
-                renderer: sharedVectorRenderer,
-                radius: 4.5,
-                fillColor: '#ffffff',
-                color: '#090d16',
-                weight: 1.8,
-                fillOpacity: 1
-              }).bindPopup(`
-                <div class="popup-header">Titik Awal Trajektori HYSPLIT</div>
-                <div class="popup-line"><strong>Periode:</strong> ${p.week_label || '-'}</div>
-                <div class="popup-line"><strong>Koordinat:</strong> ${startPt[1].toFixed(3)}°, ${startPt[0].toFixed(3)}°</div>
-              `).addTo(layerGroups.trajectory);
-            }
-
-            L.circleMarker([endPt[1], endPt[0]], {
-              renderer: sharedVectorRenderer,
-              radius: 3.8,
-              fillColor: lineColor,
-              color: '#090d16',
-              weight: 1.1,
-              fillOpacity: 0.95
-            }).bindPopup(`
-              <div class="popup-header">Titik Akhir Trajektori (${altLabel})</div>
-              <div class="popup-line"><strong>Periode:</strong> ${p.week_label || '-'}</div>
-              <div class="popup-line"><strong>Koordinat:</strong> ${endPt[1].toFixed(3)}°, ${endPt[0].toFixed(3)}°</div>
-            `).addTo(layerGroups.trajectory);
-          });
+          dataStore.trajectorySourceMode = 'weekly';
+          renderActualTrajectoryFeatures(matched, 'weekly');
+          syncTrajLegendIfChanged();
           return;
         }
       }
+
+      dataStore.trajectorySourceMode = isManual ? 'manual' : 'fallback';
+      syncTrajLegendIfChanged();
 
       const toDeg = (fromDeg + 180) % 360;
       const rad = (toDeg - 90) * (Math.PI / 180);
@@ -6741,13 +7104,17 @@
             renderer: sharedVectorRenderer,
             style: {
               color: layerSpec.color,
-              weight: 2.8,
-              opacity: 0.92,
-              dashArray: isManual ? '6, 4' : null
+              weight: 2.6,
+              opacity: 0.88,
+              dashArray: '6, 4'
             },
             onEachFeature: (f, l) => {
+              const estSourceNote = isManual
+                ? 'Estimasi Vektor Angin (Simulasi What-If Manual)'
+                : 'Estimasi Vektor Angin ERA5 (Fallback — Bukan Output HYSPLIT Aktual)';
               l.bindPopup(() => `
-                <div class="popup-header">Lintasan Partikel HYSPLIT (${f.properties.alt})</div>
+                <div class="popup-header">${estSourceNote}</div>
+                <div class="popup-line"><strong>Lapisan:</strong> ${f.properties.alt}</div>
                 <div class="popup-line"><strong>Sumber Emisi:</strong> ${f.properties.source}</div>
                 <div class="popup-line"><strong>Waktu / Mode:</strong> ${modeLabel}</div>
                 <div class="popup-line"><strong>Vektor Angin:</strong> ${Number(speedKmh).toFixed(2)} km/jam (${(Number(speedKmh) / 3.6).toFixed(2)} m/s) &bull; Dari ${fromDeg}°</div>
@@ -6786,6 +7153,53 @@
     // ============================================================================
     const BASE_REPO_URL = 'https://raw.githubusercontent.com/CyberIMG05/webgis-karhutla-kalbar/main';
     const BASE_PJBL_URL = `${BASE_REPO_URL}/data_pjbl`;
+
+    const CORE_DATASET_LABELS = {
+      admin: 'Batas Administrasi',
+      hysplit: 'Sebaran PM2.5 HYSPLIT',
+      hotspots: 'Titik Api VIIRS',
+      era5Wind: 'Medan Angin ERA5',
+      rain: 'Curah Hujan CHIRPS/ERA5'
+    };
+
+    const datasetStatusTracker = {
+      core: { admin: 'pending', hysplit: 'pending', hotspots: 'pending', era5Wind: 'pending', rain: 'pending' },
+      optionalFailed: {},
+      onChange: null
+    };
+
+    function markDatasetLoadState(key, state, optionalLabel = '') {
+      if (key in datasetStatusTracker.core) {
+        datasetStatusTracker.core[key] = state;
+      } else if (optionalLabel) {
+        if (state === 'error') datasetStatusTracker.optionalFailed[key] = optionalLabel;
+        else delete datasetStatusTracker.optionalFailed[key];
+      }
+      if (typeof datasetStatusTracker.onChange === 'function') {
+        datasetStatusTracker.onChange();
+      }
+    }
+
+    function getFailedDatasetSummary() {
+      const failedCore = Object.entries(datasetStatusTracker.core)
+        .filter(([, st]) => st === 'error')
+        .map(([k]) => CORE_DATASET_LABELS[k] || k);
+      const failedOpt = Object.values(datasetStatusTracker.optionalFailed);
+      return [...failedCore, ...failedOpt];
+    }
+
+    function retryFailedDatasets() {
+      const c = datasetStatusTracker.core;
+      if (c.admin !== 'ok') { c.admin = 'pending'; loadAdminBoundaryGeoJSON(); }
+      if (c.hysplit !== 'ok') { c.hysplit = 'pending'; loadHysplitPm25GeoJSON(); }
+      if (c.hotspots !== 'ok') { c.hotspots = 'pending'; loadRealHotspotsFromGitHub(); }
+      if (c.era5Wind !== 'ok') { c.era5Wind = 'pending'; loadEra5WindCsv(); }
+      if (c.rain !== 'ok') { c.rain = 'pending'; loadChirpsRainCsv(); }
+      if (datasetStatusTracker.optionalFailed.peat) loadPeatlandGeoJSON();
+      if (datasetStatusTracker.optionalFailed.burnedArea) loadBurnedAreaGeoJSON();
+      if (datasetStatusTracker.optionalFailed.cams) loadCamsPm25GeoJSON();
+      if (typeof datasetStatusTracker.onChange === 'function') datasetStatusTracker.onChange();
+    }
 
     function extractPropValue(props, keys, fallback = '-') {
       if (!props) return fallback;
@@ -6877,8 +7291,12 @@
             requestSimulationUpdate(false);
           }, 0));
           console.log(`Berhasil memuat ${dataStore.adminFeatures.length} Kab/Kota Kalbar (dengan data penduduk BPS).`);
+          markDatasetLoadState('admin', 'ok');
         })
-        .catch(err => console.warn('Gagal memuat Batas_KabKota_KalimantanBarat.geojson:', err));
+        .catch(err => {
+          console.warn('Gagal memuat Batas_KabKota_KalimantanBarat.geojson:', err);
+          markDatasetLoadState('admin', 'error');
+        });
     }
 
     function loadHysplitPm25GeoJSON() {
@@ -6910,9 +7328,58 @@
           clearSpatialAnalysisCaches();
           buildExposureDurationGrid();
           console.log(`Berhasil memuat ${dataStore.hysplit.length} poligon HYSPLIT PM2.5.`);
+          markDatasetLoadState('hysplit', 'ok');
           requestSimulationUpdate(false);
         })
-        .catch(err => console.warn('Gagal memuat asap_pm25_harian_ispu.geojson:', err));
+        .catch(err => {
+          console.warn('Gagal memuat asap_pm25_harian_ispu.geojson:', err);
+          markDatasetLoadState('hysplit', 'error');
+        });
+    }
+
+    function loadHysplitGridIndexedJson() {
+      fetch(`${BASE_PJBL_URL}/PM25_HYSPLIT_Kalbar_2026_Indexed.json`)
+        .then(res => { if (!res.ok) return null; return res.json(); })
+        .then(payload => {
+          if (!payload || !payload.grid || !payload.dates || !Array.isArray(payload.grid.activeIdx)) return;
+          const g = payload.grid;
+          const total = g.nLat * g.nLon;
+          const slotLookup = new Int32Array(total).fill(-1);
+          for (let i = 0; i < g.activeIdx.length; i++) {
+            const idx = g.activeIdx[i];
+            if (idx >= 0 && idx < total) slotLookup[idx] = i;
+          }
+
+          const byDate = {};
+          Object.keys(payload.dates).forEach(rawDate => {
+            const dIso = normalizeDateKey(rawDate);
+            const item = payload.dates[rawDate];
+            if (!dIso || !item || !Array.isArray(item.v)) return;
+            byDate[dIso] = {
+              meanAll: Number(item.m || 0),
+              maxAll: Number(item.x || 0),
+              byKab: item.k || {},
+              vals: Uint16Array.from(item.v)
+            };
+          });
+
+          dataStore.hysplitGridMeta = {
+            nLat: g.nLat,
+            nLon: g.nLon,
+            topLat: g.topLat,
+            leftLon: g.leftLon,
+            stepLat: g.stepLat,
+            stepLon: g.stepLon,
+            scale: (payload.meta && payload.meta.scale) || 0.1,
+            slotLookup
+          };
+          dataStore.hysplitGridByDate = byDate;
+          dataStore.hysplitGridLoaded = Object.keys(byDate).length > 0;
+          console.log(`Berhasil memuat grid kontinu HYSPLIT PM2.5 (${g.activeIdx.length} sel, ${Object.keys(byDate).length} hari).`);
+          requestSimulationUpdate(false);
+          if (typeof refreshStatsModalIfOpen === 'function') refreshStatsModalIfOpen();
+        })
+        .catch(() => {});
     }
 
     function loadPeatlandGeoJSON() {
@@ -6923,12 +7390,16 @@
           spatialGrids.peat = buildSpatialGridIndex(dataStore.peat);
           tagFeaturesWithDistricts(dataStore.peat);
           console.log(`Berhasil memuat ${dataStore.peat.length} poligon KHG Gambut.`);
+          markDatasetLoadState('peat', 'ok', 'Gambut KHG');
           requestAnimationFrame(() => {
             renderFilteredPeatland();
             requestSimulationUpdate(false);
           });
         })
-        .catch(err => console.warn('Gagal memuat khg_gambut_kalbar.geojson:', err));
+        .catch(err => {
+          console.warn('Gagal memuat khg_gambut_kalbar.geojson:', err);
+          markDatasetLoadState('peat', 'error', 'Gambut KHG');
+        });
     }
 
     function loadBurnedAreaGeoJSON() {
@@ -6938,9 +7409,13 @@
           dataStore.burnedArea = sanitizeGeoJsonFeatures(data.features || []);
           tagFeaturesWithDistricts(dataStore.burnedArea);
           console.log(`Berhasil memuat ${dataStore.burnedArea.length} poligon Burned Area.`);
+          markDatasetLoadState('burnedArea', 'ok', 'Area Terbakar MODIS');
           renderFilteredBurnedArea();
         })
-        .catch(err => console.warn('Gagal memuat burned_area_modis_mcd64a1.geojson:', err));
+        .catch(err => {
+          console.warn('Gagal memuat burned_area_modis_mcd64a1.geojson:', err);
+          markDatasetLoadState('burnedArea', 'error', 'Area Terbakar MODIS');
+        });
     }
 
     function loadRealHotspotsFromGitHub() {
@@ -6977,8 +7452,9 @@
           }
           tagFeaturesWithDistricts(dataStore.hotspots);
           console.log(`Total hotspot VIIRS dimuat (GeoJSON fallback): ${dataStore.hotspots.length} titik.`);
+          markDatasetLoadState('hotspots', dataStore.hotspots.length > 0 ? 'ok' : 'error');
           requestSimulationUpdate(false);
-        });
+        }).catch(() => markDatasetLoadState('hotspots', 'error'));
       };
 
       fetch(`${BASE_PJBL_URL}/hotspot/Hotspot_VIIRS_Kalbar_2026_Indexed.json`)
@@ -7031,6 +7507,7 @@
           dataStore.hotspots = allFeatures;
           dataStore.hotspotsByDate = byDate;
           console.log(`Total hotspot VIIRS terindeks dimuat: ${allFeatures.length} titik (${Object.keys(byDate).length} hari).`);
+          markDatasetLoadState('hotspots', 'ok');
           requestSimulationUpdate(false);
         })
         .catch(() => {
@@ -7256,10 +7733,15 @@
           if (typeof windLayer !== 'undefined') {
             windLayer.setEra5Bounds(minLat, minLon, maxLat, maxLon);
             windLayer._rebuildScreenField();
+            if (windLayer._paused) windLayer._drawStaticFrame();
           }
+          markDatasetLoadState('era5Wind', dataStore.era5WindLoaded ? 'ok' : 'error');
           requestSimulationUpdate(false);
         })
-        .catch(err => console.warn('Gagal memuat ERA5_Wind_UV_Kalbar_Buffer_2026_Indexed.json:', err));
+        .catch(err => {
+          console.warn('Gagal memuat ERA5_Wind_UV_Kalbar_Buffer_2026_Indexed.json:', err);
+          markDatasetLoadState('era5Wind', 'error');
+        });
     }
 
     function classifyRainfallMm(mm) {
@@ -7423,9 +7905,13 @@
             dataStore.rainLoaded = Object.keys(byDate).length > 0;
             recomputeChirpsMeanRain();
             console.log(`Berhasil memuat curah hujan harian (CSV fallback) untuk ${Object.keys(byDate).length} hari.`);
+            markDatasetLoadState('rain', dataStore.rainLoaded ? 'ok' : 'error');
             requestSimulationUpdate(false);
           })
-          .catch(err => console.warn('Gagal memuat curah hujan CSV:', err));
+          .catch(err => {
+            console.warn('Gagal memuat curah hujan CSV:', err);
+            markDatasetLoadState('rain', 'error');
+          });
       };
 
       fetch(`${BASE_PJBL_URL}/Curah_Hujan_Kalbar_2026_Indexed.json`)
@@ -7456,11 +7942,35 @@
           dataStore.rainByDate = byDate;
           dataStore.rainLoaded = Object.keys(byDate).length > 0;
           console.log(`Berhasil memuat curah hujan terindeks (CHIRPS + ERA5-Land) untuk ${Object.keys(byDate).length} hari.`);
+          markDatasetLoadState('rain', dataStore.rainLoaded ? 'ok' : 'error');
           requestSimulationUpdate(false);
         })
         .catch(() => {
           applyCsvFallback();
         });
+    }
+
+    function loadDailyTrajectoriesGeoJSON() {
+      fetch(`${BASE_PJBL_URL}/trajektori_hysplit_harian.geojson`)
+        .then(res => { if (!res.ok) return null; return res.json(); })
+        .then(data => {
+          if (!data || !Array.isArray(data.features)) return;
+          const feats = sanitizeGeoJsonFeatures(data.features);
+          tagFeaturesWithDistricts(feats);
+          const byDate = {};
+          feats.forEach(feat => {
+            const p = feat.properties || {};
+            const dIso = normalizeDateKey(p.tanggal || p.sim_date || p.acq_date || p.valid_from);
+            if (!dIso) return;
+            if (!byDate[dIso]) byDate[dIso] = [];
+            byDate[dIso].push(feat);
+          });
+          dataStore.dailyTrajectories = feats;
+          dataStore.dailyTrajectoriesByDate = byDate;
+          console.log(`Berhasil memuat ${feats.length} lintasan trajektori HYSPLIT harian.`);
+          requestSimulationUpdate(false);
+        })
+        .catch(() => {});
     }
 
     function loadWeeklyTrajectoriesGeoJSON() {
@@ -7481,10 +7991,14 @@
         .then(geojsonData => {
           dataStore.cams = sanitizeGeoJsonFeatures(geojsonData.features || []);
           tagFeaturesWithDistricts(dataStore.cams);
+          markDatasetLoadState('cams', 'ok', 'CAMS PM2.5');
           renderFilteredComparisonLayers();
           if (typeof refreshStatsModalIfOpen === 'function') refreshStatsModalIfOpen();
         })
-        .catch(err => console.warn('Gagal memuat CAMS_PM25.geojson:', err));
+        .catch(err => {
+          console.warn('Gagal memuat CAMS_PM25.geojson:', err);
+          markDatasetLoadState('cams', 'error', 'CAMS PM2.5');
+        });
     }
 
     const WEEKLY_PERIODS = [
@@ -7583,11 +8097,12 @@
     }
 
     // ============================================================================
-    // 8I. MESIN STATISTIK TERPADU (100% DATA ASLI) & LAPORAN LANDSCAPE
+    // 8I. MESIN STATISTIK TERPADU (100% DATA ASLI) & LAPORAN A4 PORTRAIT
     // ============================================================================
     let statsSensorChartInstance = null;
     let statsIspuChartInstance = null;
     let statsTrendChartInstance = null;
+    let statsValidationScatterChartInstance = null;
 
     function summarizeNumericArray(values) {
       const validNums = values.filter(v => typeof v === 'number' && !isNaN(v) && isFinite(v));
@@ -7614,24 +8129,32 @@
         const rainInfo = getDailyRainSummary(dIso, districtFilter);
         rainMmSeries.push(rainInfo.available ? Number(rainInfo.meanMm.toFixed(1)) : null);
 
-        const dayHysplit = dataStore.hysplitByDate[dIso] || [];
-        let maxPm = null;
-        for (let j = 0; j < dayHysplit.length; j++) {
-          const feat = dayHysplit[j];
-          if (districtFilter !== 'ALL') {
-            if (dataStore.adminFeatures.length > 0) {
-              const hits = getSmokeAdminIntersections(feat);
-              if (!hits.some(h => h.kabName === districtFilter)) continue;
-            } else if (!featureMatchesDistrict(feat, districtFilter)) {
-              continue;
+        if (dataStore.hysplitGridLoaded && dataStore.hysplitGridByDate[dIso]) {
+          const gDay = dataStore.hysplitGridByDate[dIso];
+          const rawMax = districtFilter === 'ALL'
+            ? Number(gDay.maxAll || 0)
+            : Number((gDay.byKab && gDay.byKab[districtFilter] && gDay.byKab[districtFilter][1]) || 0);
+          pm25MaxSeries.push(Number((rawMax * emissionFactor).toFixed(1)));
+        } else {
+          const dayHysplit = dataStore.hysplitByDate[dIso] || [];
+          let maxPm = null;
+          for (let j = 0; j < dayHysplit.length; j++) {
+            const feat = dayHysplit[j];
+            if (districtFilter !== 'ALL') {
+              if (dataStore.adminFeatures.length > 0) {
+                const hits = getSmokeAdminIntersections(feat);
+                if (!hits.some(h => h.kabName === districtFilter)) continue;
+              } else if (!featureMatchesDistrict(feat, districtFilter)) {
+                continue;
+              }
             }
+            const p = feat.properties || {};
+            const rawMaks = parseFloat(String(p.pm25_maks || p.pm25_rata || 0).replace(',', '.')) || 0;
+            const effMaks = Number((rawMaks * emissionFactor).toFixed(1));
+            if (maxPm === null || effMaks > maxPm) maxPm = effMaks;
           }
-          const p = feat.properties || {};
-          const rawMaks = parseFloat(String(p.pm25_maks || p.pm25_rata || 0).replace(',', '.')) || 0;
-          const effMaks = Number((rawMaks * emissionFactor).toFixed(1));
-          if (maxPm === null || effMaks > maxPm) maxPm = effMaks;
+          pm25MaxSeries.push(maxPm !== null ? maxPm : 0);
         }
-        pm25MaxSeries.push(maxPm !== null ? maxPm : 0);
 
         const dayHot = dataStore.hotspotsByDate[dIso] || [];
         if (districtFilter === 'ALL') {
@@ -7659,7 +8182,23 @@
       return [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2];
     }
 
+    function getHysplitGridPm25AtPoint(lon, lat, dateIso, emissionFactor) {
+      if (!dataStore.hysplitGridLoaded || !dataStore.hysplitGridMeta) return null;
+      const dayEntry = dataStore.hysplitGridByDate[dateIso];
+      if (!dayEntry || !dayEntry.vals) return null;
+      const m = dataStore.hysplitGridMeta;
+      const r = Math.round((m.topLat - lat) / m.stepLat);
+      const c = Math.round((lon - m.leftLon) / m.stepLon);
+      if (r < 0 || r >= m.nLat || c < 0 || c >= m.nLon) return null;
+      const slot = m.slotLookup[r * m.nLon + c];
+      if (slot < 0) return null;
+      return Number(((dayEntry.vals[slot] * m.scale) * emissionFactor).toFixed(1));
+    }
+
     function getHysplitPm25AtPointForDate(lon, lat, dateIso, emissionFactor) {
+      const gridVal = getHysplitGridPm25AtPoint(lon, lat, dateIso, emissionFactor);
+      if (gridVal !== null) return gridVal;
+
       const polys = dataStore.hysplitByDate[dateIso];
       if (!polys || !polys.length || typeof turf === 'undefined') return 0;
       let maxVal = 0;
@@ -7719,7 +8258,17 @@
         else interp = 'Korelasi Negatif (Arah Berlawanan)';
       }
 
-      return { n, modelMean: meanM, obsMean: meanO, r, r2, bias, rmse, interp };
+      let samplePairs = [];
+      if (sameUnit && n > 0) {
+        const maxPts = 420;
+        const step = n <= maxPts ? 1 : (n / maxPts);
+        for (let k = 0; k < Math.min(n, maxPts); k++) {
+          const item = pairs[Math.floor(k * step)];
+          if (item) samplePairs.push({ x: Number(item.o.toFixed(2)), y: Number(item.m.toFixed(2)) });
+        }
+      }
+
+      return { n, modelMean: meanM, obsMean: meanO, r, r2, bias, rmse, interp, samplePairs };
     }
 
     function computeModelValidationMetrics(activeDateIso, emissionFactor, filteredMerra, filteredModis, filteredCams) {
@@ -7893,21 +8442,33 @@
         const endW = new Date(`${activeWeekPeriod.end}T00:00:00Z`);
         while (curW <= endW) {
           const iso = curW.toISOString().slice(0, 10);
-          const dayPolys = dataStore.hysplitByDate[iso] || [];
-          for (let j = 0; j < dayPolys.length; j++) {
-            const feat = dayPolys[j];
-            if (districtFilter !== 'ALL') {
-              if (dataStore.adminFeatures.length > 0) {
-                const hits = getSmokeAdminIntersections(feat);
-                if (!hits.some(h => h.kabName === districtFilter)) continue;
-              } else if (!featureMatchesDistrict(feat, districtFilter)) {
-                continue;
+          if (dataStore.hysplitGridLoaded && dataStore.hysplitGridByDate[iso]) {
+            const gDay = dataStore.hysplitGridByDate[iso];
+            const val = districtFilter === 'ALL'
+              ? Number(gDay.meanAll || 0)
+              : Number((gDay.byKab && gDay.byKab[districtFilter] && gDay.byKab[districtFilter][0]) || 0);
+            const valMax = districtFilter === 'ALL'
+              ? Number(gDay.maxAll || 0)
+              : Number((gDay.byKab && gDay.byKab[districtFilter] && gDay.byKab[districtFilter][1]) || 0);
+            if (!isNaN(val) && isFinite(val)) hysplitWeeklyVals.push(Number((val * emissionFactor).toFixed(2)));
+            if (!isNaN(valMax) && isFinite(valMax) && valMax > val) hysplitWeeklyVals.push(Number((valMax * emissionFactor).toFixed(2)));
+          } else {
+            const dayPolys = dataStore.hysplitByDate[iso] || [];
+            for (let j = 0; j < dayPolys.length; j++) {
+              const feat = dayPolys[j];
+              if (districtFilter !== 'ALL') {
+                if (dataStore.adminFeatures.length > 0) {
+                  const hits = getSmokeAdminIntersections(feat);
+                  if (!hits.some(h => h.kabName === districtFilter)) continue;
+                } else if (!featureMatchesDistrict(feat, districtFilter)) {
+                  continue;
+                }
               }
-            }
-            const p = feat.properties || {};
-            const rawRata = parseFloat(String(p.pm25_rata || p.pm25_maks || 0).replace(',', '.'));
-            if (!isNaN(rawRata) && isFinite(rawRata)) {
-              hysplitWeeklyVals.push(Number((rawRata * emissionFactor).toFixed(2)));
+              const p = feat.properties || {};
+              const rawRata = parseFloat(String(p.pm25_rata || p.pm25_maks || 0).replace(',', '.'));
+              if (!isNaN(rawRata) && isFinite(rawRata)) {
+                hysplitWeeklyVals.push(Number((rawRata * emissionFactor).toFixed(2)));
+              }
             }
           }
           curW.setUTCDate(curW.getUTCDate() + 1);
@@ -8368,6 +8929,91 @@
           }
         });
       }
+
+      const ctxScatter = document.getElementById('statsValidationScatterChart');
+      if (ctxScatter) {
+        if (statsValidationScatterChartInstance) statsValidationScatterChartInstance.destroy();
+        const scatterCfg = buildValidationScatterChartConfig(st.validation, false);
+        statsValidationScatterChartInstance = new Chart(ctxScatter.getContext('2d'), scatterCfg);
+      }
+    }
+
+    function buildValidationScatterChartConfig(validation, isPrint = false) {
+      const merraPts = (validation && validation.merra && validation.merra.samplePairs) || [];
+      const camsPts = (validation && validation.cams && validation.cams.samplePairs) || [];
+      let maxCoord = 50;
+      const scanMax = (pts) => {
+        for (let i = 0; i < pts.length; i++) {
+          if (pts[i].x > maxCoord) maxCoord = pts[i].x;
+          if (pts[i].y > maxCoord) maxCoord = pts[i].y;
+        }
+      };
+      scanMax(merraPts);
+      scanMax(camsPts);
+      maxCoord = Math.ceil(maxCoord * 1.08);
+      const fontSz = isPrint ? 10.5 : 9.5;
+
+      return {
+        type: 'scatter',
+        data: {
+          datasets: [
+            {
+              label: `HYSPLIT vs MERRA-2 (${merraPts.length} sampel)`,
+              data: merraPts,
+              backgroundColor: 'rgba(37, 99, 235, 0.58)',
+              borderColor: '#1d4ed8',
+              borderWidth: 1,
+              pointRadius: isPrint ? 3 : 3.2
+            },
+            {
+              label: `HYSPLIT vs CAMS (${camsPts.length} sampel)`,
+              data: camsPts,
+              backgroundColor: 'rgba(234, 88, 12, 0.58)',
+              borderColor: '#c2410c',
+              borderWidth: 1,
+              pointRadius: isPrint ? 3 : 3.2
+            },
+            {
+              type: 'line',
+              label: 'Garis Referensi 1:1 (y = x)',
+              data: [{ x: 0, y: 0 }, { x: maxCoord, y: maxCoord }],
+              borderColor: '#475569',
+              borderWidth: 1.4,
+              borderDash: [5, 4],
+              pointRadius: 0,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: !isPrint,
+          maintainAspectRatio: !isPrint,
+          animation: false,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'top',
+              labels: { boxWidth: 11, font: { size: fontSz, weight: '600' } }
+            }
+          },
+          scales: {
+            x: {
+              type: 'linear',
+              beginAtZero: true,
+              max: maxCoord,
+              ticks: { font: { size: fontSz, family: 'IBM Plex Mono' } },
+              title: { display: true, text: 'Data Pembanding MERRA-2 / CAMS (µg/m³)', font: { size: fontSz, weight: '600' } }
+            },
+            y: {
+              type: 'linear',
+              beginAtZero: true,
+              max: maxCoord,
+              ticks: { font: { size: fontSz, family: 'IBM Plex Mono' } },
+              title: { display: true, text: 'Model HYSPLIT PM2.5 (µg/m³)', font: { size: fontSz, weight: '600' } }
+            }
+          }
+        }
+      };
     }
 
     function refreshStatsModalIfOpen() {
@@ -8377,7 +9023,7 @@
       }
     }
 
-    // 8J. EKSPOR CSV LENGKAP (SELURUH WILAYAH ADMINISTRASI) & CETAK LAPORAN LANDSCAPE TERSTRUKTUR
+    // 8J. EKSPOR CSV LENGKAP (SELURUH WILAYAH ADMINISTRASI) & CETAK LAPORAN A4 PORTRAIT TERSTRUKTUR
     function computeCsvValidationFromPairs(pairs, sameUnit) {
       return computePairwiseValidationStats(pairs.map(x => ({ m: x.m, o: x.o })), sameUnit);
     }
@@ -8703,37 +9349,44 @@
     }
 
     function downloadComprehensiveCsv() {
-      syncComparisonWithMainSlider(true);
-      const ctx = buildCsvActiveDayContext();
+      showHeavyLoading('Menyusun rekap CSV 14 Kab/Kota...');
+      requestAnimationFrame(() => setTimeout(() => {
+        try {
+          syncComparisonWithMainSlider(true);
+          const ctx = buildCsvActiveDayContext();
 
-      const districtNames = dataStore.adminFeatures.length > 0
-        ? [...new Set(dataStore.adminFeatures.map(f => {
-            const p = f.properties || {};
-            return p.WADMKK || p.NAMOBJ;
-          }).filter(Boolean))].sort()
-        : Array.from(document.querySelectorAll('#districtFilter option'))
-            .map(o => o.value)
-            .filter(v => v && v !== 'ALL')
-            .sort();
+          const districtNames = dataStore.adminFeatures.length > 0
+            ? [...new Set(dataStore.adminFeatures.map(f => {
+                const p = f.properties || {};
+                return p.WADMKK || p.NAMOBJ;
+              }).filter(Boolean))].sort()
+            : Array.from(document.querySelectorAll('#districtFilter option'))
+                .map(o => o.value)
+                .filter(v => v && v !== 'ALL')
+                .sort();
 
-      const regionScopes = ['ALL', ...districtNames];
-      const exportObjects = regionScopes.map(scope => buildCsvSummaryRowForRegion(scope, ctx));
+          const regionScopes = ['ALL', ...districtNames];
+          const exportObjects = regionScopes.map(scope => buildCsvSummaryRowForRegion(scope, ctx));
 
-      const headers = Object.keys(exportObjects[0]);
-      const csvLines = [
-        headers.join(','),
-        ...exportObjects.map(obj => headers.map(h => `"${String(obj[h]).replace(/"/g, '""')}"`).join(','))
-      ];
+          const headers = Object.keys(exportObjects[0]);
+          const csvLines = [
+            headers.join(','),
+            ...exportObjects.map(obj => headers.map(h => `"${String(obj[h]).replace(/"/g, '""')}"`).join(','))
+          ];
 
-      const bom = '\uFEFF';
-      const blob = new Blob([bom + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const safeDate = ctx.targetDate.replace(/\//g, '-');
-      a.href = url;
-      a.download = `Laporan_Risiko_Karhutla_Seluruh_KabKota_Kalbar_${safeDate}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
+          const bom = '\uFEFF';
+          const blob = new Blob([bom + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const safeDate = ctx.targetDate.replace(/\//g, '-');
+          a.href = url;
+          a.download = `Laporan_Risiko_Karhutla_Seluruh_KabKota_Kalbar_${safeDate}.csv`;
+          a.click();
+          URL.revokeObjectURL(url);
+        } finally {
+          hideHeavyLoading();
+        }
+      }, 0));
     }
 
     function renderOffscreenChartPng(config, width = 520, height = 250) {
@@ -8757,12 +9410,55 @@
       return dataUrl && dataUrl.length > 32 ? dataUrl : '';
     }
 
-    function captureMapSnapshotDataUrl() {
+    function waitForVisibleTiles(mapEl, timeoutMs = 1800) {
+      return new Promise(resolve => {
+        const started = performance.now();
+        const check = () => {
+          const tiles = Array.from(mapEl.querySelectorAll('.leaflet-tile-pane img.leaflet-tile'));
+          const pending = tiles.filter(img => !img.complete);
+          if (pending.length === 0 || (performance.now() - started) >= timeoutMs) {
+            resolve({ totalTiles: tiles.length, incompleteCount: pending.length });
+            return;
+          }
+          setTimeout(check, 120);
+        };
+        check();
+      });
+    }
+
+    async function captureMapSnapshotDataUrl() {
       const mapEl = document.getElementById('map');
-      if (!mapEl) return '';
+      if (!mapEl) return { dataUrl: '', corsBlocked: false, incompleteCount: 0, totalTiles: 0 };
+
+      const tileCheck = await waitForVisibleTiles(mapEl, 1800);
       const mapRect = mapEl.getBoundingClientRect();
       const w = Math.max(1, Math.round(mapRect.width));
       const h = Math.max(1, Math.round(mapRect.height));
+
+      const drawCanvases = (targetCtx) => {
+        const canvases = Array.from(mapEl.querySelectorAll('.leaflet-pane canvas'));
+        canvases.sort((a, b) => {
+          const pa = a.closest('.leaflet-pane');
+          const pb = b.closest('.leaflet-pane');
+          const pza = pa ? (parseInt(getComputedStyle(pa).zIndex, 10) || 400) : 400;
+          const pzb = pb ? (parseInt(getComputedStyle(pb).zIndex, 10) || 400) : 400;
+          if (pza !== pzb) return pza - pzb;
+          const za = parseInt(getComputedStyle(a).zIndex, 10) || 0;
+          const zb = parseInt(getComputedStyle(b).zIndex, 10) || 0;
+          return za - zb;
+        });
+
+        canvases.forEach(c => {
+          if (c.width <= 0 || c.height <= 0) return;
+          const r = c.getBoundingClientRect();
+          if (r.width <= 0 || r.height <= 0) return;
+          const x = r.left - mapRect.left;
+          const y = r.top - mapRect.top;
+          try {
+            targetCtx.drawImage(c, x, y, r.width, r.height);
+          } catch (e) {}
+        });
+      };
 
       const outCanvas = document.createElement('canvas');
       outCanvas.width = w;
@@ -8771,10 +9467,13 @@
       outCtx.fillStyle = '#dbe3ec';
       outCtx.fillRect(0, 0, w, h);
 
-      // 1. Gambar seluruh tile basemap yang sudah termuat
+      let failedTileCount = 0;
       const tiles = mapEl.querySelectorAll('.leaflet-tile-pane img.leaflet-tile');
       tiles.forEach(img => {
-        if (!img.complete || img.naturalWidth === 0) return;
+        if (!img.complete || img.naturalWidth === 0) {
+          failedTileCount++;
+          return;
+        }
         const r = img.getBoundingClientRect();
         if (r.width <= 0 || r.height <= 0) return;
         const x = r.left - mapRect.left;
@@ -8784,48 +9483,59 @@
         if (!isNaN(op)) outCtx.globalAlpha = op;
         try {
           outCtx.drawImage(img, x, y, r.width, r.height);
-        } catch (e) {}
+        } catch (e) {
+          failedTileCount++;
+        }
         outCtx.globalAlpha = prevAlpha;
       });
 
-      // 2. Gambar seluruh layer canvas (outsideMaskPane, vector renderer, windLayer) berurutan sesuai z-index
-      const canvases = Array.from(mapEl.querySelectorAll('.leaflet-pane canvas'));
-      canvases.sort((a, b) => {
-        const pa = a.closest('.leaflet-pane');
-        const pb = b.closest('.leaflet-pane');
-        const pza = pa ? (parseInt(getComputedStyle(pa).zIndex, 10) || 400) : 400;
-        const pzb = pb ? (parseInt(getComputedStyle(pb).zIndex, 10) || 400) : 400;
-        if (pza !== pzb) return pza - pzb;
-        const za = parseInt(getComputedStyle(a).zIndex, 10) || 0;
-        const zb = parseInt(getComputedStyle(b).zIndex, 10) || 0;
-        return za - zb;
-      });
-
-      canvases.forEach(c => {
-        if (c.width <= 0 || c.height <= 0) return;
-        const r = c.getBoundingClientRect();
-        if (r.width <= 0 || r.height <= 0) return;
-        const x = r.left - mapRect.left;
-        const y = r.top - mapRect.top;
-        try {
-          outCtx.drawImage(c, x, y, r.width, r.height);
-        } catch (e) {}
-      });
+      drawCanvases(outCtx);
 
       try {
-        return outCanvas.toDataURL('image/png');
+        return {
+          dataUrl: outCanvas.toDataURL('image/png'),
+          corsBlocked: false,
+          incompleteCount: tileCheck.incompleteCount + failedTileCount,
+          totalTiles: tileCheck.totalTiles
+        };
       } catch (e) {
-        return '';
+        // Jika tile basemap terkena CORS taint, fallback gambar layer vektor & angin saja agar snapshot tetap informatif
+        const fallbackCanvas = document.createElement('canvas');
+        fallbackCanvas.width = w;
+        fallbackCanvas.height = h;
+        const fbCtx = fallbackCanvas.getContext('2d');
+        fbCtx.fillStyle = '#e2e8f0';
+        fbCtx.fillRect(0, 0, w, h);
+        drawCanvases(fbCtx);
+        try {
+          return {
+            dataUrl: fallbackCanvas.toDataURL('image/png'),
+            corsBlocked: true,
+            incompleteCount: tileCheck.incompleteCount + failedTileCount,
+            totalTiles: tileCheck.totalTiles
+          };
+        } catch (err2) {
+          return { dataUrl: '', corsBlocked: true, incompleteCount: tileCheck.totalTiles, totalTiles: tileCheck.totalTiles };
+        }
       }
     }
 
-    function generateAndPrintLandscapeReport() {
+    async function generateAndPrintPortraitReport() {
+      showHeavyLoading('Memverifikasi basemap & menyusun laporan A4...');
+      await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 16)));
+      try {
       syncComparisonWithMainSlider(true);
       const st = computeComprehensiveStats();
       if (document.getElementById('statsModal')?.classList.contains('open')) {
         renderStatsModalContent();
       }
-      const mapSnapshotImg = captureMapSnapshotDataUrl();
+      const snapshotRes = await captureMapSnapshotDataUrl();
+      const mapSnapshotImg = snapshotRes.dataUrl;
+      const mapSnapshotNotice = snapshotRes.corsBlocked
+        ? 'Catatan: Tile basemap diblokir kebijakan CORS browser saat ekspor; tangkapan layar menampilkan layer tematik & angin di atas latar netral.'
+        : (snapshotRes.incompleteCount > 0 || snapshotRes.totalTiles === 0)
+          ? `Catatan: Sebagian tile basemap (${snapshotRes.incompleteCount} tile) belum selesai dimuat saat tangkapan layar dibuat.`
+          : '';
       const activeLegendHtml = document.getElementById('dynamicLegendContainer')?.innerHTML || '';
       const activeBasemapLabel = document.getElementById('basemapSelect')?.selectedOptions?.[0]?.textContent || 'Citra Satelit';
 
@@ -8972,6 +9682,11 @@
           }, 960, 260)
         : '';
 
+      const hasValidationPairs = (st.validation?.merra?.samplePairs?.length || 0) > 0 || (st.validation?.cams?.samplePairs?.length || 0) > 0;
+      const validationScatterImg = hasValidationPairs
+        ? renderOffscreenChartPng(buildValidationScatterChartConfig(st.validation, true), 680, 250)
+        : '';
+
       const nowStr = new Date().toLocaleString('id-ID', {
         dateStyle: 'long',
         timeStyle: 'short'
@@ -9044,7 +9759,7 @@
 
         const centerText = total > 0 ? Math.round(total).toLocaleString('id-ID') : '0';
         const svg = `
-          <svg width="106" height="106" viewBox="0 0 112 112" style="flex-shrink:0;">
+          <svg width="94" height="94" viewBox="0 0 112 112" style="flex-shrink:0;">
             ${arcs}
             <text x="56" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" fill="#090d16">${centerText}</text>
             <text x="56" y="68" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="8.5" font-weight="600" fill="#64748b">km² asap</text>
@@ -9058,7 +9773,7 @@
                 <span class="rep-donut-dot" style="background:${g.color};"></span>
                 <span>${g.label}</span>
               </div>
-              <strong style="font-family:'IBM Plex Mono',monospace; font-size:7.5pt;">${Math.round(g.val).toLocaleString('id-ID')} (${pct}%)</strong>
+              <span class="rep-donut-leg-val">${Math.round(g.val).toLocaleString('id-ID')} (${pct}%)</span>
             </div>
           `;
         }).join('');
@@ -9309,7 +10024,11 @@
             <div class="rep-dash-card">
               <h4>Prioritas Tindak Lanjut</h4>
               <ul class="rep-bullet-list">
-                ${protocolsObj.items.slice(0, 4).map(it => `<li><strong>${it.title}:</strong> ${it.plain.slice(0, 82)}${it.plain.length > 82 ? '...' : ''}</li>`).join('')}
+                ${protocolsObj.items.slice(0, 4).map(it => {
+                  const prefixRe = new RegExp(`^${it.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}:\\s*`, 'i');
+                  const cleanPlain = String(it.plain || '').replace(prefixRe, '');
+                  return `<li><strong>${it.title}:</strong> ${cleanPlain.slice(0, 84)}${cleanPlain.length > 84 ? '...' : ''}</li>`;
+                }).join('')}
               </ul>
             </div>
           </div>
@@ -9348,6 +10067,7 @@
                 <span>${activeBasemapLabel}</span>
                 <span>Zoom: ${map.getZoom()} &bull; Utara &uarr;</span>
               </div>
+              ${mapSnapshotNotice ? `<div style="margin-top:5px; padding:4px 7px; border-radius:4px; background:#fffbeb; border:1px solid #fde68a; color:#92400e; font-size:7pt;">${mapSnapshotNotice}</div>` : ''}
             </div>
             <div class="rep-legend-box">
               <div class="rc-cap" style="font-size:8.5pt; font-weight:700; color:#0f172a; margin-bottom:6px; border-bottom:1px solid #e2e8f0; padding-bottom:4px;">Legenda Layer Aktif</div>
@@ -9482,6 +10202,12 @@
               }).join('')}
             </tbody>
           </table>
+          ${validationScatterImg ? `
+            <div class="rep-chart-box" style="margin-top: 10px;">
+              <div class="rc-cap">Scatter Plot Kesesuaian Nilai Model HYSPLIT vs MERRA-2 &amp; CAMS PM2.5 (µg/m³) terhadap Garis 1:1</div>
+              <img src="${validationScatterImg}" alt="Scatter Plot Perbandingan Kuantitatif HYSPLIT vs Pembanding" style="max-height: 190px;" />
+            </div>
+          ` : ''}
         </div>
 
         <div class="rep-section">
@@ -9505,7 +10231,7 @@
               <tr>
                 <td><strong>Model Dispersi &amp; Trajektori</strong></td>
                 <td>NOAA Air Resources Laboratory (ARL) HYSPLIT</td>
-                <td>Poligon sebaran PM2.5 harian (<code>asap_pm25_harian_ispu.geojson</code>) &amp; lintasan partikel mingguan ketinggian 20 m, 500 m, dan 1.000 m (<code>trajektori_hysplit_mingguan.geojson</code>), periode 1 Agt – 31 Okt 2026.</td>
+                <td>Poligon zona ISPU harian (<code>asap_pm25_harian_ispu.geojson</code>), grid kontinu 0,05&deg; terindeks (<code>PM25_HYSPLIT_Kalbar_2026_Indexed.json</code>) &amp; lintasan partikel mingguan ketinggian 20 m, 500 m, dan 1.000 m (<code>trajektori_hysplit_mingguan.geojson</code>), periode 1 Agt – 31 Okt 2026.</td>
               </tr>
               <tr>
                 <td><strong>Meteorologi (Angin &amp; Hujan)</strong></td>
@@ -9588,6 +10314,9 @@
         </div>
       `;
 
+      } finally {
+        hideHeavyLoading();
+      }
       setTimeout(() => {
         window.print();
       }, 150);
@@ -9816,7 +10545,7 @@
       });
     }
 
-    // Welcome Modal handlers (minimum 5 detik animasi startup agar siap mulus)
+    // Welcome Modal handlers berbasis status fetch dataset inti (+ fallback timeout agar tidak macet)
     const welcomeModal = document.getElementById('welcomeModal');
     const closeWelcomeBtn = document.getElementById('closeWelcomeModalBtn');
     const startWelcomeBtn = document.getElementById('welcomeStartBtn');
@@ -9824,39 +10553,110 @@
     const welcomeProgressFill = document.getElementById('welcomeProgressFill');
     const welcomeProgressText = document.getElementById('welcomeProgressText');
     const welcomeCountdownText = document.getElementById('welcomeCountdownText');
+    const welcomeFetchAlert = document.getElementById('welcomeFetchAlert');
+    const welcomeFetchAlertText = document.getElementById('welcomeFetchAlertText');
+    const welcomeRetryBtn = document.getElementById('welcomeRetryBtn');
+    const dataErrorToast = document.getElementById('dataErrorToast');
+    const dataErrorToastText = document.getElementById('dataErrorToastText');
+    const closeDataToastBtn = document.getElementById('closeDataToastBtn');
+    const toastRetryBtn = document.getElementById('toastRetryBtn');
     let welcomeReady = false;
+    let dataToastDismissed = false;
 
     if (closeWelcomeBtn) closeWelcomeBtn.disabled = true;
 
-    const WELCOME_MIN_MS = 5000;
+    const WELCOME_MIN_MS = 1400;
+    const WELCOME_MAX_WAIT_MS = 7500;
     const welcomeStartTime = performance.now();
-    const welcomeTimer = setInterval(() => {
+
+    function syncDatasetProgressUI() {
+      const coreEntries = Object.values(datasetStatusTracker.core);
+      const totalCore = coreEntries.length;
+      const settledCore = coreEntries.filter(s => s !== 'pending').length;
+      const okCore = coreEntries.filter(s => s === 'ok').length;
+      const failedLabels = getFailedDatasetSummary();
+
       const elapsed = performance.now() - welcomeStartTime;
-      const pct = Math.min(100, (elapsed / WELCOME_MIN_MS) * 100);
-      const remSec = Math.max(0, Math.ceil((WELCOME_MIN_MS - elapsed) / 1000));
+      const corePct = totalCore > 0 ? (settledCore / totalCore) * 100 : 100;
+      const timePct = Math.min(100, (elapsed / WELCOME_MIN_MS) * 100);
+      const pct = Math.min(100, Math.round(Math.min(timePct, settledCore === totalCore ? 100 : Math.max(corePct, 20))));
 
       if (welcomeProgressFill) welcomeProgressFill.style.width = `${pct}%`;
-      if (welcomeCountdownText) welcomeCountdownText.textContent = remSec > 0 ? `${remSec} dtk` : 'Siap';
-      if (startWelcomeBtn && remSec > 0) {
-        startWelcomeBtn.textContent = `Menyiapkan Peta (${remSec}s)...`;
+      if (welcomeCountdownText) welcomeCountdownText.textContent = `${pct}%`;
+
+      if (welcomeFetchAlert && welcomeFetchAlertText) {
+        if (failedLabels.length > 0) {
+          welcomeFetchAlert.classList.add('visible');
+          welcomeFetchAlertText.textContent = `Gagal memuat: ${failedLabels.join(', ')}.`;
+        } else {
+          welcomeFetchAlert.classList.remove('visible');
+        }
       }
 
-      if (elapsed >= WELCOME_MIN_MS) {
-        clearInterval(welcomeTimer);
+      if (dataErrorToast && dataErrorToastText) {
+        const welcomeClosed = !welcomeModal || !welcomeModal.classList.contains('open');
+        if (failedLabels.length > 0 && welcomeClosed && !dataToastDismissed) {
+          dataErrorToastText.textContent = failedLabels.join(', ');
+          dataErrorToast.classList.add('visible');
+        } else {
+          dataErrorToast.classList.remove('visible');
+        }
+      }
+
+      const canUnlock = elapsed >= WELCOME_MIN_MS && (settledCore >= totalCore || elapsed >= WELCOME_MAX_WAIT_MS);
+      if (canUnlock && !welcomeReady) {
         welcomeReady = true;
-        if (welcomeProgressText) welcomeProgressText.textContent = 'Peta & seluruh layer siap digunakan';
+        clearInterval(welcomeTimer);
+        if (welcomeProgressFill) welcomeProgressFill.style.width = '100%';
+        if (welcomeCountdownText) welcomeCountdownText.textContent = failedLabels.length > 0 ? `${okCore}/${totalCore}` : 'Siap';
+        if (welcomeProgressText) {
+          welcomeProgressText.textContent = failedLabels.length > 0
+            ? `Siap dengan peringatan (${failedLabels.length} dataset gagal dimuat)`
+            : 'Peta & seluruh dataset inti siap digunakan';
+        }
         if (startWelcomeBtn) {
           startWelcomeBtn.disabled = false;
           startWelcomeBtn.textContent = 'Mulai Eksplorasi';
         }
         if (guideFromWelcomeBtn) guideFromWelcomeBtn.disabled = false;
         if (closeWelcomeBtn) closeWelcomeBtn.disabled = false;
+      } else if (!welcomeReady) {
+        if (welcomeProgressText) {
+          welcomeProgressText.textContent = `Memuat dataset spasial inti (${settledCore}/${totalCore})...`;
+        }
+        if (startWelcomeBtn) {
+          startWelcomeBtn.textContent = `Menyiapkan Data (${settledCore}/${totalCore})...`;
+        }
       }
-    }, 100);
+    }
+
+    datasetStatusTracker.onChange = syncDatasetProgressUI;
+    const welcomeTimer = setInterval(syncDatasetProgressUI, 120);
+    syncDatasetProgressUI();
+
+    if (welcomeRetryBtn) {
+      welcomeRetryBtn.addEventListener('click', () => {
+        dataToastDismissed = false;
+        retryFailedDatasets();
+      });
+    }
+    if (toastRetryBtn) {
+      toastRetryBtn.addEventListener('click', () => {
+        dataToastDismissed = false;
+        retryFailedDatasets();
+      });
+    }
+    if (closeDataToastBtn) {
+      closeDataToastBtn.addEventListener('click', () => {
+        dataToastDismissed = true;
+        if (dataErrorToast) dataErrorToast.classList.remove('visible');
+      });
+    }
 
     const closeWelcomeModal = () => {
       if (!welcomeReady) return;
       if (welcomeModal) welcomeModal.classList.remove('open');
+      syncDatasetProgressUI();
     };
     if (closeWelcomeBtn) closeWelcomeBtn.addEventListener('click', closeWelcomeModal);
     if (startWelcomeBtn) startWelcomeBtn.addEventListener('click', closeWelcomeModal);
@@ -9919,29 +10719,70 @@
     });
 
     let playInterval = null;
-    document.getElementById('playPauseBtn').addEventListener('click', (e) => {
-      const btn = e.target;
+    const playPauseBtnEl = document.getElementById('playPauseBtn');
+    const playSpeedSelectEl = document.getElementById('playSpeedSelect');
+
+    function getPlayDelayMs() {
+      const baseMs = timelineMode === 'seasonal' ? 450 : 1400;
+      const mult = playSpeedSelectEl ? (parseFloat(playSpeedSelectEl.value) || 1) : 1;
+      return Math.max(180, Math.round(baseMs / mult));
+    }
+
+    function startTimelinePlayback() {
+      if (playInterval) clearInterval(playInterval);
+      disableHeavyTimelineFeatures();
+      if (playPauseBtnEl) playPauseBtnEl.textContent = '⏸ Pause';
+      playInterval = setInterval(() => {
+        const slider = document.getElementById('timeSlider');
+        const maxVal = parseInt(slider.max, 10);
+        slider.value = (parseInt(slider.value, 10) + 1) % (maxVal + 1);
+        updateSimulation();
+        syncComparisonWithMainSlider();
+      }, getPlayDelayMs());
+    }
+
+    function stopTimelinePlayback() {
       if (playInterval) {
         clearInterval(playInterval);
         playInterval = null;
-        btn.textContent = '▶ Play';
-      } else {
-        disableHeavyTimelineFeatures();
-        btn.textContent = '⏸ Pause';
-        playInterval = setInterval(() => {
-          const slider = document.getElementById('timeSlider');
-          const maxVal = parseInt(slider.max, 10);
-          slider.value = (parseInt(slider.value, 10) + 1) % (maxVal + 1);
-          updateSimulation();
-          syncComparisonWithMainSlider();
-        }, timelineMode === 'seasonal' ? 450 : 1400);
+      }
+      if (playPauseBtnEl) playPauseBtnEl.textContent = '▶ Play';
+    }
+
+    if (playPauseBtnEl) {
+      playPauseBtnEl.addEventListener('click', () => {
+        if (playInterval) stopTimelinePlayback();
+        else startTimelinePlayback();
+      });
+    }
+
+    if (playSpeedSelectEl) {
+      playSpeedSelectEl.addEventListener('change', () => {
+        if (playInterval) startTimelinePlayback();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (document.querySelector('.modal-backdrop.open')) return;
+      const activeTag = (document.activeElement && document.activeElement.tagName) ? document.activeElement.tagName.toUpperCase() : '';
+      if (['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON', 'A'].includes(activeTag)) return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepTimelineDay(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepTimelineDay(1);
+      } else if (e.code === 'Space') {
+        e.preventDefault();
+        if (playInterval) stopTimelinePlayback();
+        else startTimelinePlayback();
       }
     });
 
     document.getElementById('exportCsvBtn').addEventListener('click', downloadComprehensiveCsv);
     document.getElementById('modalExportCsvBtn').addEventListener('click', downloadComprehensiveCsv);
-    document.getElementById('printReportBtn').addEventListener('click', generateAndPrintLandscapeReport);
-    document.getElementById('modalPrintReportBtn').addEventListener('click', generateAndPrintLandscapeReport);
+    document.getElementById('printReportBtn').addEventListener('click', generateAndPrintPortraitReport);
+    document.getElementById('modalPrintReportBtn').addEventListener('click', generateAndPrintPortraitReport);
 
     const copyBriefingBtn = document.getElementById('copyBriefingBtn');
     if (copyBriefingBtn) {
@@ -10066,6 +10907,30 @@
       updateSimulation();
     });
 
+    const togglePowerSaverBtnEl = document.getElementById('togglePowerSaverBtn');
+    function applyPowerSaverState(enabled) {
+      window._isPowerSaver = Boolean(enabled);
+      document.body.classList.toggle('power-saver', window._isPowerSaver);
+      if (typeof window._syncHeaderPowerSaver === 'function') {
+        window._syncHeaderPowerSaver();
+      }
+      if (typeof windLayer !== 'undefined' && typeof windLayer.setPaused === 'function') {
+        windLayer.setPaused(window._isPowerSaver);
+      }
+      if (togglePowerSaverBtnEl) {
+        togglePowerSaverBtnEl.setAttribute('aria-pressed', String(window._isPowerSaver));
+        togglePowerSaverBtnEl.title = window._isPowerSaver
+          ? 'Mode Hemat Daya Aktif (Klik untuk menyalakan kembali animasi angin & latar)'
+          : 'Mode Hemat Daya (Jeda animasi angin & kanvas latar agar lebih ringan)';
+      }
+    }
+    if (togglePowerSaverBtnEl) {
+      applyPowerSaverState(window._isPowerSaver);
+      togglePowerSaverBtnEl.addEventListener('click', () => {
+        applyPowerSaverState(!window._isPowerSaver);
+      });
+    }
+
     const toggleZenBtnEl = document.getElementById('toggleZenBtn');
     if (toggleZenBtnEl) {
       toggleZenBtnEl.addEventListener('click', () => {
@@ -10084,12 +10949,14 @@
     setTimelineMode('seasonal', 25);
     loadAdminBoundaryGeoJSON();
     loadHysplitPm25GeoJSON();
+    loadHysplitGridIndexedJson();
     loadPeatlandGeoJSON();
     loadBurnedAreaGeoJSON();
     loadRealHotspotsFromGitHub();
     loadSeparatedImpactLayers();
     loadEra5WindCsv();
     loadChirpsRainCsv();
+    loadDailyTrajectoriesGeoJSON();
     loadWeeklyTrajectoriesGeoJSON();
     loadCamsPm25GeoJSON();
     syncComparisonWithMainSlider();
