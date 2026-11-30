@@ -2452,7 +2452,7 @@
       }
       .rep-exec-grid-3 {
         display: grid;
-        grid-template-columns: 1.05fr 0.95fr 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 14px;
         align-items: stretch;
       }
@@ -2520,10 +2520,13 @@
       }
       .rep-hbar-row {
         display: grid;
-        grid-template-columns: 88px 1fr 48px;
+        grid-template-columns: 92px 1fr 38px;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
         font-size: 7.8pt;
+      }
+      .rep-hbar-list.compact-fac .rep-hbar-row {
+        grid-template-columns: 62px 1fr 66px;
       }
       .rep-hbar-label {
         color: #1e293b;
@@ -2545,9 +2548,10 @@
       .rep-hbar-val {
         font-family: 'IBM Plex Mono', monospace;
         font-weight: 600;
-        font-size: 7.5pt;
+        font-size: 7pt;
         color: #0f172a;
         text-align: right;
+        white-space: nowrap;
       }
       .rep-bullet-list {
         margin: 0;
@@ -10253,7 +10257,7 @@
         const gap = 22;
         const startX = 40;
         const cols = bars.map((b, idx) => {
-          const h = Math.max(2, (b.val / maxVal) * chartH);
+          const h = b.val > 0 ? Math.max(2, (b.val / maxVal) * chartH) : 0;
           const x = startX + idx * (colW + gap);
           const y = baseY - h;
           return `
@@ -10265,11 +10269,12 @@
         return `<svg width="100%" viewBox="0 0 216 114" style="display:block; max-height:118px;">${gridLines}${cols}</svg>`;
       };
 
-      const buildReportHBarList = (items, barColor = '#2563eb') => {
+      const buildReportHBarList = (items, barColor = '#2563eb', extraClass = '') => {
         if (!items || !items.length) return '<div style="font-size:8pt; color:#64748b;">Tidak ada data untuk filter ini.</div>';
-        const maxV = Math.max(1, ...items.map(i => i.max || i.val));
-        return `<div class="rep-hbar-list">${items.map(it => {
-          const pct = Math.min(100, Math.max(it.val > 0 ? 6 : 0, (it.val / maxV) * 100));
+        const globalMaxV = Math.max(1, ...items.map(i => i.max || i.val || 0));
+        return `<div class="rep-hbar-list ${extraClass}">${items.map(it => {
+          const denom = (it.max && it.max > 0) ? it.max : globalMaxV;
+          const pct = Math.min(100, Math.max(it.val > 0 ? 4 : 0, (it.val / denom) * 100));
           return `
             <div class="rep-hbar-row">
               <span class="rep-hbar-label" title="${it.label}">${it.label}</span>
@@ -10306,7 +10311,7 @@
         { label: 'Pendidikan', val: st.facilities.eduExposed, max: Math.max(1, st.facilities.eduTotal), display: `${st.facilities.eduExposed}/${st.facilities.eduTotal}`, color: '#2563eb' },
         { label: 'Bandara', val: st.facilities.airportExposed, max: Math.max(1, st.facilities.airportTotal), display: `${st.facilities.airportExposed}/${st.facilities.airportTotal}`, color: '#0ea5e9' },
         { label: 'Pelabuhan', val: st.facilities.seaportExposed, max: Math.max(1, st.facilities.seaportTotal), display: `${st.facilities.seaportExposed}/${st.facilities.seaportTotal}`, color: '#0369a1' },
-        { label: 'Jalan Utama', val: st.facilities.roadsExposedKm || 0, max: Math.max(1, st.facilities.roadsTotalKm || 0), display: `${Number(st.facilities.roadsExposedKm || 0).toFixed(1)}/${Math.round(st.facilities.roadsTotalKm || 0)} km`, color: '#ea580c' },
+        { label: 'Jalan Utama', val: st.facilities.roadsExposedKm || 0, max: Math.max(1, st.facilities.roadsTotalKm || 0), display: `${Math.round(st.facilities.roadsExposedKm || 0)}/${Math.round(st.facilities.roadsTotalKm || 0)} km`, color: '#ea580c' },
         { label: 'Api Gambut', val: st.hotspot.onPeat, max: Math.max(1, st.hotspot.total), display: `${st.hotspot.onPeat}/${st.hotspot.total}`, color: '#dc2626' }
       ];
 
@@ -10481,7 +10486,7 @@
             </div>
             <div class="rep-dash-card">
               <h4>Keterpaparan Vital &amp; Gambut</h4>
-              ${buildReportHBarList(facHBarItems, '#0284c7')}
+              ${buildReportHBarList(facHBarItems, '#0284c7', 'compact-fac')}
             </div>
             <div class="rep-dash-card">
               <h4>Prioritas Tindak Lanjut</h4>
