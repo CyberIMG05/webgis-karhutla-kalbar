@@ -6444,6 +6444,30 @@
 
     let currentSimulationResults = [];
 
+    function getAdminRefAreaCapKm2(scope) {
+      if (!dataStore.adminFeatures.length) return Infinity;
+      const targets = (!scope || scope === 'ALL')
+        ? dataStore.adminFeatures
+        : dataStore.adminFeatures.filter(f => {
+            const p = f.properties || {};
+            return (p.WADMKK || p.NAMOBJ) === scope;
+          });
+      const sumLuas = targets.reduce((s, f) => s + (Number((f.properties || {}).LUASWH) || 0), 0);
+      return sumLuas > 0 ? sumLuas : Infinity;
+    }
+
+    function capCategoryAreasToAdminLimit(areaMap, capKm2) {
+      if (!isFinite(capKm2) || capKm2 <= 0) return;
+      const keys = ['Sedang', 'Tidak sehat', 'Sangat tidak sehat', 'Berbahaya'];
+      const total = keys.reduce((s, k) => s + (areaMap[k] || 0), 0);
+      if (total > capKm2) {
+        const scale = capKm2 / total;
+        keys.forEach(k => {
+          areaMap[k] = Number(((areaMap[k] || 0) * scale).toFixed(1));
+        });
+      }
+    }
+
     function countExposedFacilitiesInDangerPolygons(dangerPolygons, features, gridIndex, regionFilter) {
       if (!dangerPolygons.length || typeof turf === 'undefined') return 0;
       const hitSet = new Set();
@@ -6631,9 +6655,12 @@
         let matchesFilter = true;
         let luasKm2 = rawLuasKm2;
 
-        if (districtFilter !== 'ALL') {
-          if (dataStore.adminFeatures.length > 0) {
-            const hits = getSmokeAdminIntersections(displayFeature);
+        if (dataStore.adminFeatures.length > 0) {
+          const hits = getSmokeAdminIntersections(displayFeature);
+          if (districtFilter === 'ALL') {
+            const kalbarAreaKm2 = hits.reduce((sum, h) => sum + Math.min(h.kabAreaKm2 || Infinity, h.areaKm2), 0);
+            luasKm2 = Number(kalbarAreaKm2.toFixed(1));
+          } else {
             const hit = hits.find(h => h.kabName === districtFilter);
             if (hit && hit.areaKm2 > 0) {
               matchesFilter = true;
@@ -6642,9 +6669,9 @@
               matchesFilter = false;
               luasKm2 = 0;
             }
-          } else {
-            matchesFilter = featureMatchesDistrict(displayFeature, districtFilter);
           }
+        } else if (districtFilter !== 'ALL') {
+          matchesFilter = featureMatchesDistrict(displayFeature, districtFilter);
         }
 
         dayHysplitProcessed.push({
@@ -6703,7 +6730,7 @@
                 <div class="popup-line"><strong>Tanggal:</strong> ${p.tanggal || targetDate}</div>
                 <div class="popup-line"><strong>PM2.5 Rata-rata:</strong> ${effRata} µg/m³ (Maks: ${effMaks} µg/m³)</div>
                 <div class="popup-line"><strong>Rentang ISPU:</strong> ${p.rentang_ugm3 || '-'} µg/m³</div>
-                <div class="popup-line"><strong>Luas Zona${districtFilter !== 'ALL' ? ` (${districtFilter})` : ''}:</strong> ${luasKm2.toLocaleString('id-ID')} km²</div>
+                <div class="popup-line"><strong>Luas Zona (${districtFilter !== 'ALL' ? districtFilter : 'Wilayah Kalbar'}):</strong> ${luasKm2.toLocaleString('id-ID')} km²</div>
                 <div class="popup-line"><strong>Kelas Risiko BNPB/IPCC:</strong> <b>${effRisk.riskClass.label}</b> (${effRisk.normalizedRisk.toFixed(2)})</div>
                 ${isManualWind ? `<div class="popup-line" style="color:#0369a1; margin-top:4px;"><em>Mode What-If: translasi skematis plume mengikuti vektor angin manual, bukan re-run model HYSPLIT.</em></div>` : ''}
               `;
@@ -6783,6 +6810,21 @@
       const kpiRowEl = document.getElementById('exposureKpiRow');
       const deltaBadge = document.getElementById('popDeltaBadge');
       const allDayHotspots = dataStore.hotspotsByDate[activeDateIso] || [];
+
+      const simAreaCapKm2 = getAdminRefAreaCapKm2(districtFilter);
+      if (totalDangerAreaKm2 > simAreaCapKm2) {
+        totalDangerAreaKm2 = Number(simAreaCapKm2.toFixed(1));
+      }
+      capCategoryAreasToAdminLimit(areaByCategory, simAreaCapKm2);
+      if (isFinite(simAreaCapKm2) && currentSimulationResults.length > 0) {
+        const totalSimRowsArea = currentSimulationResults.reduce((s, r) => s + Number(r.Luas_km2 || 0), 0);
+        if (totalSimRowsArea > simAreaCapKm2) {
+          const rowScale = simAreaCapKm2 / totalSimRowsArea;
+          currentSimulationResults.forEach(r => {
+            r.Luas_km2 = Number((Number(r.Luas_km2 || 0) * rowScale).toFixed(1));
+          });
+        }
+      }
 
       if (calcExposure) {
         const exposedSchoolsCount = countExposedFacilitiesInDangerPolygons(dangerPolygons, dataStore.education, spatialGrids.education, districtFilter);
@@ -9546,6 +9588,10 @@
 
         if (isProv) {
           matches = true;
+          if (ctx.hasAdminPolys) {
+            const kalbarAreaKm2 = (item.adminHits || []).reduce((s, h) => s + Math.min(h.kabAreaKm2 || Infinity, h.areaKm2), 0);
+            luasKm2 = Number(kalbarAreaKm2.toFixed(1));
+          }
         } else if (ctx.hasAdminPolys) {
           const hit = item.adminHits.find(h => h.kabName === regionScope);
           if (hit && hit.areaKm2 > 0) {
@@ -9584,6 +9630,15 @@
           }
         }
       });
+
+      if (ctx.hasAdminPolys) {
+        const regAreaCap = getAdminRefAreaCapKm2(regionScope);
+        if (isFinite(regAreaCap)) {
+          if (totalDangerAreaKm2 > regAreaCap) totalDangerAreaKm2 = Number(regAreaCap.toFixed(1));
+          if (totalSmokeAreaKm2 > regAreaCap) totalSmokeAreaKm2 = Number(regAreaCap.toFixed(1));
+          capCategoryAreasToAdminLimit(areaByIspu, regAreaCap);
+        }
+      }
 
       let meanPmVal = matchedCount > 0
         ? Number((totalSmokeAreaKm2 > 0 ? (weightedPmSum / totalSmokeAreaKm2) : (simplePmSum / matchedCount)).toFixed(1))
