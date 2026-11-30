@@ -3125,7 +3125,7 @@
         <button type="button" class="layer-dropdown-header" data-target="ddFacilities">
           <span class="dropdown-left-title">
             <span>Fasilitas & Objek Vital</span>
-            <span class="dropdown-badge" id="badgeFacilities">0/4</span>
+            <span class="dropdown-badge" id="badgeFacilities">0/5</span>
           </span>
           <svg class="dropdown-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
@@ -3156,6 +3156,13 @@
               <input type="checkbox" id="chkSeaport" class="fac-chk" />
               <span class="dot-indicator" style="background:#0d9488;"></span>
               <span>Pelabuhan & Dermaga</span>
+            </label>
+          </div>
+          <div class="layer-row">
+            <label class="layer-label">
+              <input type="checkbox" id="chkRoads" class="fac-chk" />
+              <span class="dot-indicator" style="background:#ea580c; border-radius:2px; width:12px; height:4px;"></span>
+              <span>Jaringan Jalan Utama</span>
             </label>
           </div>
         </div>
@@ -3327,7 +3334,11 @@
           <div class="kpi-name">Pelabuhan / Dermaga</div>
           <div class="kpi-num" id="kpiSeaport">0 Unit</div>
         </div>
-        <div class="kpi-tile" style="grid-column: span 2;">
+        <div class="kpi-tile">
+          <div class="kpi-name">Jaringan Jalan Utama</div>
+          <div class="kpi-num" id="kpiRoads">0 km</div>
+        </div>
+        <div class="kpi-tile">
           <div class="kpi-name">Titik Api Aktif (VIIRS)</div>
           <div class="kpi-num red" id="kpiHotspotMini">0 Titik</div>
         </div>
@@ -3689,7 +3700,7 @@
               <span class="welcome-feat-icon">🛡️</span>
               <span>Analisis Dampak</span>
             </div>
-            <div>Paparan penduduk BPS, faskes, sekolah, bandara, pelabuhan &amp; risiko BNPB/IPCC.</div>
+            <div>Paparan penduduk BPS, faskes, sekolah, bandara, pelabuhan, jalan utama &amp; risiko BNPB/IPCC.</div>
           </div>
           <div class="welcome-feat-item">
             <div class="welcome-feat-head">
@@ -3792,14 +3803,14 @@
             <li><strong>Sebaran PM2.5 (HYSPLIT):</strong> Area sebaran konsentrasi partikel asap halus PM2.5 hasil pemodelan atmosfer HYSPLIT yang dikelompokkan berdasarkan warna standar kualitas udara (ISPU).</li>
             <li><strong>Area Terbakar (MODIS Agt–Sep) &amp; Lahan Gambut (KHG):</strong> Menampilkan bekas lahan yang terbakar pada periode Agustus–September 2026 serta sebaran kawasan gambut yang rentan membara lama.</li>
             <li><strong>Aliran Angin, Hujan &amp; Lintasan Partikel (20–1.000 m):</strong> Garis animasi medan angin ERA5 (darat &amp; laut), info curah hujan harian (CHIRPS Agt–Sep &amp; ERA5-Land Okt), serta trajektori partikel HYSPLIT mingguan dari titik hotspot FRP tertinggi (dengan estimasi vektor angin pada mode simulasi manual).</li>
-            <li><strong>Fasilitas &amp; Objek Vital:</strong> Lokasi fasilitas kesehatan (RS/Puskesmas), sekolah/kampus, bandara/helipad, serta pelabuhan dan dermaga yang dipantau tingkat paparannya.</li>
+            <li><strong>Fasilitas &amp; Objek Vital:</strong> Lokasi fasilitas kesehatan (RS/Puskesmas), sekolah/kampus, bandara/helipad, pelabuhan/dermaga, serta jaringan jalan utama (nasional, primer, sekunder, tersier) yang dipantau tingkat paparannya.</li>
           </ul>
         </div>
 
         <div class="guide-section">
           <h3>3. Statistik, Kalkulator Paparan &amp; Skenario Simulasi (What-If)</h3>
           <ul>
-            <li><strong>Kalkulator Paparan &amp; Panel Statistik:</strong> Menghitung luas area dan perkiraan jumlah warga yang terpapar asap di atas batas aman, serta jumlah sekolah, faskes, bandara, dan pelabuhan yang berada di zona terdampak. Klik tombol <strong>Statistik</strong> di header atau panel kanan untuk melihat tabel dan grafik lengkap.</li>
+            <li><strong>Kalkulator Paparan &amp; Panel Statistik:</strong> Menghitung luas area dan perkiraan jumlah warga yang terpapar asap di atas batas aman, serta jumlah sekolah, faskes, bandara, pelabuhan, dan panjang jalan utama (km) yang berada di zona terdampak. Klik tombol <strong>Statistik</strong> di header atau panel kanan untuk melihat tabel dan grafik lengkap.</li>
             <li><strong>Ambang Batas Bahaya PM2.5:</strong> Geser nilai ambang (baku 55 µg/m³) untuk menguji luas wilayah dan fasilitas yang masuk kategori berisiko pada tingkat konsentrasi tertentu.</li>
             <li><strong>Skenario Mitigasi &amp; Angin Manual:</strong> Simulasikan dampak penurunan emisi (misalnya pemadaman dini sebesar 20%–80%) atau ubah arah serta kecepatan angin secara manual untuk melihat perubahan arah sebaran asap.</li>
             <li><strong>Indeks Risiko Bencana (BNPB / IPCC):</strong> Menghitung tingkat risiko secara objektif berdasarkan perkalian komponen <em>Bahaya</em> (konsentrasi PM2.5 &amp; akumulasi hari terpapar &gt; 55,4 µg/m³ sejak 1 Agustus) dengan <em>Kerentanan &amp; Keterpaparan</em> (keberadaan lahan gambut KHG, jumlah faskes/sekolah, serta kepadatan penduduk Kab/Kota).</li>
@@ -4114,7 +4125,8 @@
       health: L.layerGroup(),
       education: L.layerGroup(),
       airport: L.layerGroup(),
-      seaport: L.layerGroup()
+      seaport: L.layerGroup(),
+      roads: L.layerGroup()
     };
 
     map.createPane('outsideMaskPane');
@@ -4144,6 +4156,7 @@
       education: [],
       airport: [],
       seaport: [],
+      roads: [],
       cams: [],
       merra: [],
       modis: [],
@@ -4673,7 +4686,7 @@
       const bEnv = document.getElementById('badgeEnvironment');
       const bCmp = document.getElementById('badgeComparison');
 
-      if (bFac) bFac.textContent = `${facCount}/4`;
+      if (bFac) bFac.textContent = `${facCount}/5`;
       if (bEnv) bEnv.textContent = `${envCount}/5`;
       if (bCmp) bCmp.textContent = `${cmpCount}/3`;
     }
@@ -4808,12 +4821,14 @@
       const eduActive = isChecked('chkEducation');
       const airActive = isChecked('chkAirport');
       const seaActive = isChecked('chkSeaport');
+      const roadsActive = isChecked('chkRoads');
       if (healthActive) activeLayerCount++;
       if (eduActive) activeLayerCount++;
       if (airActive) activeLayerCount++;
       if (seaActive) activeLayerCount++;
+      if (roadsActive) activeLayerCount++;
 
-      if (healthActive || eduActive || airActive || seaActive) {
+      if (healthActive || eduActive || airActive || seaActive || roadsActive) {
         let items = '';
         if (healthActive) {
           items += `
@@ -4844,6 +4859,26 @@
             <div class="legend-item">
               <div class="legend-name"><span class="legend-circle" style="background:#0d9488;"></span><span>Pelabuhan &amp; Dermaga</span></div>
               <span class="legend-val">Laut / Sungai</span>
+            </div>
+          `;
+        }
+        if (roadsActive) {
+          items += `
+            <div class="legend-item">
+              <div class="legend-name"><span class="legend-line" style="background:#b91c1c; height:3.5px;"></span><span>Jalan Nasional (Trunk)</span></div>
+              <span class="legend-val">Koridor Utama</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-name"><span class="legend-line" style="background:#ea580c; height:3px;"></span><span>Jalan Arteri Primer</span></div>
+              <span class="legend-val">Lintas Kota</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-name"><span class="legend-line" style="background:#d97706; height:2.5px;"></span><span>Jalan Kolektor Sekunder</span></div>
+              <span class="legend-val">Penghubung Kab</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-name"><span class="legend-line" style="background:#64748b; height:2px;"></span><span>Jalan Penghubung Tersier</span></div>
+              <span class="legend-val">Akses Lokal</span>
             </div>
           `;
         }
@@ -5143,7 +5178,8 @@
       health: false,
       education: false,
       airport: false,
-      seaport: false
+      seaport: false,
+      roads: false
     };
 
     // C. Render Area Terbakar MODIS MCD64A1 (Lazy jika layer tidak aktif)
@@ -5216,12 +5252,13 @@
       }).addTo(layerGroups.peat);
     }
 
-    // E. Render 4 Kategori Fasilitas Vital (Tersaring Kab/Kota)
+    // E. Render 5 Kategori Fasilitas & Infrastruktur Vital (Tersaring Kab/Kota)
     function renderFilteredFacilities() {
       layerGroups.health.clearLayers();
       layerGroups.education.clearLayers();
       layerGroups.airport.clearLayers();
       layerGroups.seaport.clearLayers();
+      layerGroups.roads.clearLayers();
 
       const districtFilter = document.getElementById('districtFilter').value;
 
@@ -5332,6 +5369,45 @@
               });
             }
           }).addTo(layerGroups.seaport);
+        }
+      }
+
+      const roadsActive = map.hasLayer(layerGroups.roads);
+      if (!roadsActive) {
+        _dirtyVectorLayers.roads = true;
+      } else {
+        _dirtyVectorLayers.roads = false;
+        const roadsFiltered = dataStore.roads.filter(f => featureMatchesDistrict(f, districtFilter));
+        if (roadsFiltered.length) {
+          const getRoadClassMeta = (hw) => {
+            const h = String(hw || '').toLowerCase();
+            if (h.startsWith('trunk')) return { label: 'Jalan Nasional (Trunk)', color: '#b91c1c', weight: 2.3, opacity: 0.88 };
+            if (h.startsWith('primary')) return { label: 'Jalan Arteri Primer', color: '#ea580c', weight: 1.8, opacity: 0.82 };
+            if (h.startsWith('secondary')) return { label: 'Jalan Kolektor Sekunder', color: '#d97706', weight: 1.4, opacity: 0.76 };
+            return { label: 'Jalan Penghubung Tersier', color: '#64748b', weight: 1.0, opacity: 0.7 };
+          };
+          L.geoJSON({ type: 'FeatureCollection', features: roadsFiltered }, {
+            renderer: sharedVectorRenderer,
+            style: (f) => {
+              const meta = getRoadClassMeta(f && f.properties && f.properties.highway);
+              return { color: meta.color, weight: meta.weight, opacity: meta.opacity, lineCap: 'round', lineJoin: 'round' };
+            },
+            onEachFeature: (f, l) => {
+              l.bindPopup(() => {
+                const p = f.properties || {};
+                const meta = getRoadClassMeta(p.highway);
+                const nama = p.name || `${meta.label} (${p.kab || 'Kalbar'})`;
+                const lenStr = p.len_km !== undefined ? `${Number(p.len_km).toFixed(2)} km` : '-';
+                return `
+                  <div class="popup-header">${nama}</div>
+                  <div class="popup-line"><strong>Kelas Jalan:</strong> ${meta.label} (<code>${p.highway || '-'}</code>)</div>
+                  <div class="popup-line"><strong>Wilayah:</strong> ${p.kab || 'Kalimantan Barat'}</div>
+                  <div class="popup-line"><strong>Panjang Segmen:</strong> ${lenStr}</div>
+                  <div class="popup-line"><strong>Sumber Data:</strong> HOTOSM Road Network (Teroptimasi)</div>
+                `;
+              });
+            }
+          }).addTo(layerGroups.roads);
         }
       }
     }
@@ -5567,7 +5643,8 @@
       health: null,
       education: null,
       airport: null,
-      seaport: null
+      seaport: null,
+      roads: null
     };
 
     let _simplifiedAdminCache = null;
@@ -5661,6 +5738,7 @@
       tagIfNoAdmProp(dataStore.education);
       tagIfNoAdmProp(dataStore.airport);
       tagIfNoAdmProp(dataStore.seaport);
+      tagIfNoAdmProp(dataStore.roads);
     }
 
     // Bangun grid 0.05° durasi paparan kumulatif (> 55.4 µg/m³) 1 kali setelah data HYSPLIT termuat
@@ -6378,6 +6456,36 @@
       return hitSet.size;
     }
 
+    function computeExposedRoadsInDangerPolygons(dangerPolygons, features, gridIndex, regionFilter) {
+      let totalCount = 0;
+      let totalKm = 0;
+      for (let i = 0; i < features.length; i++) {
+        const f = features[i];
+        if (!featureMatchesDistrict(f, regionFilter)) continue;
+        totalCount++;
+        totalKm += Number((f.properties && f.properties.len_km) || 0);
+      }
+      if (!dangerPolygons.length || typeof turf === 'undefined') {
+        return { count: 0, km: 0, totalCount, totalKm };
+      }
+      const hitSet = new Set();
+      for (let pIdx = 0; pIdx < dangerPolygons.length; pIdx++) {
+        const poly = dangerPolygons[pIdx];
+        const cands = gridIndex ? querySpatialGrid(gridIndex, poly) : features;
+        for (let i = 0; i < cands.length; i++) {
+          const road = cands[i];
+          if (!hitSet.has(road) && featureMatchesDistrict(road, regionFilter) && fastIntersectsCheck(road, poly)) {
+            hitSet.add(road);
+          }
+        }
+      }
+      let exposedKm = 0;
+      hitSet.forEach(road => {
+        exposedKm += Number((road.properties && road.properties.len_km) || 0);
+      });
+      return { count: hitSet.size, km: exposedKm, totalCount, totalKm };
+    }
+
     function updateSimulation(options = {}) {
       const opts = (options && typeof options === 'object') ? options : {};
       const forceFull = opts.forceFull === true;
@@ -6677,6 +6785,9 @@
         const exposedHealthCount = countExposedFacilitiesInDangerPolygons(dangerPolygons, dataStore.health, spatialGrids.health, districtFilter);
         const exposedAirportCount = countExposedFacilitiesInDangerPolygons(dangerPolygons, dataStore.airport, spatialGrids.airport, districtFilter);
         const exposedSeaportCount = countExposedFacilitiesInDangerPolygons(dangerPolygons, dataStore.seaport, spatialGrids.seaport, districtFilter);
+        const roadsExp = computeExposedRoadsInDangerPolygons(dangerPolygons, dataStore.roads, spatialGrids.roads, districtFilter);
+        const exposedRoadsCount = roadsExp.count;
+        const exposedRoadsKm = Number(roadsExp.km.toFixed(1));
 
         const popCalc = computeArealWeightedPopulation(dangerPolygons, districtFilter);
         const basePopCalc = computeArealWeightedPopulation(baselineDangerPolygons, districtFilter);
@@ -6702,6 +6813,8 @@
           exposedHealthCount,
           exposedAirportCount,
           exposedSeaportCount,
+          exposedRoadsCount,
+          exposedRoadsKm,
           activeDayHotspotsCount: activeDayHotspots.length,
           maxPm25,
           activeWindLabel,
@@ -6718,6 +6831,11 @@
           if (kpiAirportEl) kpiAirportEl.textContent = `${exposedAirportCount.toLocaleString('id-ID')} Unit`;
           const kpiSeaportEl = document.getElementById('kpiSeaport');
           if (kpiSeaportEl) kpiSeaportEl.textContent = `${exposedSeaportCount.toLocaleString('id-ID')} Unit`;
+          const kpiRoadsEl = document.getElementById('kpiRoads');
+          if (kpiRoadsEl) {
+            kpiRoadsEl.textContent = `${exposedRoadsKm.toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} km`;
+            kpiRoadsEl.title = `${exposedRoadsCount.toLocaleString('id-ID')} ruas jalan utama berada di zona >= ${threshold} µg/m³`;
+          }
           const kpiHotspotMiniEl = document.getElementById('kpiHotspotMini');
           if (kpiHotspotMiniEl) {
             kpiHotspotMiniEl.textContent = `${activeDayHotspots.length.toLocaleString('id-ID')} Titik`;
@@ -6799,7 +6917,9 @@
         exposedSchools: calcExposure && window._latestExposureSummary ? window._latestExposureSummary.exposedSchoolsCount : 0,
         exposedHealth: calcExposure && window._latestExposureSummary ? window._latestExposureSummary.exposedHealthCount : 0,
         exposedAirport: calcExposure && window._latestExposureSummary ? window._latestExposureSummary.exposedAirportCount : 0,
-        exposedSeaports: calcExposure && window._latestExposureSummary ? window._latestExposureSummary.exposedSeaportCount : 0
+        exposedSeaports: calcExposure && window._latestExposureSummary ? window._latestExposureSummary.exposedSeaportCount : 0,
+        exposedRoadsCount: calcExposure && window._latestExposureSummary ? window._latestExposureSummary.exposedRoadsCount : 0,
+        exposedRoadsKm: calcExposure && window._latestExposureSummary ? window._latestExposureSummary.exposedRoadsKm : 0
       });
 
       exposureChart.data.labels = ['Sedang', 'Tidak Sehat', 'Sangat Tdk Sehat', 'Berbahaya'];
@@ -6828,7 +6948,9 @@
         exposedSchools = 0,
         exposedHealth = 0,
         exposedAirport = 0,
-        exposedSeaports = 0
+        exposedSeaports = 0,
+        exposedRoadsCount = 0,
+        exposedRoadsKm = 0
       } = ctx || {};
 
       const isEmergency = maxPm25 > 150.4;
@@ -6936,6 +7058,16 @@
           title: 'Pelayaran & Sungai',
           text: `Waspadai gangguan jarak pandang navigasi pada <strong>${exposedSeaports} pelabuhan/dermaga</strong> di zona asap.`,
           plain: `Pelayaran & Sungai: Waspadai gangguan jarak pandang pada ${exposedSeaports} pelabuhan/dermaga di zona asap.`
+        });
+      }
+
+      // 4c. Jaringan Jalan Utama (bila terdampak)
+      if (calcExposure && exposedRoadsCount > 0) {
+        items.push({
+          level: isEmergency ? 'danger' : 'warn',
+          title: 'Transportasi Darat',
+          text: `Waspadai penurunan jarak pandang pada <strong>${Number(exposedRoadsKm).toFixed(1)} km (${exposedRoadsCount} ruas)</strong> jaringan jalan utama di zona asap.`,
+          plain: `Transportasi Darat: Waspadai penurunan jarak pandang pada ${Number(exposedRoadsKm).toFixed(1)} km (${exposedRoadsCount} ruas) jalan utama di zona asap.`
         });
       }
 
@@ -7650,6 +7782,15 @@
         .then(data => {
           dataStore.seaport = sanitizeGeoJsonFeatures(data.features || []);
           spatialGrids.seaport = buildSpatialGridIndex(dataStore.seaport);
+          scheduleFacilitiesRender();
+        })
+        .catch(() => {});
+
+      fetch(`${BASE_IMPACT_URL}/roads_kalbar_utama.geojson`)
+        .then(r => r.ok ? r.json() : { features: [] })
+        .then(data => {
+          dataStore.roads = sanitizeGeoJsonFeatures(data.features || []);
+          spatialGrids.roads = buildSpatialGridIndex(dataStore.roads);
           scheduleFacilitiesRender();
         })
         .catch(() => {});
@@ -8506,6 +8647,8 @@
       const filteredEdu = dataStore.education.filter(f => featureMatchesDistrict(f, districtFilter));
       const filteredAirport = dataStore.airport.filter(f => featureMatchesDistrict(f, districtFilter));
       const filteredSeaport = dataStore.seaport.filter(f => featureMatchesDistrict(f, districtFilter));
+      const filteredRoads = dataStore.roads.filter(f => featureMatchesDistrict(f, districtFilter));
+      const totalRoadsKm = filteredRoads.reduce((sum, f) => sum + Number((f.properties && f.properties.len_km) || 0), 0);
 
       const expSummary = window._latestExposureSummary || {
         totalDangerAreaKm2: 0,
@@ -8516,6 +8659,8 @@
         exposedHealthCount: 0,
         exposedAirportCount: 0,
         exposedSeaportCount: 0,
+        exposedRoadsCount: 0,
+        exposedRoadsKm: 0,
         maxPm25: 0,
         activeWindLabel: step ? step.wind : '-',
         riskClassCounts: { critical: 0, high: 0, med: 0, low: 0 }
@@ -8656,7 +8801,11 @@
           airportTotal: filteredAirport.length,
           airportExposed: expSummary.exposedAirportCount,
           seaportTotal: filteredSeaport.length,
-          seaportExposed: expSummary.exposedSeaportCount || 0
+          seaportExposed: expSummary.exposedSeaportCount || 0,
+          roadsTotal: filteredRoads.length,
+          roadsTotalKm: Number(totalRoadsKm.toFixed(1)),
+          roadsExposed: expSummary.exposedRoadsCount || 0,
+          roadsExposedKm: expSummary.exposedRoadsKm || 0
         },
         comparison: {
           weeklyLabel: activeWeeklyLabel || 'Periode Mingguan Aktif',
@@ -8751,7 +8900,7 @@
         <div class="stats-kpi-card">
           <div class="s-label">Fasilitas Vital Terdampak (&ge; ${st.threshold} µg/m³)</div>
           <div class="s-val" style="color:#0369a1;">${(st.facilities.healthExposed + st.facilities.eduExposed + st.facilities.airportExposed + st.facilities.seaportExposed).toLocaleString('id-ID')} Unit</div>
-          <div class="s-sub">Faskes: ${st.facilities.healthExposed} • Sekolah: ${st.facilities.eduExposed} • Bandara: ${st.facilities.airportExposed} • Pelabuhan: ${st.facilities.seaportExposed}</div>
+          <div class="s-sub">Faskes: ${st.facilities.healthExposed} • Sekolah: ${st.facilities.eduExposed} • Bandara: ${st.facilities.airportExposed} • Pelabuhan: ${st.facilities.seaportExposed} • Jalan Utama: ${Number(st.facilities.roadsExposedKm || 0).toFixed(1)} km</div>
         </div>
       `;
 
@@ -8872,6 +9021,12 @@
           <td class="mono-cell">${st.facilities.seaportExposed} / ${st.facilities.seaportTotal}</td>
           <td>Unit</td>
           <td>Pelabuhan laut &amp; terminal penyeberangan di zona PM2.5 &ge; ${st.threshold} µg/m³ (<code>layer_dampak/seaports_kalbar.geojson</code>)</td>
+        </tr>
+        <tr>
+          <td>Jaringan Jalan Utama Terdampak / Total Wilayah</td>
+          <td class="mono-cell">${Number(st.facilities.roadsExposedKm || 0).toFixed(1)} / ${Math.round(st.facilities.roadsTotalKm || 0).toLocaleString('id-ID')} km (${st.facilities.roadsExposed} / ${st.facilities.roadsTotal} ruas)</td>
+          <td>km / Ruas</td>
+          <td>Koridor jalan trunk, primer, sekunder &amp; tersier di zona PM2.5 &ge; ${st.threshold} µg/m³ (<code>layer_dampak/roads_kalbar_utama.geojson</code>)</td>
         </tr>
         <tr>
           <td>Curah Hujan Harian Wilayah (${st.rainfall && st.rainfall.available ? st.rainfall.source : 'CHIRPS / ERA5-Land'})</td>
@@ -9460,6 +9615,7 @@
       const exposedEduCount = countExposedFacilitiesInDangerPolygons(dangerPolygons, dataStore.education, spatialGrids.education, regionScope);
       const exposedAirportCount = countExposedFacilitiesInDangerPolygons(dangerPolygons, dataStore.airport, spatialGrids.airport, regionScope);
       const exposedSeaportCount = countExposedFacilitiesInDangerPolygons(dangerPolygons, dataStore.seaport, spatialGrids.seaport, regionScope);
+      const roadsExpReg = computeExposedRoadsInDangerPolygons(dangerPolygons, dataStore.roads, spatialGrids.roads, regionScope);
 
       // Lahan gambut KHG & Burned Area MODIS di wilayah
       const filteredPeat = dataStore.peat.filter(f => featureMatchesDistrict(f, regionScope));
@@ -9563,6 +9719,10 @@
         Total_Bandara_Helipad_Wilayah_Unit: totalAirportCount,
         Pelabuhan_Dermaga_Terdampak_Unit: exposedSeaportCount,
         Total_Pelabuhan_Dermaga_Wilayah_Unit: totalSeaportCount,
+        Jalan_Utama_Terdampak_km: Number(roadsExpReg.km.toFixed(2)),
+        Total_Jalan_Utama_Wilayah_km: Number(roadsExpReg.totalKm.toFixed(2)),
+        Ruas_Jalan_Terdampak_Unit: roadsExpReg.count,
+        Total_Ruas_Jalan_Wilayah_Unit: roadsExpReg.totalCount,
         Poligon_Gambut_KHG_Wilayah_Unit: filteredPeat.length,
         Luas_Gambut_KHG_Wilayah_ha: Math.round(totalPeatHa),
         Luas_Area_Terbakar_MODIS_km2: totalBurnedKm2.toFixed(2),
@@ -10146,6 +10306,7 @@
         { label: 'Pendidikan', val: st.facilities.eduExposed, max: Math.max(1, st.facilities.eduTotal), display: `${st.facilities.eduExposed}/${st.facilities.eduTotal}`, color: '#2563eb' },
         { label: 'Bandara', val: st.facilities.airportExposed, max: Math.max(1, st.facilities.airportTotal), display: `${st.facilities.airportExposed}/${st.facilities.airportTotal}`, color: '#0ea5e9' },
         { label: 'Pelabuhan', val: st.facilities.seaportExposed, max: Math.max(1, st.facilities.seaportTotal), display: `${st.facilities.seaportExposed}/${st.facilities.seaportTotal}`, color: '#0369a1' },
+        { label: 'Jalan Utama', val: st.facilities.roadsExposedKm || 0, max: Math.max(1, st.facilities.roadsTotalKm || 0), display: `${Number(st.facilities.roadsExposedKm || 0).toFixed(1)}/${Math.round(st.facilities.roadsTotalKm || 0)} km`, color: '#ea580c' },
         { label: 'Api Gambut', val: st.hotspot.onPeat, max: Math.max(1, st.hotspot.total), display: `${st.hotspot.onPeat}/${st.hotspot.total}`, color: '#dc2626' }
       ];
 
@@ -10163,7 +10324,9 @@
         exposedSchools: st.facilities.eduExposed,
         exposedHealth: st.facilities.healthExposed,
         exposedAirport: st.facilities.airportExposed,
-        exposedSeaports: st.facilities.seaportExposed
+        exposedSeaports: st.facilities.seaportExposed,
+        exposedRoadsCount: st.facilities.roadsExposed,
+        exposedRoadsKm: st.facilities.roadsExposedKm
       });
       const totalFacExposed = st.facilities.healthExposed + st.facilities.eduExposed + st.facilities.airportExposed + st.facilities.seaportExposed;
       const totalFacAll = st.facilities.healthTotal + st.facilities.eduTotal + st.facilities.airportTotal + st.facilities.seaportTotal;
@@ -10431,9 +10594,9 @@
               </tr>
               <tr>
                 <td>Infrastruktur &amp; Layanan Publik</td>
-                <td>Unit Terdampak di Zona &ge; ${st.threshold} µg/m³</td>
-                <td>Faskes: ${st.facilities.healthExposed}/${st.facilities.healthTotal} unit &bull; Sekolah: ${st.facilities.eduExposed}/${st.facilities.eduTotal} unit &bull; Bandara/Helipad: ${st.facilities.airportExposed}/${st.facilities.airportTotal} unit &bull; Pelabuhan: ${st.facilities.seaportExposed}/${st.facilities.seaportTotal} unit</td>
-                <td>Humanitarian OpenStreetMap Team (HOTOSM — Layer Infrastruktur &amp; Pelabuhan Kalbar)</td>
+                <td>Unit &amp; Jalan Terdampak di Zona &ge; ${st.threshold} µg/m³</td>
+                <td>Faskes: ${st.facilities.healthExposed}/${st.facilities.healthTotal} unit &bull; Sekolah: ${st.facilities.eduExposed}/${st.facilities.eduTotal} unit &bull; Bandara/Helipad: ${st.facilities.airportExposed}/${st.facilities.airportTotal} unit &bull; Pelabuhan: ${st.facilities.seaportExposed}/${st.facilities.seaportTotal} unit &bull; Jalan Utama: ${Number(st.facilities.roadsExposedKm || 0).toFixed(1)}/${Math.round(st.facilities.roadsTotalKm || 0)} km (${st.facilities.roadsExposed} ruas)</td>
+                <td>Humanitarian OpenStreetMap Team (HOTOSM — Layer Infrastruktur, Pelabuhan &amp; Jalan Utama Kalbar)</td>
               </tr>
               <tr>
                 <td>Model Simulasi (HYSPLIT)</td>
@@ -10559,9 +10722,9 @@
                 <td>Batas administrasi 14 Kabupaten/Kota, luas wilayah (<code>LUASWH</code>), jumlah penduduk (<code>JML_PDDK</code>), dan kepadatan penduduk (<code>KEPADATAN</code>) pada <code>Batas_KabKota_KalimantanBarat.geojson</code>.</td>
               </tr>
               <tr>
-                <td><strong>Infrastruktur, Objek Vital &amp; Pelabuhan</strong></td>
+                <td><strong>Infrastruktur, Objek Vital, Pelabuhan &amp; Jalan Utama</strong></td>
                 <td>Humanitarian OpenStreetMap Team (HOTOSM)</td>
-                <td>Layer fasilitas kesehatan, fasilitas pendidikan, dan bandara/helipad (<code>layer_dampak/health_*</code>, <code>education_*</code>, <code>airport_*</code>), serta pelabuhan &amp; dermaga (<code>layer_dampak/seaports_kalbar.geojson</code>).</td>
+                <td>Layer fasilitas kesehatan, fasilitas pendidikan, bandara/helipad (<code>layer_dampak/health_*</code>, <code>education_*</code>, <code>airport_*</code>), pelabuhan &amp; dermaga (<code>layer_dampak/seaports_kalbar.geojson</code>), serta jaringan jalan utama trunk–tersier teroptimasi (<code>layer_dampak/roads_kalbar_utama.geojson</code>).</td>
               </tr>
               <tr>
                 <td><strong>Peta Dasar &amp; Pustaka Komputasi</strong></td>
@@ -10620,7 +10783,7 @@
         <div class="rep-footer-notes">
           <strong>Catatan Metodologi:</strong>
           (1) Dataset CAMS PM2.5, MERRA-2 PM2.5, dan MODIS AOD digunakan sebagai <strong>data pembanding spasial</strong> terhadap keluaran model HYSPLIT, bukan sebagai pengukuran langsung kualitas udara di lapangan.
-          (2) Seluruh layer infrastruktur dan fasilitas publik (kesehatan, pendidikan, bandara/helipad, serta pelabuhan/dermaga) bersumber dari kontribusi data terbuka <strong>Humanitarian OpenStreetMap Team (HOTOSM)</strong> untuk wilayah Provinsi Kalimantan Barat.
+          (2) Seluruh layer infrastruktur dan fasilitas publik (kesehatan, pendidikan, bandara/helipad, pelabuhan/dermaga, serta jaringan jalan utama) bersumber dari kontribusi data terbuka <strong>Humanitarian OpenStreetMap Team (HOTOSM)</strong> untuk wilayah Provinsi Kalimantan Barat.
         </div>
       `;
 
@@ -10654,6 +10817,7 @@
       { id: 'chkEducation', layer: layerGroups.education },
       { id: 'chkAirport', layer: layerGroups.airport },
       { id: 'chkSeaport', layer: layerGroups.seaport },
+      { id: 'chkRoads', layer: layerGroups.roads },
       { id: 'chkWind', layer: windLayer },
       { id: 'chkAdminBoundary', layer: adminBoundaryGroup },
       { id: 'chkRoiMask', layer: outsideMaskGroup },
@@ -10672,7 +10836,8 @@
             (item.id === 'chkHealth' && _dirtyVectorLayers.health) ||
             (item.id === 'chkEducation' && _dirtyVectorLayers.education) ||
             (item.id === 'chkAirport' && _dirtyVectorLayers.airport) ||
-            (item.id === 'chkSeaport' && _dirtyVectorLayers.seaport)
+            (item.id === 'chkSeaport' && _dirtyVectorLayers.seaport) ||
+            (item.id === 'chkRoads' && _dirtyVectorLayers.roads)
           ) {
             renderFilteredFacilities();
           }
