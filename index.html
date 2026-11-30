@@ -1490,6 +1490,38 @@
       width: min(650px, 95vw);
     }
 
+    .modal-dialog.exposure-trend-dialog {
+      width: min(1040px, 96vw);
+    }
+
+    .exp-chart-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .exp-chart-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .exp-stat-pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      white-space: nowrap;
+    }
+
     .welcome-hero {
       position: relative;
       background:
@@ -3362,11 +3394,11 @@
         <canvas id="exposureChart"></canvas>
       </div>
 
-      <button type="button" class="btn-open-stats-inline" id="openStatsFromDockBtn">
+      <button type="button" class="btn-open-stats-inline" id="openStatsFromDockBtn" title="Buka grafik perubahan harian 3 bulan (1 Agt – 31 Okt 2026) untuk tiap elemen Kalkulator Paparan">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="16" x2="8" y2="11"/><line x1="12" y1="16" x2="12" y2="8"/><line x1="16" y1="16" x2="16" y2="13"/>
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
         </svg>
-        <span>Lihat Statistik, Tabel &amp; Data Pembanding</span>
+        <span>Lihat Grafik Tren Harian (3 Bulan)</span>
       </button>
     </div>
 
@@ -3657,6 +3689,130 @@
               </thead>
               <tbody id="statsTransboundaryTableBody"></tbody>
             </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1B: GRAFIK TREN HARIAN KALKULATOR PAPARAN (3 BULAN: 1 AGT – 31 OKT 2026) -->
+  <div class="modal-backdrop" id="exposureTrendModal" role="dialog" aria-modal="true" aria-labelledby="exposureTrendModalTitle">
+    <div class="modal-dialog exposure-trend-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="exposureTrendModalTitle">Grafik Tren Harian Kalkulator Paparan (1 Agt – 31 Okt 2026)</h2>
+          <p id="exposureTrendSubtitle">Menghitung perubahan harian selama 92 hari untuk setiap parameter paparan...</p>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" class="btn-modal-close" id="closeExposureTrendModalBtn" aria-label="Tutup Grafik Tren Paparan">&times;</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="stats-kpi-grid" id="exposureTrendSummaryGrid"></div>
+        <div class="stats-charts-grid" id="exposureTrendChartsGrid">
+          <div class="stats-chart-card">
+            <div class="exp-chart-head">
+              <div>
+                <div class="stats-chart-title">1. Luas Terpapar Melebihi Ambang</div>
+                <div class="stats-chart-caption" style="margin-bottom:0;">Luas zona PM2.5 &ge; ambang batas (km&sup2;/hari)</div>
+              </div>
+              <div class="exp-chart-badges" id="badgeTrendArea"></div>
+            </div>
+            <div class="stats-canvas-wrap" style="height:160px;">
+              <canvas id="expTrendChartArea"></canvas>
+            </div>
+          </div>
+
+          <div class="stats-chart-card">
+            <div class="exp-chart-head">
+              <div>
+                <div class="stats-chart-title">2. Estimasi Warga Terpapar</div>
+                <div class="stats-chart-caption" style="margin-bottom:0;">Jumlah penduduk di zona &ge; ambang batas (Jiwa/hari)</div>
+              </div>
+              <div class="exp-chart-badges" id="badgeTrendPop"></div>
+            </div>
+            <div class="stats-canvas-wrap" style="height:160px;">
+              <canvas id="expTrendChartPop"></canvas>
+            </div>
+          </div>
+
+          <div class="stats-chart-card">
+            <div class="exp-chart-head">
+              <div>
+                <div class="stats-chart-title">3. Sekolah Terdampak</div>
+                <div class="stats-chart-caption" style="margin-bottom:0;">Fasilitas pendidikan di zona &ge; ambang batas (Unit/hari)</div>
+              </div>
+              <div class="exp-chart-badges" id="badgeTrendSchools"></div>
+            </div>
+            <div class="stats-canvas-wrap" style="height:160px;">
+              <canvas id="expTrendChartSchools"></canvas>
+            </div>
+          </div>
+
+          <div class="stats-chart-card">
+            <div class="exp-chart-head">
+              <div>
+                <div class="stats-chart-title">4. Faskes Terdampak</div>
+                <div class="stats-chart-caption" style="margin-bottom:0;">Rumah sakit &amp; puskesmas di zona terdampak (Unit/hari)</div>
+              </div>
+              <div class="exp-chart-badges" id="badgeTrendHealth"></div>
+            </div>
+            <div class="stats-canvas-wrap" style="height:160px;">
+              <canvas id="expTrendChartHealth"></canvas>
+            </div>
+          </div>
+
+          <div class="stats-chart-card">
+            <div class="exp-chart-head">
+              <div>
+                <div class="stats-chart-title">5. Bandara / Helipad Terdampak</div>
+                <div class="stats-chart-caption" style="margin-bottom:0;">Prasarana udara di zona terdampak (Unit/hari)</div>
+              </div>
+              <div class="exp-chart-badges" id="badgeTrendAirport"></div>
+            </div>
+            <div class="stats-canvas-wrap" style="height:160px;">
+              <canvas id="expTrendChartAirport"></canvas>
+            </div>
+          </div>
+
+          <div class="stats-chart-card">
+            <div class="exp-chart-head">
+              <div>
+                <div class="stats-chart-title">6. Pelabuhan / Dermaga Terdampak</div>
+                <div class="stats-chart-caption" style="margin-bottom:0;">Pelabuhan &amp; dermaga di zona terdampak (Unit/hari)</div>
+              </div>
+              <div class="exp-chart-badges" id="badgeTrendSeaport"></div>
+            </div>
+            <div class="stats-canvas-wrap" style="height:160px;">
+              <canvas id="expTrendChartSeaport"></canvas>
+            </div>
+          </div>
+
+          <div class="stats-chart-card">
+            <div class="exp-chart-head">
+              <div>
+                <div class="stats-chart-title">7. Jaringan Jalan Utama Terdampak</div>
+                <div class="stats-chart-caption" style="margin-bottom:0;">Panjang jalan utama di zona terdampak (km/hari)</div>
+              </div>
+              <div class="exp-chart-badges" id="badgeTrendRoads"></div>
+            </div>
+            <div class="stats-canvas-wrap" style="height:160px;">
+              <canvas id="expTrendChartRoads"></canvas>
+            </div>
+          </div>
+
+          <div class="stats-chart-card">
+            <div class="exp-chart-head">
+              <div>
+                <div class="stats-chart-title">8. Titik Api Aktif (VIIRS 375 m)</div>
+                <div class="stats-chart-caption" style="margin-bottom:0;">Jumlah hotspot aktif harian per wilayah (Titik/hari)</div>
+              </div>
+              <div class="exp-chart-badges" id="badgeTrendHotspots"></div>
+            </div>
+            <div class="stats-canvas-wrap" style="height:160px;">
+              <canvas id="expTrendChartHotspots"></canvas>
+            </div>
           </div>
         </div>
       </div>
@@ -9604,6 +9760,357 @@
       if (modal && modal.classList.contains('open')) {
         renderStatsModalContent();
       }
+      refreshExposureTrendModalIfOpen();
+    }
+
+    // 8J-PRE: GRAFIK TREN HARIAN 3 BULAN KALKULATOR PAPARAN (92 HARI)
+    const _exposureTrendCache = new Map();
+    const _exposureTrendCharts = {};
+    let _exposureTrendRunId = 0;
+
+    function getExposureTrendStateKey() {
+      const districtFilter = document.getElementById('districtFilter').value;
+      const threshold = parseFloat(document.getElementById('thresholdSlider').value);
+      const mitigationPct = parseInt(document.getElementById('mitigationSlider').value, 10);
+      const isManualWind = document.getElementById('chkManualWind').checked;
+      let windKey = 'era5';
+      if (isManualWind) {
+        const activeDirBtn = document.querySelector('#windDirButtons .dir-btn.active');
+        const dirDeg = activeDirBtn ? activeDirBtn.dataset.deg : '140';
+        const spd = document.getElementById('manualSpeedSlider').value;
+        windKey = `man_${dirDeg}_${spd}`;
+      }
+      return `${districtFilter}|${threshold}|${mitigationPct}|${windKey}|${dataStore.hysplit.length}|${dataStore.hotspots.length}|${dataStore.education.length}|${dataStore.health.length}|${dataStore.airport.length}|${dataStore.seaport.length}|${dataStore.roads.length}|${dataStore.adminFeatures.length}`;
+    }
+
+    function computeExposureDayMetrics(stepObj, districtFilter, threshold, emissionFactor, isManualWind, simAreaCapKm2) {
+      const activeDateIso = stepObj.isoDate;
+      let dynamicShiftLon = 0;
+      let dynamicShiftLat = 0;
+      if (isManualWind) {
+        const activeDirBtn = document.querySelector('#windDirButtons .dir-btn.active');
+        const activeWindFromDeg = activeDirBtn ? parseFloat(activeDirBtn.dataset.deg) : 140;
+        const activeWindSpeed = parseFloat(document.getElementById('manualSpeedSlider').value);
+        const flowToDeg = (activeWindFromDeg + 180) % 360;
+        const flowRad = (flowToDeg - 90) * (Math.PI / 180);
+        const windDistScale = (activeWindSpeed / 16) * 0.14;
+        dynamicShiftLon = Math.cos(flowRad) * windDistScale;
+        dynamicShiftLat = -Math.sin(flowRad) * windDistScale;
+      }
+
+      const rawDayHysplit = dataStore.hysplitByDate[activeDateIso] || [];
+      const dangerPolygons = [];
+      let totalDangerAreaKm2 = 0;
+
+      for (let i = 0; i < rawDayHysplit.length; i++) {
+        const feat = rawDayHysplit[i];
+        const p = feat.properties || {};
+        const rawRata = parseFloat(String(p.pm25_rata || 0).replace(',', '.')) || 0;
+        const effRata = Number((rawRata * emissionFactor).toFixed(1));
+        if (effRata < threshold) continue;
+
+        const displayFeature = (isManualWind && (dynamicShiftLon !== 0 || dynamicShiftLat !== 0))
+          ? getShiftedSmokeFeature(feat, dynamicShiftLon, dynamicShiftLat)
+          : feat;
+
+        let matchesFilter = true;
+        let luasKm2 = parseFloat(String(p.luas_km2 || 0).replace(',', '.')) || 0;
+
+        if (dataStore.adminFeatures.length > 0) {
+          const hits = getSmokeAdminIntersections(displayFeature);
+          if (districtFilter === 'ALL') {
+            luasKm2 = Number(hits.reduce((sum, h) => sum + Math.min(h.kabAreaKm2 || Infinity, h.areaKm2), 0).toFixed(1));
+          } else {
+            const hit = hits.find(h => h.kabName === districtFilter);
+            if (hit && hit.areaKm2 > 0) {
+              luasKm2 = Number(hit.areaKm2.toFixed(1));
+            } else {
+              matchesFilter = false;
+              luasKm2 = 0;
+            }
+          }
+        } else if (districtFilter !== 'ALL') {
+          matchesFilter = featureMatchesDistrict(displayFeature, districtFilter);
+        }
+
+        if (matchesFilter) {
+          totalDangerAreaKm2 += luasKm2;
+          dangerPolygons.push(displayFeature);
+        }
+      }
+
+      if (totalDangerAreaKm2 > simAreaCapKm2) {
+        totalDangerAreaKm2 = Number(simAreaCapKm2.toFixed(1));
+      }
+
+      const popCalc = computeArealWeightedPopulation(dangerPolygons, districtFilter);
+      const schools = countExposedFacilitiesInDangerPolygons(dangerPolygons, dataStore.education, spatialGrids.education, districtFilter);
+      const health = countExposedFacilitiesInDangerPolygons(dangerPolygons, dataStore.health, spatialGrids.health, districtFilter);
+      const airport = countExposedFacilitiesInDangerPolygons(dangerPolygons, dataStore.airport, spatialGrids.airport, districtFilter);
+      const seaport = countExposedFacilitiesInDangerPolygons(dangerPolygons, dataStore.seaport, spatialGrids.seaport, districtFilter);
+      const roadsKm = Number(computeExposedRoadsInDangerPolygons(dangerPolygons, dataStore.roads, spatialGrids.roads, districtFilter).km.toFixed(1));
+      const dayHsPool = dataStore.hotspotsByDate[activeDateIso] || [];
+      const hotspots = districtFilter === 'ALL'
+        ? dayHsPool.length
+        : dayHsPool.filter(f => featureMatchesDistrict(f, districtFilter)).length;
+
+      return {
+        areaKm2: Number(totalDangerAreaKm2.toFixed(1)),
+        pop: popCalc.exposedPop,
+        schools,
+        health,
+        airport,
+        seaport,
+        roadsKm,
+        hotspots
+      };
+    }
+
+    function renderExposureTrendChartsFromResult(res) {
+      const regionLabel = res.districtFilter === 'ALL'
+        ? 'Provinsi Kalimantan Barat (14 Kab/Kota)'
+        : `Kabupaten/Kota ${res.districtFilter}`;
+      const subEl = document.getElementById('exposureTrendSubtitle');
+      if (subEl) {
+        subEl.textContent = `Wilayah: ${regionLabel} • Ambang Bahaya: ≥ ${res.threshold} µg/m³ • Mitigasi: -${res.mitigationPct}% • Rentang: 1 Agt – 31 Okt 2026 (${res.labels.length} hari)`;
+      }
+
+      const activeIso = getActiveDateISO();
+      const activeIdx = SEASONAL_STEPS.findIndex(s => s.isoDate === activeIso);
+
+      const summarizeSeries = (arr, decimals = 0) => {
+        let maxVal = 0;
+        let maxIdx = 0;
+        let sum = 0;
+        for (let i = 0; i < arr.length; i++) {
+          const v = Number(arr[i] || 0);
+          sum += v;
+          if (v > maxVal) {
+            maxVal = v;
+            maxIdx = i;
+          }
+        }
+        const meanVal = arr.length ? (sum / arr.length) : 0;
+        const fmt = (v) => decimals > 0
+          ? v.toLocaleString('id-ID', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+          : Math.round(v).toLocaleString('id-ID');
+        return {
+          maxVal,
+          maxStr: fmt(maxVal),
+          meanStr: fmt(meanVal),
+          peakDate: res.labels[maxIdx] || '-',
+          activeStr: activeIdx >= 0 && arr[activeIdx] !== undefined ? fmt(Number(arr[activeIdx])) : '—'
+        };
+      };
+
+      const areaSum = summarizeSeries(res.areaKm2, 0);
+      const popSum = summarizeSeries(res.pop, 0);
+      const schSum = summarizeSeries(res.schools, 0);
+      const hltSum = summarizeSeries(res.health, 0);
+      const airSum = summarizeSeries(res.airport, 0);
+      const seaSum = summarizeSeries(res.seaport, 0);
+      const rodSum = summarizeSeries(res.roadsKm, 1);
+      const hotSum = summarizeSeries(res.hotspots, 0);
+
+      const summaryGrid = document.getElementById('exposureTrendSummaryGrid');
+      if (summaryGrid) {
+        summaryGrid.innerHTML = `
+          <div class="stats-kpi-card">
+            <div class="s-label">Puncak Luas Terpapar (3 Bulan)</div>
+            <div class="s-val" style="color:#dc2626;">${areaSum.maxStr} km²</div>
+            <div class="s-sub">Puncak: ${areaSum.peakDate} &bull; Rata-rata: ${areaSum.meanStr} km²/hr</div>
+          </div>
+          <div class="stats-kpi-card">
+            <div class="s-label">Puncak Warga Terpapar</div>
+            <div class="s-val" style="color:#ea580c;">${popSum.maxStr} Jiwa</div>
+            <div class="s-sub">Puncak: ${popSum.peakDate} &bull; Rata-rata: ${popSum.meanStr} jiwa/hr</div>
+          </div>
+          <div class="stats-kpi-card">
+            <div class="s-label">Puncak Titik Api &amp; Jalan Utama</div>
+            <div class="s-val" style="color:#b91c1c;">${hotSum.maxStr} Titik</div>
+            <div class="s-sub">Api maks: ${hotSum.peakDate} &bull; Jalan maks: ${rodSum.maxStr} km</div>
+          </div>
+          <div class="stats-kpi-card">
+            <div class="s-label">Tanggal Aktif Slider (${res.labels[activeIdx] || '-'})</div>
+            <div class="s-val" style="color:#0369a1;">${popSum.activeStr} Jiwa</div>
+            <div class="s-sub">Luas: ${areaSum.activeStr} km² &bull; Titik Api: ${hotSum.activeStr}</div>
+          </div>
+        `;
+      }
+
+      const specs = [
+        { key: 'area', canvasId: 'expTrendChartArea', badgeId: 'badgeTrendArea', data: res.areaKm2, sum: areaSum, unit: 'km²', color: '#dc2626', fill: 'rgba(220, 38, 38, 0.14)', decimals: 0 },
+        { key: 'pop', canvasId: 'expTrendChartPop', badgeId: 'badgeTrendPop', data: res.pop, sum: popSum, unit: 'Jiwa', color: '#ea580c', fill: 'rgba(234, 88, 12, 0.14)', decimals: 0 },
+        { key: 'schools', canvasId: 'expTrendChartSchools', badgeId: 'badgeTrendSchools', data: res.schools, sum: schSum, unit: 'Unit', color: '#d97706', fill: 'rgba(217, 119, 6, 0.14)', decimals: 0 },
+        { key: 'health', canvasId: 'expTrendChartHealth', badgeId: 'badgeTrendHealth', data: res.health, sum: hltSum, unit: 'Unit', color: '#0284c7', fill: 'rgba(2, 132, 199, 0.14)', decimals: 0 },
+        { key: 'airport', canvasId: 'expTrendChartAirport', badgeId: 'badgeTrendAirport', data: res.airport, sum: airSum, unit: 'Unit', color: '#4f46e5', fill: 'rgba(79, 70, 229, 0.14)', decimals: 0 },
+        { key: 'seaport', canvasId: 'expTrendChartSeaport', badgeId: 'badgeTrendSeaport', data: res.seaport, sum: seaSum, unit: 'Unit', color: '#0d9488', fill: 'rgba(13, 148, 136, 0.14)', decimals: 0 },
+        { key: 'roads', canvasId: 'expTrendChartRoads', badgeId: 'badgeTrendRoads', data: res.roadsKm, sum: rodSum, unit: 'km', color: '#c2410c', fill: 'rgba(194, 65, 12, 0.14)', decimals: 1 },
+        { key: 'hotspots', canvasId: 'expTrendChartHotspots', badgeId: 'badgeTrendHotspots', data: res.hotspots, sum: hotSum, unit: 'Titik', color: '#b91c1c', fill: 'rgba(185, 28, 28, 0.14)', decimals: 0 }
+      ];
+
+      specs.forEach(sp => {
+        const badgeEl = document.getElementById(sp.badgeId);
+        if (badgeEl) {
+          badgeEl.innerHTML = `
+            <span class="exp-stat-pill">Maks: ${sp.sum.maxStr}</span>
+            <span class="exp-stat-pill">Rata: ${sp.sum.meanStr}</span>
+          `;
+        }
+        const canvasEl = document.getElementById(sp.canvasId);
+        if (!canvasEl) return;
+        if (_exposureTrendCharts[sp.key]) _exposureTrendCharts[sp.key].destroy();
+
+        _exposureTrendCharts[sp.key] = new Chart(canvasEl.getContext('2d'), {
+          type: 'line',
+          data: {
+            labels: res.labels,
+            datasets: [{
+              label: sp.unit,
+              data: sp.data,
+              borderColor: sp.color,
+              backgroundColor: sp.fill,
+              borderWidth: 1.9,
+              fill: true,
+              tension: 0.22,
+              pointRadius: (ctx) => (ctx.dataIndex === activeIdx ? 4.5 : 0),
+              pointHoverRadius: 5,
+              pointBackgroundColor: (ctx) => (ctx.dataIndex === activeIdx ? '#090d16' : sp.color),
+              pointBorderColor: '#ffffff',
+              pointBorderWidth: 1.5
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  title: (items) => (items && items[0] ? `${items[0].label} 2026` : ''),
+                  label: (ctx) => {
+                    const raw = Number(ctx.parsed.y || 0);
+                    const valTxt = sp.decimals > 0
+                      ? raw.toLocaleString('id-ID', { minimumFractionDigits: sp.decimals, maximumFractionDigits: sp.decimals })
+                      : Math.round(raw).toLocaleString('id-ID');
+                    return ` ${valTxt} ${sp.unit}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: {
+                  precision: sp.decimals > 0 ? 1 : 0,
+                  font: { size: 9.5, family: 'IBM Plex Mono' },
+                  callback: (val) => Number(val).toLocaleString('id-ID')
+                },
+                grid: { color: 'rgba(15, 23, 42, 0.06)' }
+              },
+              x: {
+                ticks: { maxTicksLimit: 8, font: { size: 9.5 } },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      });
+    }
+
+    function computeAndRenderExposureTrendModal() {
+      const modal = document.getElementById('exposureTrendModal');
+      if (!modal) return;
+      const cacheKey = getExposureTrendStateKey();
+      const cached = _exposureTrendCache.get(cacheKey);
+      if (cached) {
+        renderExposureTrendChartsFromResult(cached);
+        hideHeavyLoading();
+        return;
+      }
+
+      const runId = ++_exposureTrendRunId;
+      const districtFilter = document.getElementById('districtFilter').value;
+      const threshold = parseFloat(document.getElementById('thresholdSlider').value);
+      const mitigationPct = parseInt(document.getElementById('mitigationSlider').value, 10);
+      const emissionFactor = 1 - (mitigationPct / 100);
+      const isManualWind = document.getElementById('chkManualWind').checked;
+      const simAreaCapKm2 = getAdminRefAreaCapKm2(districtFilter);
+
+      const totalDays = SEASONAL_STEPS.length;
+      const acc = {
+        districtFilter,
+        threshold,
+        mitigationPct,
+        labels: [],
+        areaKm2: [],
+        pop: [],
+        schools: [],
+        health: [],
+        airport: [],
+        seaport: [],
+        roadsKm: [],
+        hotspots: []
+      };
+
+      let idx = 0;
+      const CHUNK_SIZE = 16;
+
+      const processChunk = () => {
+        if (runId !== _exposureTrendRunId || !modal.classList.contains('open')) {
+          hideHeavyLoading();
+          return;
+        }
+        const end = Math.min(totalDays, idx + CHUNK_SIZE);
+        for (; idx < end; idx++) {
+          const stp = SEASONAL_STEPS[idx];
+          acc.labels.push(stp.label.replace(' 2026', ''));
+          const m = computeExposureDayMetrics(stp, districtFilter, threshold, emissionFactor, isManualWind, simAreaCapKm2);
+          acc.areaKm2.push(m.areaKm2);
+          acc.pop.push(m.pop);
+          acc.schools.push(m.schools);
+          acc.health.push(m.health);
+          acc.airport.push(m.airport);
+          acc.seaport.push(m.seaport);
+          acc.roadsKm.push(m.roadsKm);
+          acc.hotspots.push(m.hotspots);
+        }
+
+        if (idx < totalDays) {
+          showHeavyLoading(`Menghitung tren paparan 3 bulan (${idx}/${totalDays} hari)...`);
+          setTimeout(processChunk, 0);
+        } else {
+          _exposureTrendCache.set(cacheKey, acc);
+          renderExposureTrendChartsFromResult(acc);
+          hideHeavyLoading();
+        }
+      };
+
+      showHeavyLoading(`Menghitung tren paparan 3 bulan (0/${totalDays} hari)...`);
+      setTimeout(processChunk, 0);
+    }
+
+    function openExposureTrendModal() {
+      const modal = document.getElementById('exposureTrendModal');
+      if (!modal) return;
+      modal.classList.add('open');
+      computeAndRenderExposureTrendModal();
+    }
+
+    function closeExposureTrendModal() {
+      _exposureTrendRunId++;
+      hideHeavyLoading();
+      const modal = document.getElementById('exposureTrendModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function refreshExposureTrendModalIfOpen() {
+      const modal = document.getElementById('exposureTrendModal');
+      if (modal && modal.classList.contains('open')) {
+        computeAndRenderExposureTrendModal();
+      }
     }
 
     // 8J. EKSPOR CSV LENGKAP (SELURUH WILAYAH ADMINISTRASI) & CETAK LAPORAN A4 PORTRAIT TERSTRUKTUR
@@ -11537,11 +12044,20 @@
       if (modal) modal.classList.remove('open');
     }
     document.getElementById('openStatsBtn').addEventListener('click', openStatsModal);
-    document.getElementById('openStatsFromDockBtn').addEventListener('click', openStatsModal);
+    document.getElementById('openStatsFromDockBtn').addEventListener('click', openExposureTrendModal);
     document.getElementById('closeStatsModalBtn').addEventListener('click', closeStatsModal);
     document.getElementById('statsModal').addEventListener('click', (e) => {
       if (e.target === e.currentTarget) closeStatsModal();
     });
+
+    const closeExposureTrendModalBtn = document.getElementById('closeExposureTrendModalBtn');
+    const exposureTrendModalEl = document.getElementById('exposureTrendModal');
+    if (closeExposureTrendModalBtn) closeExposureTrendModalBtn.addEventListener('click', closeExposureTrendModal);
+    if (exposureTrendModalEl) {
+      exposureTrendModalEl.addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeExposureTrendModal();
+      });
+    }
 
     function openGuideModal() {
       const modal = document.getElementById('guideModal');
@@ -11560,6 +12076,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeStatsModal();
+        closeExposureTrendModal();
         closeGuideModal();
       }
     });
