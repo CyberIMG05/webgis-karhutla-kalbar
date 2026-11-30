@@ -198,21 +198,25 @@
     }
 
     .brand-text h1 {
-      font-size: 16px;
+      font-size: clamp(13.5px, 1.05vw, 15.5px);
       font-weight: 800;
       letter-spacing: -0.02em;
       color: #090d16;
       line-height: 1.18;
-      white-space: normal;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-text p {
-      font-size: 12px;
+      font-size: clamp(10.5px, 0.78vw, 11.5px);
       font-weight: 400;
       color: #475569;
       margin-top: 2px;
       line-height: 1.25;
-      white-space: normal;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .top-telemetry {
@@ -3011,8 +3015,8 @@
         </svg>
       </div>
       <div class="brand-text">
-        <h1>SDSS Pemodelan Bahaya &amp; Dampak Asap</h1>
-        <p>Dispersi PM2.5 HYSPLIT, Medan Angin ERA5 &amp; Analisis Paparan &bull; Kalimantan Barat (Agt–Okt 2026)</p>
+        <h1>SDSS Bahaya &amp; Dampak Asap</h1>
+        <p>HYSPLIT, ERA5 &amp; CHIRPS &bull; Kalimantan Barat (Agt–Okt 2026)</p>
       </div>
     </div>
 
@@ -4176,11 +4180,11 @@
     };
 
     function getIspuCategory(pm25) {
-      if (pm25 <= 15.4) return { label: "Baik", color: "#10b981", score: 1 };
-      if (pm25 <= 55.4) return { label: "Sedang", color: "#0070C0", score: 2 };
-      if (pm25 <= 150.4) return { label: "Tidak Sehat", color: "#FFC000", score: 3 };
-      if (pm25 <= 250.4) return { label: "Sangat Tidak Sehat", color: "#FF0000", score: 4 };
-      return { label: "Berbahaya", color: "#18181b", score: 5 };
+      if (pm25 <= 15.4) return { label: "Baik", range: "0 – 15.4", color: "#10b981", score: 1 };
+      if (pm25 <= 55.4) return { label: "Sedang", range: "15.5 – 55.4", color: "#0070C0", score: 2 };
+      if (pm25 <= 150.4) return { label: "Tidak Sehat", range: "55.5 – 150.4", color: "#FFC000", score: 3 };
+      if (pm25 <= 250.4) return { label: "Sangat Tidak Sehat", range: "150.5 – 250.4", color: "#FF0000", score: 4 };
+      return { label: "Berbahaya", range: "> 250.4", color: "#18181b", score: 5 };
     }
 
     function getRiskClassification(normScore) {
@@ -6067,7 +6071,20 @@
       return 'Sedang';
     }
 
+    const ISPU_RANGE_BY_KEY = {
+      'Baik': '0 – 15.4',
+      'Sedang': '15.5 – 55.4',
+      'Tidak sehat': '55.5 – 150.4',
+      'Sangat tidak sehat': '150.5 – 250.4',
+      'Berbahaya': '> 250.4'
+    };
+
+    function getStandardIspuRange(rawCat) {
+      return ISPU_RANGE_BY_KEY[normalizeIspuCatKey(rawCat)] || '15.5 – 55.4';
+    }
+
     function computePopulationByIspuCategory(items, districtFilter, getFeatureFn, getCatFn) {
+      const nonBaikCats = ['Sedang', 'Tidak sehat', 'Sangat tidak sehat', 'Berbahaya'];
       const catGroups = {
         'Sedang': [],
         'Tidak sehat': [],
@@ -6082,29 +6099,83 @@
         }
       });
 
+      const targetAdmins = districtFilter === 'ALL'
+        ? dataStore.adminFeatures
+        : dataStore.adminFeatures.filter(f => {
+            const p = f.properties || {};
+            return (p.WADMKK || p.NAMOBJ) === districtFilter;
+          });
+
+      if (targetAdmins.length > 0 && typeof turf !== 'undefined') {
+        const areaByCatKab = {};
+        nonBaikCats.forEach(cat => {
+          const mapKab = {};
+          const feats = catGroups[cat];
+          for (let i = 0; i < feats.length; i++) {
+            const hits = getSmokeAdminIntersections(feats[i]);
+            for (let j = 0; j < hits.length; j++) {
+              const h = hits[j];
+              mapKab[h.kabName] = (mapKab[h.kabName] || 0) + h.areaKm2;
+            }
+          }
+          areaByCatKab[cat] = mapKab;
+        });
+
+        const popByCat = { 'Baik': 0, 'Sedang': 0, 'Tidak sehat': 0, 'Sangat tidak sehat': 0, 'Berbahaya': 0 };
+        let totalRefPop = 0;
+
+        targetAdmins.forEach(adm => {
+          const p = adm.properties || {};
+          const kabName = p.WADMKK || p.NAMOBJ || 'Kabupaten/Kota';
+          const dens = Number(p.KEPADATAN || 39);
+          const maxPop = Number(p.JML_PDDK || 0);
+          const kabAreaKm2 = Number(p.LUASWH) > 0 ? Number(p.LUASWH) : Infinity;
+          totalRefPop += maxPop;
+
+          const kabCatPops = {};
+          let kabSumNonBaik = 0;
+          nonBaikCats.forEach(cat => {
+            const rawArea = areaByCatKab[cat][kabName] || 0;
+            const cappedAreaKm2 = Math.min(kabAreaKm2, rawArea);
+            const rawPop = cappedAreaKm2 > 0 ? Math.min(maxPop || Infinity, Math.round(cappedAreaKm2 * dens)) : 0;
+            kabCatPops[cat] = rawPop;
+            kabSumNonBaik += rawPop;
+          });
+
+          if (maxPop > 0 && kabSumNonBaik > maxPop) {
+            const scale = maxPop / kabSumNonBaik;
+            let scaledSum = 0;
+            nonBaikCats.forEach(cat => {
+              kabCatPops[cat] = Math.round(kabCatPops[cat] * scale);
+              scaledSum += kabCatPops[cat];
+            });
+            popByCat['Baik'] += Math.max(0, maxPop - scaledSum);
+          } else {
+            popByCat['Baik'] += Math.max(0, maxPop - kabSumNonBaik);
+          }
+          nonBaikCats.forEach(cat => {
+            popByCat[cat] += kabCatPops[cat];
+          });
+        });
+
+        return { popByCat, totalRefPop };
+      }
+
       const basePopInfo = computeArealWeightedPopulation([], districtFilter);
       const totalRefPop = basePopInfo.totalRefPop || 0;
-      const popByCat = {
-        'Baik': totalRefPop,
-        'Sedang': 0,
-        'Tidak sehat': 0,
-        'Sangat tidak sehat': 0,
-        'Berbahaya': 0
-      };
-
+      const popByCat = { 'Baik': totalRefPop, 'Sedang': 0, 'Tidak sehat': 0, 'Sangat tidak sehat': 0, 'Berbahaya': 0 };
       let sumNonBaik = 0;
-      ['Sedang', 'Tidak sehat', 'Sangat tidak sehat', 'Berbahaya'].forEach(cat => {
+      nonBaikCats.forEach(cat => {
         if (catGroups[cat].length > 0) {
           const calc = computeArealWeightedPopulation(catGroups[cat], districtFilter);
           popByCat[cat] = calc.exposedPop;
           sumNonBaik += calc.exposedPop;
         }
       });
-
       if (totalRefPop > 0 && sumNonBaik > totalRefPop) {
         const scale = totalRefPop / sumNonBaik;
         let scaledSum = 0;
-        ['Sedang', 'Tidak sehat', 'Sangat tidak sehat', 'Berbahaya'].forEach(cat => {
+        nonBaikCats.forEach(cat => {
           popByCat[cat] = Math.round(popByCat[cat] * scale);
           scaledSum += popByCat[cat];
         });
@@ -6112,7 +6183,6 @@
       } else {
         popByCat['Baik'] = Math.max(0, totalRefPop - sumNonBaik);
       }
-
       return { popByCat, totalRefPop };
     }
 
@@ -6247,6 +6317,9 @@
       districtMetrics.sort((a, b) => b.compositeScore - a.compositeScore);
       const top5 = districtMetrics.slice(0, 5);
       window._latestTop5Districts = top5;
+      window._latestTop5PmDistricts = [...districtMetrics]
+        .sort((a, b) => (b.maxPm - a.maxPm) || (b.compositeScore - a.compositeScore))
+        .slice(0, 5);
       if (!updateDom || !listContainer) return;
 
       listContainer.innerHTML = top5.map((d, idx) => {
@@ -6846,7 +6919,7 @@
                 <div class="popup-header">Sebaran PM2.5 HYSPLIT (${katLabel})</div>
                 <div class="popup-line"><strong>Tanggal:</strong> ${p.tanggal || targetDate}</div>
                 <div class="popup-line"><strong>PM2.5 Rata-rata:</strong> ${effRata} µg/m³ (Maks: ${effMaks} µg/m³)</div>
-                <div class="popup-line"><strong>Rentang ISPU:</strong> ${p.rentang_ugm3 || '-'} µg/m³</div>
+                <div class="popup-line"><strong>Rentang ISPU:</strong> ${getStandardIspuRange(katLabel)} µg/m³</div>
                 <div class="popup-line"><strong>Luas Zona (${districtFilter !== 'ALL' ? districtFilter : 'Wilayah Kalbar'}):</strong> ${luasKm2.toLocaleString('id-ID')} km²</div>
                 <div class="popup-line"><strong>Kelas Risiko BNPB/IPCC:</strong> <b>${effRisk.riskClass.label}</b> (${effRisk.normalizedRisk.toFixed(2)})</div>
                 ${isManualWind ? `<div class="popup-line" style="color:#0369a1; margin-top:4px;"><em>Mode What-If: translasi skematis plume mengikuti vektor angin manual, bukan re-run model HYSPLIT.</em></div>` : ''}
@@ -6882,7 +6955,7 @@
             Wilayah_Filter: districtFilter,
             Tanggal: p.tanggal || targetDate,
             Kategori_ISPU: katLabel,
-            Rentang_ugm3: p.rentang_ugm3 || '-',
+            Rentang_ugm3: getStandardIspuRange(katLabel),
             PM25_Rata_ugm3: effRata,
             PM25_Maks_ugm3: effMaks,
             Luas_km2: luasKm2,
@@ -9885,7 +9958,7 @@
         Pembanding_CAMS_RMSE_ug_m3: valCams.rmse !== null ? valCams.rmse.toFixed(2) : 'N/A',
         Skenario_Mitigasi_Emisi_Persen: ctx.mitigationPct,
         Angin_Dominan: ctx.activeWindLabel,
-        Sumber_Data: 'HYSPLIT; ERA5 Wind (Darat & Laut); UCSB CHIRPS Daily (Agt-Sep) & ERA5-Land (Okt); BPS Kalbar; NASA FIRMS VIIRS 375m; KHG Gambut; MODIS MCD64A1; MERRA-2; MODIS AOD; CAMS'
+        Sumber_Data: 'HYSPLIT; ERA5 Wind (Darat & Laut); UCSB CHIRPS Daily (Agt-Sep) & ERA5-Land (Okt); BPS Kalbar; HOTOSM (Faskes, Pendidikan, Bandara, Pelabuhan & Jalan Utama); NASA FIRMS VIIRS 375m; KHG Gambut; MODIS MCD64A1; MERRA-2; MODIS AOD; CAMS'
       };
     }
 
@@ -10438,7 +10511,9 @@
         { label: 'Suomi-NPP', val: st.hotspot.bySensor['VIIRS Suomi-NPP'] || 0, color: '#0ea5e9' }
       ];
 
-      const top5List = Array.isArray(window._latestTop5Districts) ? window._latestTop5Districts : [];
+      const top5List = Array.isArray(window._latestTop5PmDistricts)
+        ? window._latestTop5PmDistricts
+        : (Array.isArray(window._latestTop5Districts) ? window._latestTop5Districts : []);
       const top5MaxPm = Math.max(15, ...top5List.map(d => d.maxPm || 0));
       const top5HBarItems = top5List.map(d => ({
         label: d.kabName.replace(/^Kabupaten\s+/i, 'Kab. ').replace(/^Kota\s+/i, 'Kota '),
@@ -10551,12 +10626,12 @@
               <div class="rep-cover-block">
                 <div class="rep-cover-block-title">Ikhtisar Struktur Laporan</div>
                 <ol class="rep-cover-toc-list">
-                  <li>Ringkasan Eksekutif &amp; Dashboard Visual Keseluruhan</li>
-                  <li>Peta Sebaran Spasial &amp; Legenda Layer Aktif</li>
-                  <li>Tabel Sebaran PM2.5, Penduduk per ISPU &amp; Risiko</li>
-                  <li>Grafik Distribusi ISPU, Sensor VIIRS &amp; Tren Harian</li>
-                  <li>Lingkungan, HOTOSM, Pembanding &amp; Lintas Batas</li>
-                  <li>Rekomendasi Aksi BPBD &amp; Referensi Metodologi</li>
+                  <li>Ringkasan Eksekutif &amp; Dashboard Visual (Hal. 2)</li>
+                  <li>Peta Sebaran Spasial &amp; Legenda Aktif (Bag. 1)</li>
+                  <li>Tabel Sebaran PM2.5, Penduduk ISPU &amp; Risiko (Bag. 2)</li>
+                  <li>Grafik Sebaran ISPU, VIIRS &amp; Tren Harian (Bag. 3)</li>
+                  <li>Lingkungan, Pembanding &amp; Lintas Batas (Bag. 4–6)</li>
+                  <li>Rekomendasi BPBD &amp; Referensi Data/Metode (Bag. 7–8)</li>
                 </ol>
               </div>
             </div>
