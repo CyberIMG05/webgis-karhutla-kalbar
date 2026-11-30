@@ -5656,6 +5656,7 @@
     const _vulnCountsCache = new WeakMap();
     const _refPointCache = new WeakMap();
     const _durationCache = new Map();
+    const _clippedLandStatsCache = new Map();
 
     // Grid cepat 0.05 derajat untuk durasi paparan kumulatif (> 55.4 µg/m³ sejak 1 Agt 2026)
     const DURATION_CELL_DEG = 0.05;
@@ -5664,6 +5665,7 @@
     function clearSpatialAnalysisCaches() {
       _simplifiedAdminCache = null;
       _durationCache.clear();
+      _clippedLandStatsCache.clear();
     }
 
     function getSimplifiedAdminFeatures() {
@@ -6466,6 +6468,121 @@
           areaMap[k] = Number(((areaMap[k] || 0) * scale).toFixed(1));
         });
       }
+    }
+
+    function computeOuterRingBbox(ring) {
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (let i = 0; i < ring.length; i++) {
+        const x = ring[i][0], y = ring[i][1];
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (x > maxX) maxX = x;
+        if (y > maxY) maxY = y;
+      }
+      return [minX, minY, maxX, maxY];
+    }
+
+    function computeClippedPolygonAreaKm2(feat, adm) {
+      if (!feat || !feat.geometry || !adm || !adm.geomFeat || typeof turf === 'undefined') return 0;
+      const fBox = getFeatureBbox(feat);
+      if (fBox && adm.bbox && !bboxOverlaps(fBox, adm.bbox)) return 0;
+
+      const intersectSinglePoly = (polyFeat) => {
+        try {
+          const inter = turf.intersect(polyFeat, adm.geomFeat);
+          return inter ? (turf.area(inter) / 1e6) : 0;
+        } catch (e) {
+          try {
+            const simp = turf.simplify(polyFeat, { tolerance: 0.002, highQuality: false, mutate: false });
+            if (simp && simp.geometry) {
+              const inter2 = turf.intersect(simp, adm.geomFeat);
+              return inter2 ? (turf.area(inter2) / 1e6) : 0;
+            }
+          } catch (e2) {}
+          return 0;
+        }
+      };
+
+      const g = feat.geometry;
+      if (g.type === 'Polygon') {
+        return intersectSinglePoly(feat);
+      }
+      if (g.type === 'MultiPolygon' && Array.isArray(g.coordinates)) {
+        let sumKm2 = 0;
+        for (let i = 0; i < g.coordinates.length; i++) {
+          const rings = g.coordinates[i];
+          if (!rings || !rings[0] || !rings[0].length) continue;
+          const subBox = computeOuterRingBbox(rings[0]);
+          if (adm.bbox && !bboxOverlaps(subBox, adm.bbox)) continue;
+          sumKm2 += intersectSinglePoly({
+            type: 'Feature',
+            properties: {},
+            geometry: { type: 'Polygon', coordinates: rings }
+          });
+        }
+        return sumKm2;
+      }
+      return 0;
+    }
+
+    function computeClippedPeatAndBurnedStats(regionScope) {
+      const scope = regionScope || 'ALL';
+      const cacheKey = `${scope}|${dataStore.peat.length}|${dataStore.burnedArea.length}|${dataStore.adminFeatures.length}`;
+      if (_clippedLandStatsCache.has(cacheKey)) {
+        return _clippedLandStatsCache.get(cacheKey);
+      }
+
+      const filteredPeat = dataStore.peat.filter(f => featureMatchesDistrict(f, scope));
+      const filteredBurned = dataStore.burnedArea.filter(f => featureMatchesDistrict(f, scope));
+      const adm = scope !== 'ALL'
+        ? getSimplifiedAdminFeatures().find(a => a.kabName === scope)
+        : null;
+
+      let peatCount = 0;
+      let totalPeatHa = 0;
+      let burnedCount = 0;
+      let totalBurnedKm2 = 0;
+
+      if (scope !== 'ALL' && adm && typeof turf !== 'undefined') {
+        filteredPeat.forEach(f => {
+          const clippedKm2 = computeClippedPolygonAreaKm2(f, adm);
+          if (clippedKm2 > 0.001) {
+            peatCount++;
+            totalPeatHa += clippedKm2 * 100;
+          }
+        });
+        filteredBurned.forEach(f => {
+          const clippedKm2 = computeClippedPolygonAreaKm2(f, adm);
+          if (clippedKm2 > 0.001) {
+            burnedCount++;
+            totalBurnedKm2 += clippedKm2;
+          }
+        });
+        const maxKabKm2 = isFinite(adm.kabAreaKm2) ? adm.kabAreaKm2 : Infinity;
+        if (totalPeatHa > maxKabKm2 * 100) totalPeatHa = maxKabKm2 * 100;
+        if (totalBurnedKm2 > maxKabKm2) totalBurnedKm2 = maxKabKm2;
+      } else {
+        peatCount = filteredPeat.length;
+        filteredPeat.forEach(f => {
+          const p = f.properties || {};
+          const areaM2 = parseFloat(String(p.shape_Area || 0).replace(',', '.'));
+          if (areaM2 > 0) {
+            totalPeatHa += areaM2 / 10000;
+          } else if (typeof turf !== 'undefined' && f.geometry) {
+            try { totalPeatHa += turf.area(f) / 10000; } catch (e) {}
+          }
+        });
+        burnedCount = filteredBurned.length;
+        if (typeof turf !== 'undefined') {
+          filteredBurned.forEach(f => {
+            try { totalBurnedKm2 += turf.area(f) / 1e6; } catch (e) {}
+          });
+        }
+      }
+
+      const res = { peatCount, totalPeatHa, burnedCount, totalBurnedKm2 };
+      _clippedLandStatsCache.set(cacheKey, res);
+      return res;
     }
 
     function countExposedFacilitiesInDangerPolygons(dangerPolygons, features, gridIndex, regionFilter) {
@@ -8667,26 +8784,10 @@
 
       const frpStats = summarizeNumericArray(frpValues);
 
-      // 2. Gambut KHG (wilayah terpilih)
-      let totalPeatHa = 0;
-      filteredPeat.forEach(f => {
-        const p = f.properties || {};
-        const areaM2 = parseFloat(String(p.shape_Area || 0).replace(',', '.'));
-        if (areaM2 > 0) {
-          totalPeatHa += areaM2 / 10000;
-        } else if (typeof turf !== 'undefined' && f.geometry) {
-          try { totalPeatHa += turf.area(f) / 10000; } catch (e) {}
-        }
-      });
-
-      // 3. Area Terbakar MODIS MCD64A1 (wilayah terpilih, periode Agt-Okt 2026)
-      const filteredBurned = dataStore.burnedArea.filter(f => featureMatchesDistrict(f, districtFilter));
-      let totalBurnedKm2 = 0;
-      if (typeof turf !== 'undefined') {
-        filteredBurned.forEach(f => {
-          try { totalBurnedKm2 += turf.area(f) / 1e6; } catch (e) {}
-        });
-      }
+      // 2 & 3. Gambut KHG & Area Terbakar MODIS MCD64A1 (terpotong akurat per Kab/Kota bila difilter)
+      const landStats = computeClippedPeatAndBurnedStats(districtFilter);
+      const totalPeatHa = landStats.totalPeatHa;
+      const totalBurnedKm2 = landStats.totalBurnedKm2;
 
       // 4. Fasilitas Vital Total & Terdampak
       const filteredHealth = dataStore.health.filter(f => featureMatchesDistrict(f, districtFilter));
@@ -8829,13 +8930,13 @@
         },
         peat: {
           loaded: dataStore.peat.length > 0,
-          count: filteredPeat.length,
+          count: landStats.peatCount,
           areaHa: totalPeatHa,
           areaKm2: totalPeatHa / 100
         },
         burned: {
           loaded: dataStore.burnedArea.length > 0,
-          count: filteredBurned.length,
+          count: landStats.burnedCount,
           areaKm2: totalBurnedKm2,
           areaHa: totalBurnedKm2 * 100
         },
@@ -9676,26 +9777,11 @@
       const exposedSeaportCount = countExposedFacilitiesInDangerPolygons(dangerPolygons, dataStore.seaport, spatialGrids.seaport, regionScope);
       const roadsExpReg = computeExposedRoadsInDangerPolygons(dangerPolygons, dataStore.roads, spatialGrids.roads, regionScope);
 
-      // Lahan gambut KHG & Burned Area MODIS di wilayah
+      // Lahan gambut KHG & Burned Area MODIS di wilayah (dipotong per Kab/Kota)
       const filteredPeat = dataStore.peat.filter(f => featureMatchesDistrict(f, regionScope));
-      let totalPeatHa = 0;
-      filteredPeat.forEach(f => {
-        const p = f.properties || {};
-        const areaM2 = parseFloat(String(p.shape_Area || 0).replace(',', '.'));
-        if (areaM2 > 0) {
-          totalPeatHa += areaM2 / 10000;
-        } else if (typeof turf !== 'undefined' && f.geometry) {
-          try { totalPeatHa += turf.area(f) / 10000; } catch (e) {}
-        }
-      });
-
-      const filteredBurned = dataStore.burnedArea.filter(f => featureMatchesDistrict(f, regionScope));
-      let totalBurnedKm2 = 0;
-      if (typeof turf !== 'undefined') {
-        filteredBurned.forEach(f => {
-          try { totalBurnedKm2 += turf.area(f) / 1e6; } catch (e) {}
-        });
-      }
+      const landStats = computeClippedPeatAndBurnedStats(regionScope);
+      const totalPeatHa = landStats.totalPeatHa;
+      const totalBurnedKm2 = landStats.totalBurnedKm2;
 
       // Hotspot VIIRS di wilayah
       const dayPool = dataStore.hotspotsByDate[ctx.activeDateIso] || [];
@@ -9782,7 +9868,7 @@
         Total_Jalan_Utama_Wilayah_km: Number(roadsExpReg.totalKm.toFixed(2)),
         Ruas_Jalan_Terdampak_Unit: roadsExpReg.count,
         Total_Ruas_Jalan_Wilayah_Unit: roadsExpReg.totalCount,
-        Poligon_Gambut_KHG_Wilayah_Unit: filteredPeat.length,
+        Poligon_Gambut_KHG_Wilayah_Unit: landStats.peatCount,
         Luas_Gambut_KHG_Wilayah_ha: Math.round(totalPeatHa),
         Luas_Area_Terbakar_MODIS_km2: totalBurnedKm2.toFixed(2),
         Pembanding_MERRA2_PM25_Rata_ug_m3: merraStats.mean !== null ? merraStats.mean.toFixed(2) : 'Tidak tersedia',
@@ -10509,8 +10595,8 @@
             </div>
             <div class="rep-exec-kpi">
               <div class="ek-lbl">Objek Vital Terdampak</div>
-              <div class="ek-val">${totalFacExposed} Unit</div>
-              <div class="ek-sub">dari ${totalFacAll} fasilitas HOTOSM</div>
+              <div class="ek-val">${totalFacExposed.toLocaleString('id-ID')} Unit</div>
+              <div class="ek-sub">dari ${totalFacAll.toLocaleString('id-ID')} fasilitas HOTOSM</div>
             </div>
           </div>
 
