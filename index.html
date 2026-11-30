@@ -3966,7 +3966,7 @@
             <li><strong>Titik Api &amp; FRP (VIIRS):</strong> Lokasi titik panas (hotspot) dari satelit NOAA-20, NOAA-21, dan Suomi-NPP. Lingkaran lebih besar dan merah menandakan energi panas pembakaran yang lebih kuat.</li>
             <li><strong>Sebaran PM2.5 (HYSPLIT):</strong> Area sebaran konsentrasi partikel asap halus PM2.5 hasil pemodelan atmosfer HYSPLIT yang dikelompokkan berdasarkan warna standar kualitas udara (ISPU).</li>
             <li><strong>Area Terbakar (MODIS Agt–Sep) &amp; Lahan Gambut (KHG):</strong> Menampilkan bekas lahan yang terbakar pada periode Agustus–September 2026 serta sebaran kawasan gambut yang rentan membara lama.</li>
-            <li><strong>Aliran Angin, Hujan &amp; Lintasan Partikel (20–1.000 m):</strong> Garis animasi medan angin ERA5 (darat &amp; laut), info curah hujan harian (CHIRPS Agt–Sep &amp; ERA5-Land Okt), serta trajektori partikel HYSPLIT mingguan dari titik hotspot FRP tertinggi (dengan estimasi vektor angin pada mode simulasi manual).</li>
+            <li><strong>Aliran Angin, Hujan &amp; Lintasan Partikel (20–1.000 m):</strong> Garis animasi medan angin ERA5 (darat &amp; laut), info curah hujan harian (CHIRPS Agt–Sep &amp; ERA5-Land Okt), serta trajektori partikel HYSPLIT aktual (harian bila tersedia, atau mingguan) dari titik hotspot FRP tertinggi (dengan estimasi vektor angin pada mode simulasi manual).</li>
             <li><strong>Fasilitas &amp; Objek Vital:</strong> Lokasi fasilitas kesehatan (RS/Puskesmas), sekolah/kampus, bandara/helipad, pelabuhan/dermaga, serta jaringan jalan utama (nasional, primer, sekunder, tersier) yang dipantau tingkat paparannya.</li>
           </ul>
         </div>
@@ -3974,7 +3974,7 @@
         <div class="guide-section">
           <h3>3. Statistik, Kalkulator Paparan &amp; Skenario Simulasi (What-If)</h3>
           <ul>
-            <li><strong>Kalkulator Paparan &amp; Panel Statistik:</strong> Menghitung luas area dan perkiraan jumlah warga yang terpapar asap di atas batas aman, serta jumlah sekolah, faskes, bandara, pelabuhan, dan panjang jalan utama (km) yang berada di zona terdampak. Klik tombol <strong>Statistik</strong> di header atau panel kanan untuk melihat tabel dan grafik lengkap.</li>
+            <li><strong>Kalkulator Paparan, Tren 3 Bulan &amp; Statistik:</strong> Menghitung luas area dan perkiraan jumlah warga yang terpapar asap di atas batas aman, serta jumlah sekolah, faskes, bandara, pelabuhan, dan panjang jalan utama (km) yang berada di zona terdampak. Klik tombol <strong>Lihat Grafik Tren Harian (3 Bulan)</strong> di panel kanan untuk meninjau perubahan 92 hari, atau klik <strong>Statistik</strong> di header untuk tabel, pembanding satelit, dan atribusi lintas batas lengkap.</li>
             <li><strong>Ambang Batas Bahaya PM2.5:</strong> Geser nilai ambang (baku 55 µg/m³) untuk menguji luas wilayah dan fasilitas yang masuk kategori berisiko pada tingkat konsentrasi tertentu.</li>
             <li><strong>Skenario Mitigasi &amp; Angin Manual:</strong> Simulasikan dampak penurunan emisi (misalnya pemadaman dini sebesar 20%–80%) atau ubah arah serta kecepatan angin secara manual untuk melihat perubahan arah sebaran asap.</li>
             <li><strong>Indeks Risiko Bencana (BNPB / IPCC):</strong> Menghitung tingkat risiko secara objektif berdasarkan perkalian komponen <em>Bahaya</em> (konsentrasi PM2.5 &amp; akumulasi hari terpapar &gt; 55,4 µg/m³ sejak 1 Agustus) dengan <em>Kerentanan &amp; Keterpaparan</em> (keberadaan lahan gambut KHG, jumlah faskes/sekolah, serta kepadatan penduduk Kab/Kota).</li>
@@ -6860,6 +6860,38 @@
       return { count: hitSet.size, km: exposedKm, totalCount, totalKm };
     }
 
+    const _shiftedSmokeCache = new Map();
+    /**
+     * Menggeser geometri poligon asap secara skematis mengikuti vektor angin manual
+     * dan melakukan caching berdasarkan sel offset agar aman bagi _adminIntersectionCache.
+     */
+    function getShiftedSmokeFeature(feat, dynamicShiftLon, dynamicShiftLat) {
+      if (!feat || !feat.geometry || (dynamicShiftLon === 0 && dynamicShiftLat === 0)) return feat;
+      const shiftKey = `${Number(dynamicShiftLon).toFixed(4)}_${Number(dynamicShiftLat).toFixed(4)}`;
+      let bucket = _shiftedSmokeCache.get(shiftKey);
+      if (!bucket) {
+        if (_shiftedSmokeCache.size > 24) _shiftedSmokeCache.clear();
+        bucket = new WeakMap();
+        _shiftedSmokeCache.set(shiftKey, bucket);
+      }
+      if (bucket.has(feat)) return bucket.get(feat);
+
+      const shiftRing = ring => ring.map(pt => [pt[0] + dynamicShiftLon, pt[1] + dynamicShiftLat]);
+      let displayGeometry = feat.geometry;
+      if (feat.geometry.type === 'Polygon') {
+        displayGeometry = { type: 'Polygon', coordinates: feat.geometry.coordinates.map(shiftRing) };
+      } else if (feat.geometry.type === 'MultiPolygon') {
+        displayGeometry = { type: 'MultiPolygon', coordinates: feat.geometry.coordinates.map(poly => poly.map(shiftRing)) };
+      }
+      const shifted = {
+        type: 'Feature',
+        properties: feat.properties || {},
+        geometry: displayGeometry
+      };
+      bucket.set(feat, shifted);
+      return shifted;
+    }
+
     function updateSimulation(options = {}) {
       const opts = (options && typeof options === 'object') ? options : {};
       const forceFull = opts.forceFull === true;
@@ -6978,21 +7010,9 @@
         const effRata = Number((rawRata * emissionFactor).toFixed(1));
         const effMaks = Number((rawMaks * emissionFactor).toFixed(1));
 
-        let displayFeature = feat;
-        if (isManualWind && (dynamicShiftLon !== 0 || dynamicShiftLat !== 0)) {
-          const shiftRing = ring => ring.map(pt => [pt[0] + dynamicShiftLon, pt[1] + dynamicShiftLat]);
-          let displayGeometry = feat.geometry;
-          if (feat.geometry.type === 'Polygon') {
-            displayGeometry = { type: 'Polygon', coordinates: feat.geometry.coordinates.map(shiftRing) };
-          } else if (feat.geometry.type === 'MultiPolygon') {
-            displayGeometry = { type: 'MultiPolygon', coordinates: feat.geometry.coordinates.map(poly => poly.map(shiftRing)) };
-          }
-          displayFeature = {
-            type: 'Feature',
-            properties: p,
-            geometry: displayGeometry
-          };
-        }
+        const displayFeature = (isManualWind && (dynamicShiftLon !== 0 || dynamicShiftLat !== 0))
+          ? getShiftedSmokeFeature(feat, dynamicShiftLon, dynamicShiftLat)
+          : feat;
 
         const risk = needRiskEval
           ? evaluateBnpbIpccRisk(displayFeature, effRata, effMaks, activeDateIso, shiftSuffix)
@@ -10148,17 +10168,9 @@
         const effRata = Number((rawRata * emissionFactor).toFixed(1));
         const effMaks = Number((rawMaks * emissionFactor).toFixed(1));
 
-        let displayFeature = feat;
-        if (isManualWind && (dynamicShiftLon !== 0 || dynamicShiftLat !== 0)) {
-          const shiftRing = ring => ring.map(pt => [pt[0] + dynamicShiftLon, pt[1] + dynamicShiftLat]);
-          let displayGeometry = feat.geometry;
-          if (feat.geometry.type === 'Polygon') {
-            displayGeometry = { type: 'Polygon', coordinates: feat.geometry.coordinates.map(shiftRing) };
-          } else if (feat.geometry.type === 'MultiPolygon') {
-            displayGeometry = { type: 'MultiPolygon', coordinates: feat.geometry.coordinates.map(poly => poly.map(shiftRing)) };
-          }
-          displayFeature = { type: 'Feature', properties: p, geometry: displayGeometry };
-        }
+        const displayFeature = (isManualWind && (dynamicShiftLon !== 0 || dynamicShiftLat !== 0))
+          ? getShiftedSmokeFeature(feat, dynamicShiftLon, dynamicShiftLat)
+          : feat;
 
         const ispu = getIspuCategory(effRata);
         const katLabel = mitigationPct === 0 ? (p.kategori || ispu.label) : ispu.label;
