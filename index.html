@@ -5892,6 +5892,7 @@
       tagFeaturesWithDistricts(dataStore.merra, true);
       tagFeaturesWithDistricts(dataStore.modis, true);
       tagFeaturesWithDistricts(dataStore.weeklyTrajectories, true);
+      tagFeaturesWithDistricts(dataStore.dailyTrajectories, true);
       // Tag fasilitas hanya jika tidak memiliki atribut nama kab/kota bawaan
       const tagIfNoAdmProp = (arr) => {
         const subset = arr.filter(f => {
